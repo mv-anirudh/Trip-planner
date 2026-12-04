@@ -1,0 +1,47 @@
+---
+/**
+ * ML/EN toggle (ADR-002). A plain link to the other language's page, so it
+ * works without JS and crawlers can follow it. Choosing English sets the
+ * `lang` cookie on click; choosing Malayalam carries `?lang=ml`, which the head
+ * script turns into the cookie. That makes the switch back to Malayalam stick
+ * even when the click handler doesn't run (e.g. "open in new tab").
+ */
+import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from '@travel/config/constants';
+import { LOCALE_AUTONYMS, localizePath, useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const target: Locale = locale === 'ml' ? 'en' : 'ml';
+const t = useTranslations(locale);
+const path = localizePath(Astro.url.pathname, target);
+const href = target === DEFAULT_LOCALE ? `${path}?lang=${target}` : path;
+---
+
+<a
+  href={href}
+  hreflang={target}
+  lang={target}
+  data-set-locale={target}
+  class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm font-bold text-ink underline-offset-4 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+>
+  {/* The accessible name keeps the visible word (WCAG 2.5.3) and adds context. */}
+  <span class="sr-only" lang={locale}>
+    {t('lang.switchToOther')}:
+  </span>
+  {LOCALE_AUTONYMS[target]}
+</a>
+
+<script is:inline define:vars={{ localeCookie: LOCALE_COOKIE }}>
+  document.addEventListener('click', function (event) {
+    const link = event.target instanceof Element && event.target.closest('a[data-set-locale]');
+    if (!link) return;
+    document.cookie =
+      localeCookie +
+      '=' +
+      link.getAttribute('data-set-locale') +
+      '; path=/; max-age=31536000; samesite=lax';
+  });
+</script>

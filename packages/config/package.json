@@ -1,0 +1,21 @@
+{
+  "name": "@travel/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./brand": "./src/brand.ts",
+    "./constants": "./src/constants.ts",
+    "./theme.css": "./src/tailwind/theme.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "vitest": "^4.1.12"
+  }
+}

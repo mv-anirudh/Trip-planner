@@ -1,0 +1,80 @@
+/*
+ * Shared Tailwind v4 "preset". Tailwind v4 is configured in CSS, so the preset
+ * is this file: apps import it after `@import 'tailwindcss';`.
+ *
+ * Colours are semantic tokens backed by CSS variables, so dark mode is a
+ * variable swap (CLAUDE.md rule 8). Values are PROVISIONAL (see brand.ts).
+ *
+ * Theme resolution: an inline script in the page head sets
+ * <html data-theme="light|dark"> from the cookie or the system preference.
+ * Without JS, the prefers-color-scheme block below still applies.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --surface: #fbf8f3;
+  --surface-raised: #ffffff;
+  --ink: #24201b;
+  --ink-muted: #5c554c;
+  --line: #e4ddd2;
+  --accent: #1f6b4f;
+  --accent-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface: #1b1815;
+    --surface-raised: #25211d;
+    --ink: #efebe4;
+    --ink-muted: #b3aa9e;
+    --line: #3a342e;
+    --accent: #7fcfa8;
+    --accent-ink: #10231a;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #1b1815;
+  --surface-raised: #25211d;
+  --ink: #efebe4;
+  --ink-muted: #b3aa9e;
+  --line: #3a342e;
+  --accent: #7fcfa8;
+  --accent-ink: #10231a;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  /*
+   * --font-latin and --font-malayalam are defined by Astro's <Font> component
+   * (apps/web astro.config `fonts`). Each font file carries a unicode-range, so
+   * the browser picks per character: Latin letters from the Latin face,
+   * Malayalam letters and ₹ from the Malayalam face. Latin goes first so its
+   * metric-matched fallback covers Latin text while fonts load.
+   */
+  --font-sans: var(--font-latin), var(--font-malayalam), system-ui, sans-serif;
+}
+
+/*
+ * Malayalam glyphs are taller and stack vowel signs: give them more leading.
+ * In the base layer so `leading-*` and `text-*` utilities can still override it.
+ */
+@layer base {
+  :lang(ml) {
+    line-height: 1.75;
+  }
+  :lang(en) {
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,32 @@
+---
+/**
+ * Bilingual MDX body blocks (ADR-001):
+ *
+ *   <Lang ml>മലയാളം...</Lang>
+ *   <Lang en>English...</Lang>
+ *
+ * MDX files don't import <Lang>: the page passes the variant for the language it
+ * renders, `<Content components={{ Lang: langComponents[locale] }} />` (see
+ * ./index.ts). Only the matching blocks reach the HTML, so a page never ships
+ * the other language's text. The language is fixed per variant rather than
+ * read from shared state, so several bodies on one page can't interfere.
+ */
+import type { Locale } from '@travel/config/constants';
+
+interface Props {
+  /** The language this variant renders. */
+  render: Locale;
+  /** The author's `<Lang ml>` / `<Lang en>` flags. */
+  ml?: boolean | undefined;
+  en?: boolean | undefined;
+}
+
+const { render: locale } = Astro.props;
+const show = Astro.props[locale] === true;
+---
+
+{show && (
+  <div lang={locale}>
+    <slot />
+  </div>
+)}

@@ -1,0 +1,12 @@
+---
+import LangBlock from './LangBlock.astro';
+
+interface Props {
+  ml?: boolean;
+  en?: boolean;
+}
+---
+
+<LangBlock render="en" ml={Astro.props.ml} en={Astro.props.en}>
+  <slot />
+</LangBlock>

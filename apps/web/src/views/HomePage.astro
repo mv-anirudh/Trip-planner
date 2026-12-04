@@ -1,0 +1,18 @@
+---
+// Placeholder home page. The real home page (Kuttan hero, month picks, series
+// tiles) is built in Phase 1 step 5. Language comes from the route.
+import { brand } from '@travel/config/brand';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { toLocale, useTranslations } from '../i18n';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const tagline = brand.tagline[locale];
+---
+
+<BaseLayout title={t('home.title', { brand: brand.name, tagline })} description={tagline}>
+  <div class="mx-auto max-w-prose px-4 py-12">
+    <h1 class="text-3xl font-bold">{brand.name}</h1>
+    <p class="mt-4 text-ink-muted">{tagline}</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@travel/config/theme.css';
+
+html {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
