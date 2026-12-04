@@ -4,7 +4,6 @@ import { cloudPath, ridgePath, rnd, snowRange, teaRows } from "@/components/scen
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { Pill } from "@/components/ui/Pill";
-import { fitMl } from "@/lib/fit";
 import type { Trip } from "@/lib/schema";
 
 function CardScene({ scene }: { scene: Trip["scene"] }) {
@@ -36,36 +35,74 @@ function CardScene({ scene }: { scene: Trip["scene"] }) {
   );
 }
 
-/** A trip as a small poster. The whole card is the link. */
-export function TripCard({ trip, index }: { trip: Trip; index: number }) {
-  const light = trip.scene === "snow";
-  const [first, ...rest] = trip.places;
-  const budget = trip.chips.find((c) => c.icon === "budget");
+/** The trip's route as a dotted line of stops, start to end, like the logo's route. */
+function RouteStrip({ trip }: { trip: Trip }) {
+  const stops = trip.route.stops;
+  const first = stops[0], last = stops[stops.length - 1];
   return (
-    <Link
-      href={`/${trip.slug}`}
-      className={`grain group relative flex min-h-[30rem] flex-col overflow-hidden rounded-[32px] shadow-[0_24px_50px_-30px_rgb(29_27_24/0.7)] transition-transform duration-300 ease-out hover:-translate-y-1 sm:min-h-[34rem] ${light ? "on-dark text-paper" : "text-ink"}`}
-      style={{ background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]} 80%)` } as CSSProperties}
-    >
-      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[55%] w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]" aria-hidden="true">
-        <CardScene scene={trip.scene} />
-      </svg>
-      <div className="relative z-[2] p-6">
-        <span className="sr-only">Trip {index + 1}: </span>
-        <Ml className="font-poster-ml block" style={{ fontSize: fitMl(first.nameMl, "4rem", "5.5rem") }}>{first.nameMl}</Ml>
-        <span className="font-poster block text-[clamp(1.7rem,8vw,2.6rem)]">
-          {first.name}
-          {rest.map((p) => (
-            <span key={p.name} className="block text-[0.62em]">+ {p.name}</span>
+    <span className="mt-5 block">
+      <span className="sr-only">Route: {first.name} to {last.name}, {stops.length} stops.</span>
+      <span className="flex items-center gap-2.5 text-[0.8125rem] font-extrabold tracking-wide uppercase" aria-hidden="true">
+        <span className="shrink-0">{first.name}</span>
+        <span className="strip relative flex h-4 min-w-0 flex-1 items-center justify-between">
+          <span className="absolute inset-x-1 top-1/2 h-0 -translate-y-1/2 border-t-[3px] border-dotted border-current opacity-60" />
+          {stops.map((s, i) => (
+            <span
+              key={s.name}
+              className={`strip-dot relative rounded-full border-2 ${i === 0 || i === stops.length - 1 ? "size-3.5 bg-red-deep" : "size-2.5 bg-current"} border-[color:var(--card-bg)]`}
+              style={{ "--i": Math.min(i, 10) } as CSSProperties}
+            />
           ))}
         </span>
-        <span className="mt-4 flex flex-wrap gap-2">
-          <Pill pop={false} icon="days" tilt={-2}>{trip.tagline}</Pill>
-          {budget && <Pill pop={false} icon="budget" tone="ink" tilt={1.5}>{budget.text}</Pill>}
+        <span className="shrink-0">{last.name}</span>
+      </span>
+      <span className="mt-1 block text-[0.8125rem] font-semibold opacity-80">{stops.length} stops</span>
+    </span>
+  );
+}
+
+/** A trip as a small poster. The whole card is the link; the poster lifts, the link stays put. */
+export function TripCard({ trip, index }: { trip: Trip; index: number }) {
+  const dark = trip.scene === "snow";
+  const [first, ...rest] = trip.places;
+  const budget = trip.chips.find((c) => c.icon === "budget");
+  const season = trip.chips.find((c) => c.icon === "season");
+  return (
+    <Link href={`/${trip.slug}`} className="card-link group block h-full rounded-[32px]">
+      <span
+        className={`card-surface grain relative flex h-full flex-col overflow-hidden rounded-[32px] shadow-[0_24px_50px_-30px_rgb(29_27_24/0.7)] [container-type:inline-size] ${dark ? "on-dark text-paper" : "text-ink"}`}
+        style={{ background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]} 80%)`, "--card-bg": trip.heroGradient[0] } as CSSProperties}
+      >
+        <span className="relative z-[2] block p-6 sm:p-7">
+          <span className="sr-only">Trip {index + 1}: </span>
+          <Ml className="font-poster-ml block whitespace-nowrap" style={{ fontSize: `min(4.5rem, calc((100cqi - 3.5rem) / ${(first.nameMl.length * 0.8).toFixed(2)}))` }}>{first.nameMl}</Ml>
+          <span className="font-poster block text-[clamp(1.7rem,8vw,2.6rem)]">
+            {first.name}
+            {rest.map((p) => (
+              <span key={p.name} className="block text-[0.62em]">+ {p.name}</span>
+            ))}
+            {trip.titleSuffix && <span className="block text-[0.62em]">{trip.titleSuffix}</span>}
+          </span>
+          <span className={`mt-3 block max-w-[36ch] leading-snug font-semibold ${dark ? "text-paper/90" : "text-ink/85"}`}>{trip.hook}</span>
+          <RouteStrip trip={trip} />
+          <span className="mt-5 flex flex-wrap gap-2">
+            <Pill pop={false} icon="days" tilt={-2}>{trip.tagline}</Pill>
+            {budget ? (
+              <Pill pop={false} icon="budget" tone="ink" tilt={1.5}>{budget.text}</Pill>
+            ) : (
+              season && <Pill pop={false} icon="season" tone="ink" tilt={1.5}>{season.text}</Pill>
+            )}
+          </span>
         </span>
-      </div>
-      <span className="relative z-[2] mt-auto mr-auto mb-5 ml-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-5 font-extrabold text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.5)]">
-        Open the plan <Icon name="arrow" size={18} className="transition-transform group-hover:translate-x-1" />
+        {/* the scenery sits below the copy, never under it; the button rides on it */}
+        <span className="relative mt-auto block h-48 sm:h-52">
+          <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" className="card-scene absolute inset-x-0 -top-10 bottom-0 h-[calc(100%+2.5rem)] w-full" aria-hidden="true">
+            <CardScene scene={trip.scene} />
+          </svg>
+          <span className="absolute bottom-5 left-5 z-[2] inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-5 font-extrabold text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.5)] sm:left-6">
+            Open the plan <Icon name="arrow" size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        </span>
       </span>
     </Link>
   );

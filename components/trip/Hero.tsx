@@ -63,7 +63,7 @@ export function Hero({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
         </ul>
         <div className="no-print mt-7 hidden gap-3 md:flex" style={{ "--d": 3 } as CSSProperties}>
           <ShareButton title={trip.title} text={trip.shareText} path={`/${trip.slug}`} fallbackUrl={shareUrl} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-bold text-sun transition-transform hover:-translate-y-0.5">
-            <Icon name="share" /> Share with your chunk
+            <Icon name="share" /> Share with your friends
           </ShareButton>
           <a href={reelHref(trip)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-6 font-bold text-ink transition-transform hover:-translate-y-0.5">
             <Icon name="play" /> Watch the reel

@@ -14,10 +14,10 @@ export function EndCard({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
       <Kuttan className="pointer-events-none absolute right-1 bottom-3 h-52 w-auto sm:right-8 sm:h-60" />
       <div className="relative z-[2] px-5 pt-7 pb-36 sm:px-8 sm:pb-24">
         <p className="mb-3 inline-block -rotate-2 rounded-md bg-sun px-3 py-1 text-ink">
-          <Ml className="font-poster-ml text-xl">ചങ്കിന് അയച്ചേക്ക്</Ml>
+          <Ml className="font-poster-ml text-xl">കൂട്ടുകാർക്ക് അയച്ചേക്ക്</Ml>
         </p>
         <h2 id="endcard" className="max-w-[16ch] font-poster text-[clamp(2.4rem,11vw,3.8rem)]">
-          Planning this with your chunk?
+          Planning this with your friends?
         </h2>
         <p className="mt-3 mb-6 max-w-[30ch] text-lg leading-snug font-semibold">Send it to the friend who&apos;ll actually come.</p>
         <ShareRow title={trip.title} text={trip.shareText} path={`/${trip.slug}`} fallbackUrl={shareUrl} />

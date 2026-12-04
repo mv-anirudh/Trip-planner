@@ -172,6 +172,14 @@
 @keyframes kk-progress {
   from { transform: scaleX(0); }
 }
+@keyframes kk-steam {
+  0% { opacity: 0; transform: translateY(4px); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-5px); }
+}
+@keyframes kk-sip {
+  50% { transform: rotate(-8deg) scale(1.06); }
+}
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -206,6 +214,18 @@
   .js [data-reveal="route"]:not([data-inview]) :is(.route-pin, .route-late) { opacity: 0; }
   .js [data-reveal="route"][data-inview] .route-pin { animation: kk-pop 0.45s var(--ease-pop) both; animation-delay: var(--at, 0ms); }
   .js [data-reveal="route"][data-inview] .route-late { animation: kk-appear 0.5s ease-out both; animation-delay: var(--at, 0ms); }
+
+  /* home: trip posters rise in as a list (capped stagger); route dots pop along the strip */
+  .js [data-reveal="rise"]:not([data-inview]) { opacity: 0; }
+  .js [data-reveal="rise"][data-inview] { animation: kk-fade-up 0.7s var(--ease-out-expo) both; animation-delay: calc(min(var(--i, 0), 3) * 120ms); }
+  .js [data-reveal="rise"]:not([data-inview]) .strip-dot { scale: 0; }
+  .js [data-reveal="rise"][data-inview] .strip-dot { animation: kk-pop 0.4s var(--ease-pop) both; animation-delay: calc(500ms + var(--i, 0) * 55ms); }
+
+  /* coffee: steam rises a few times when the footer arrives, and on hover or focus */
+  .steam { opacity: 0; }
+  .js [data-inview] .coffee .steam { animation: kk-steam 1.6s ease-out 3 both; }
+  .coffee:is(:hover, :focus-visible) .steam { animation: kk-steam 1.6s ease-out infinite both !important; }
+  .coffee:is(:hover, :focus-visible) .coffee-cup { animation: kk-sip 0.5s var(--ease-pop) both; }
 
   /* budget planner: a friend joins the group */
   .js .face { animation: kk-pop 0.4s var(--ease-pop) both; }
@@ -250,6 +270,18 @@
 @media (prefers-reduced-motion: reduce) {
   .tick path { stroke-dasharray: none; }
   .peer:not(:checked) + .check-box .tick { opacity: 0; }
+}
+
+.card-surface { transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo); }
+.card-scene { transition: transform 0.6s var(--ease-out-expo); transform-origin: 50% 100%; }
+@media (hover: hover) {
+  .card-link:hover .card-surface { transform: translateY(-6px); box-shadow: 0 34px 60px -32px rgb(29 27 24 / 0.75); }
+  .card-link:hover .card-scene { transform: scale(1.04); }
+}
+.card-link:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .steam { opacity: 1; }
+  .card-link:hover :is(.card-surface, .card-scene) { transform: none; }
 }
 
 /* ---------- print: the "Download PDF" button prints this ---------- */

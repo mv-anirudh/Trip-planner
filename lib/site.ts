@@ -5,6 +5,8 @@ export const SITE = {
   handle: "@kuttante_koode",
   instagram: "https://www.instagram.com/kuttante_koode/",
   youtube: null as string | null,
+  /** Tip jar, shown in the footer and on About. */
+  coffee: "https://buymeacoffee.com/mvanirudh" as string | null,
 };
 
 /** Absolute site URL for metadata and link previews. */

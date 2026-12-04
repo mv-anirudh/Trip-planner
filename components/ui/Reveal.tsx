@@ -15,7 +15,7 @@ export function Reveal({
   ...rest
 }: HTMLAttributes<HTMLElement> & {
   as?: ElementType;
-  kind: "stamp" | "route" | "loop";
+  kind: "stamp" | "route" | "loop" | "rise";
   className?: string;
   children: ReactNode;
   threshold?: number;

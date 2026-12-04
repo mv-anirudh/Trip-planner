@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     default: `${SITE.name} Â· Trip plans from the reels`,
     template: `%s Â· ${SITE.name}`,
   },
-  description: "Day-by-day trip plans from the Kuttante Koode reels: route map, budget and what to book. Send it to your chunk.",
+  description: "Day-by-day trip plans from the Kuttante Koode reels: route map, budget and what to book. Send it to your friends.",
   openGraph: { siteName: SITE.name, type: "website", locale: "en_IN" },
   formatDetection: { telephone: false },
 };

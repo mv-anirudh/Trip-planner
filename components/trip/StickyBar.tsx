@@ -15,7 +15,7 @@ export function StickyBar({ trip, shareUrl }: { trip: Trip; shareUrl: string }) 
           fallbackUrl={shareUrl}
           className="inline-flex min-h-12 flex-[1.6] items-center justify-center gap-1.5 rounded-full bg-sun px-3 text-[0.875rem] leading-tight font-extrabold whitespace-nowrap text-ink active:scale-[0.97]"
         >
-          <Icon name="whatsapp" size={18} className="shrink-0" /> Share with your chunk
+          <Icon name="whatsapp" size={18} className="shrink-0" /> Share with friends
         </ShareButton>
         <a href={reelHref(trip)} rel="noopener" className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full px-2 text-[0.875rem] font-bold whitespace-nowrap text-paper active:scale-[0.97]">
           <Icon name="play" size={18} className="shrink-0" /> <span className="hidden min-[400px]:inline">Watch the</span> <span className="min-[400px]:lowercase">Reel</span>

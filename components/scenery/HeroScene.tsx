@@ -27,7 +27,7 @@ export function HeroScene({ scene }: { scene: "tea" | "snow" | "home" }) {
 function Sun({ cx, cy, r, core, halo }: { cx: number; cy: number; r: number; core: string; halo: string }) {
   return (
     <div className="parallax absolute inset-0" style={{ "--parallax": "70px" } as CSSProperties} aria-hidden="true">
-      <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
+      <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full overflow-visible">
         <g className="hero-sun" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
           <circle className="halo" cx={cx} cy={cy} r={r * 2.1} fill={halo} opacity={0.22} />
           <circle className="halo" cx={cx} cy={cy} r={r * 1.5} fill={halo} opacity={0.4} />
@@ -124,7 +124,7 @@ function HomeScene() {
       <Layer depth={0.45} d={1}>
         <path d={ridgePath({ y: 450, amp: 70, seed: 9, bumps: 3 })} fill="#2a8a5f" />
         {/* palm */}
-        <g transform="translate(330 455) scale(0.62)">
+        <g transform="translate(440 452) scale(0.62)">
           <path d="M-8 0 Q-2 -120 18 -260 L30 -258 Q10 -120 8 0Z" fill="#165e3f" />
           <g transform="translate(24,-262)">
             {[-150, -110, -60, -20, 20, 60].map((a, i) => (
