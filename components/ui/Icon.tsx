@@ -28,6 +28,13 @@ const paths = {
   bag: <><rect x="4.5" y="7.5" width="15" height="13" rx="3" /><path d="M9 7.5V5.5a3 3 0 0 1 6 0v2M4.5 12.5h15" /></>,
   wallet: <><rect x="3" y="6" width="18" height="13.5" rx="3" /><path d="M3 10h18M16 14.5h1.5M6 6l9-3 1.5 3" /></>,
   shield: <><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.2 8.2 7.5 9.7 4.3-1.5 7.5-5.1 7.5-9.7V5.8z" /><path d="m8.8 12.2 2.3 2.3 4.3-4.5" /></>,
+  car: <><path d="M4 16.5V12l2-5.2A1.5 1.5 0 0 1 7.4 6h9.2a1.5 1.5 0 0 1 1.4.8L20 12v4.5" /><path d="M3 16.5h18M4 12h16" /><circle cx="7.5" cy="17" r="1.8" /><circle cx="16.5" cy="17" r="1.8" /></>,
+  train: <><rect x="5" y="3.5" width="14" height="13" rx="3" /><path d="M5 10h14M8.5 20l1.5-3.5M15.5 20 14 16.5" /><circle cx="8.5" cy="13.3" r=".6" /><circle cx="15.5" cy="13.3" r=".6" /></>,
+  bus: <><rect x="4" y="3.5" width="16" height="14" rx="2.5" /><path d="M4 9.5h16M7 17.5V20M17 17.5V20" /><circle cx="7.5" cy="14" r=".6" /><circle cx="16.5" cy="14" r=".6" /></>,
+  walk: <><circle cx="13" cy="4.5" r="2" /><path d="m9 21 2.5-6.5L14 17v4M7.5 12l2-4 3.5-.5 2.5 3.5 2.5 1M11.5 14.5 13 7.5" /></>,
+  replay: <><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4.5h4.5" /></>,
+  minus: <path d="M5 12h14" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   ticket: <><path d="M3 8a2 2 0 0 0 0 4v4.5A1.5 1.5 0 0 0 4.5 18h15a1.5 1.5 0 0 0 1.5-1.5V12a2 2 0 0 1 0-4V5.5A1.5 1.5 0 0 0 19.5 4h-15A1.5 1.5 0 0 0 3 5.5z" /><path d="M14.5 4v14" strokeDasharray="2 2.5" /></>,
 } as const;
 

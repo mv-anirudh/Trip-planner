@@ -5,6 +5,8 @@ import { HeroScene } from "@/components/scenery/HeroScene";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { Pill } from "@/components/ui/Pill";
+import { Reveal } from "@/components/ui/Reveal";
+import { HillEdge } from "@/components/scenery/HillEdge";
 import type { Trip } from "@/lib/schema";
 import { ShareButton } from "./Share";
 import { reelHref } from "./ReelLinks";
@@ -21,9 +23,10 @@ export function Hero({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
       className={`grain relative overflow-hidden ${light ? "on-dark text-paper" : "text-ink"}`}
       style={{ background: `linear-gradient(180deg, ${trip.heroGradient[0]} 0%, ${trip.heroGradient[1]} 78%)` } as CSSProperties}
     >
-      <div className="absolute inset-x-0 bottom-0 h-[min(78vw,460px)] md:h-[58%]">
+      <Reveal kind="loop" className="absolute inset-x-0 bottom-0 h-[min(78vw,460px)] md:h-[58%]">
         <HeroScene scene={trip.scene} />
-      </div>
+      </Reveal>
+      <HillEdge />
 
       <div className="relative z-[2] mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
         <LogoLink tone={light ? "light" : "ink"} />
@@ -42,6 +45,7 @@ export function Hero({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
                 + {p.name} <Ml className="font-poster-ml normal-case">· {p.nameMl}</Ml>
               </span>
             ))}
+            {trip.titleSuffix && <span className="block text-[0.62em]">{trip.titleSuffix}</span>}
           </span>
           <span className="sr-only">: {trip.tagline}</span>
         </h1>

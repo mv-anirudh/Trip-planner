@@ -261,20 +261,11 @@
   "budget": {
     "status": "ready",
     "groupDefault": 4,
-    "groupOptions": [
-      2,
-      4,
-      6
-    ],
+    "groupOptions": [2, 4, 6],
+    "groupMax": 6,
     "basisNote": "One car from Kochi, budget homestays",
     "items": [
-      {
-        "label": "Fuel",
-        "detail": "One car, shared by the group",
-        "basis": "perGroup",
-        "min": 3200,
-        "max": 3200
-      },
+      { "label": "Fuel", "detail": "₹3,200 per car from Kochi, up to 5 people a car", "basis": "perVehicle", "capacity": 5, "min": 3200, "max": 3200 },
       {
         "label": "Kolukkumalai jeep",
         "detail": "₹3,100–3,500 per jeep, max 6 people",

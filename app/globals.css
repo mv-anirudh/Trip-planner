@@ -139,6 +139,9 @@
   60% { opacity: 1; transform: rotate(var(--tilt, -3deg)) scale(0.94); }
   100% { transform: rotate(var(--tilt, -3deg)) scale(1); }
 }
+@keyframes kk-appear {
+  from { opacity: 0; }
+}
 @keyframes kk-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
@@ -152,6 +155,22 @@
 @keyframes kk-drift {
   from { transform: translate3d(0, -10%, 0); }
   to { transform: translate3d(-3%, 110%, 0); }
+}
+@keyframes kk-cloud {
+  to { transform: translateX(110px); }
+}
+@keyframes kk-breathe {
+  to { transform: scale(1.06); }
+}
+@keyframes kk-spine {
+  from { clip-path: inset(0 0 100% 0); }
+}
+@keyframes kk-node {
+  from { background-color: var(--color-cream); scale: 0.75; }
+  to { background-color: var(--color-orange); scale: 1; }
+}
+@keyframes kk-progress {
+  from { transform: scaleX(0); }
 }
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
@@ -178,22 +197,59 @@
   .js [data-reveal="stamp"]:not([data-inview]) .stamp { opacity: 0; }
   .js [data-reveal="stamp"][data-inview] .stamp { animation: kk-stamp 0.5s var(--ease-out-expo) both; }
 
+  /* route map: the line draws leg by leg, synced to the vehicle; pins pop as it arrives */
   .js [data-reveal="route"] .route-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .js [data-reveal="route"][data-inview] .route-line {
-    animation: kk-draw 1.4s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i, 0) * 450ms);
+    animation: kk-draw var(--dur, 1s) linear both;
+    animation-delay: var(--t0, 0ms);
   }
-  .js [data-reveal="route"]:not([data-inview]) .route-pin { opacity: 0; }
-  .js [data-reveal="route"][data-inview] .route-pin {
-    animation: kk-pop 0.45s var(--ease-pop) both;
-    animation-delay: calc(300ms + var(--i, 0) * 160ms);
+  .js [data-reveal="route"]:not([data-inview]) :is(.route-pin, .route-late) { opacity: 0; }
+  .js [data-reveal="route"][data-inview] .route-pin { animation: kk-pop 0.45s var(--ease-pop) both; animation-delay: var(--at, 0ms); }
+  .js [data-reveal="route"][data-inview] .route-late { animation: kk-appear 0.5s ease-out both; animation-delay: var(--at, 0ms); }
+
+  /* budget planner: a friend joins the group */
+  .js .face { animation: kk-pop 0.4s var(--ease-pop) both; }
+
+  /* clouds drift, the sun breathes; both pause when the hero is off screen */
+  .js .drift { animation: kk-cloud 38s ease-in-out infinite alternate; }
+  .js .drift-slow { animation-duration: 56s; animation-direction: alternate-reverse; }
+  .js .halo { animation: kk-breathe 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  [data-offscreen] :is(.drift, .halo, .snowfall) { animation-play-state: paused; }
+
+  /* timeline: the dotted route fills in as you scroll through the days */
+  @supports (animation-timeline: view()) {
+    .spine-fill {
+      animation: kk-spine linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 60%;
+    }
+    .step-node {
+      animation: kk-node linear both;
+      animation-timeline: view();
+      animation-range: cover 40% cover 52%;
+    }
+    .js .read-progress {
+      display: block;
+      animation: kk-progress linear both;
+      animation-timeline: scroll(root);
+    }
   }
 
-  .js [data-reveal="route"]:not([data-inview]) .route-fade { opacity: 0; }
-  .js [data-reveal="route"][data-inview] .route-fade { animation: kk-fade-up 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 450ms); }
+  /* packing: the tick draws itself */
+  .tick path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.3s var(--ease-out-expo); }
+  .peer:checked + .check-box .tick path { stroke-dashoffset: 0; }
 
   .js .snowfall { animation: kk-drift 14s linear infinite; }
   .js .kuttan-wave { animation: kk-wave 1.6s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay-btn { display: none; }
+}
+.read-progress { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tick path { stroke-dasharray: none; }
+  .peer:not(:checked) + .check-box .tick { opacity: 0; }
 }
 
 /* ---------- print: the "Download PDF" button prints this ---------- */
@@ -206,6 +262,6 @@
   section, article, li, tr { break-inside: avoid; }
   a { text-decoration: none; }
   * { animation: none !important; transition: none !important; }
-  .js [data-reveal] .stamp, .js [data-reveal] .route-pin, .js [data-reveal] .route-fade { opacity: 1 !important; }
+  .js [data-reveal] :is(.stamp, .route-pin, .route-late) { opacity: 1 !important; }
   .js [data-reveal="route"] .route-line { stroke-dashoffset: 0 !important; }
 }

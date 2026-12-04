@@ -1,6 +1,6 @@
 # Kuttante Koode · trip plans
 
-Mobile-first itinerary pages for the [@kuttante_koode](https://www.instagram.com/kuttante_koode/) reels. Each reel gets one page, such as `/kolukkumalai-vattavada`. The page has the route map, a day-by-day plan, a budget calculator and a share button for WhatsApp.
+Mobile-first itinerary pages for the [@kuttante_koode](https://www.instagram.com/kuttante_koode/) reels. Each reel gets one page, such as `/kolukkumalai-vattavada`. The page has an animated route map, a day-by-day plan, a budget planner for friends and a share button for WhatsApp.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS. Every page is generated at build time, and there is no database or login.
 
@@ -33,19 +33,20 @@ Node 20.9 or newer.
 | `order` | Position on the home page. |
 | `title`, `titleMl` | Full trip name in English and Malayalam. Used for the browser tab and link previews. |
 | `places` | The big hero lines. The first place is shown largest. Each has `name` and `nameMl`. |
+| `titleSuffix` | Optional smaller line under the places, such as `in winter`. |
 | `hook` | One line under the title: the reason to open the plan. |
 | `tagline` | Short line for cards and link previews, such as `3 days · from Kochi`. |
 | `shareText` | The WhatsApp message. The page link is added after it. |
 | `scene` | Hero illustration: `tea` (hills, sunrise, tea rows) or `snow` (snow ranges, falling snow). |
 | `heroGradient` | Two colours for the sky, top to bottom, such as `["#f29a5a", "#f9e6c0"]`. |
 | `accent` | The trip's accent colour. |
-| `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget` or `difficulty`. The `budget` chip is shown dark. |
+| `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget`, `difficulty`, `cold`, `altitude` or `transport`. The `budget` chip is shown dark. |
 | `atAGlance` | Key facts. `icon` is `route`, `season`, `trick`, `transport`, `border`, `altitude` or `cold`. Set `"highlight": true` on "the trick" to show it in yellow. |
 | `route.stops` | Stops in order, with `name`, `nameMl`, `lat`, `lon`. |
-| `route.lineGeoJSON` | A GeoJSON FeatureCollection of LineStrings. Each has `properties.mode` (`car`, `jeep`, `walk`, `train`, `toytrain`, `bus`) and `properties.approx`. |
+| `route.lineGeoJSON` | A GeoJSON FeatureCollection of LineStrings. Each has `properties.mode` (`car`, `jeep`, `walk`, `train`, `toytrain`, `bus`) and `properties.approx`. Use mode `closed` with a `note` (such as `"Closed in winter (Kunzum Pass)"`) for a road that is shut: it is drawn grey and dashed. |
 | `route.approx` | `true` shows the "approx. route" note. |
 | `infoChecked` | When timings and closures were last checked, such as `Dec 2026`. |
-| `days` | `day` (number, or text like `"12–13"`), `title`, `steps` (`time` is optional), `tips`, `warnings` and `night` (a place, or `null`). |
+| `days` | `day` (number, a range like `"12–13"`, or a word like `"Buffer"`), `title`, `steps` (`time` is optional), `tips`, `warnings` and `night` (a place, or `null`). |
 | `budget` | See below. |
 | `beforeYouGo` | Lists for `book`, `money`, `packing` (becomes the tickable checklist) and `safety`. |
 | `reels` | `{ "platform": "instagram" \| "youtube", "url", "title" }`. While this is empty, "Watch the reel" opens the Instagram profile. |
@@ -57,10 +58,10 @@ Node 20.9 or newer.
 "budget": {
   "status": "ready",
   "groupDefault": 4,
-  "groupOptions": [2, 4, 6],
+  "groupMax": 8,
   "basisNote": "One car from Kochi, budget homestays",
   "items": [
-    { "label": "Fuel", "basis": "perGroup", "min": 3200, "max": 3200 },
+    { "label": "Fuel", "basis": "perVehicle", "capacity": 5, "min": 3200, "max": 3200 },
     { "label": "Jeep", "basis": "perVehicle", "capacity": 6, "min": 3100, "max": 3500 },
     { "label": "Stay", "basis": "perPerson", "min": 750, "max": 1100 }
   ],
@@ -74,7 +75,7 @@ Node 20.9 or newer.
 - `perGroup`: one cost shared by everyone, such as fuel for one car.
 - `perVehicle`: cost per vehicle that seats `capacity` people. With 7 people and a 6-seat jeep, it counts 2 jeeps.
 
-The page totals the lines for the chosen group size and rounds to the nearest ₹100. Keep the budget chip in the hero in step with that total; `npm test` checks it. Set `"status": "todo"` to show "Budget coming soon" instead.
+The page is a planner: people set how many are going (1 to `groupMax`) and switch off lines they don't need. The choices go into the link (`?people=6&skip=fuel`), so "Send to the group" opens the same plan for everyone. Totals round to the nearest ₹100. Keep the budget chip in the hero in step with that total; `npm test` checks it. Set `"status": "todo"` to show "Budget coming soon" instead.
 
 ### Route lines from a reel's map
 

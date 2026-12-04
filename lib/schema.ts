@@ -15,7 +15,10 @@ export const Stop = Place.extend({
 const LineFeature = z.object({
   type: z.literal("Feature"),
   properties: z.object({
-    mode: z.enum(["car", "jeep", "walk", "train", "toytrain", "bus"]),
+    /** "closed" draws a greyed, crossed-out road (e.g. a pass that shuts in winter). */
+    mode: z.enum(["car", "jeep", "walk", "train", "toytrain", "bus", "closed"]),
+    /** Short note for a closed road, e.g. "Closed in winter". */
+    note: z.string().optional(),
     approx: z.boolean().default(false),
   }),
   geometry: z.object({
@@ -25,7 +28,7 @@ const LineFeature = z.object({
 });
 
 export const Chip = z.object({
-  icon: z.enum(["season", "days", "budget", "difficulty"]),
+  icon: z.enum(["season", "days", "budget", "difficulty", "cold", "altitude", "transport"]),
   text: z.string(),
 });
 
@@ -44,7 +47,7 @@ export const Step = z.object({
 });
 
 export const Day = z.object({
-  /** Day number, or a range such as "12–13". */
+  /** Day number, a range such as "12–13", or a word such as "Buffer" for a spare day. */
   day: z.union([z.number().int().positive(), z.string()]),
   title: z.string(),
   steps: z.array(Step).min(1),
@@ -72,6 +75,8 @@ export const Budget = z.object({
   status: z.enum(["ready", "todo"]),
   groupDefault: z.number().int().positive().default(4),
   groupOptions: z.array(z.number().int().positive()).default([2, 4, 6]),
+  /** The "who's going" stepper runs from 1 to this. */
+  groupMax: z.number().int().positive().default(8),
   /** Describes who the line items are for, e.g. "4 people in one car, budget homestays". */
   basisNote: z.string().optional(),
   items: z.array(BudgetItem).default([]),
@@ -97,6 +102,8 @@ export const Trip = z.object({
   titleMl: z.string(),
   /** The big hero lines: first place large, the rest smaller. */
   places: z.array(Place).min(1),
+  /** Optional smaller line under the places, e.g. "in winter". */
+  titleSuffix: z.string().optional(),
   hook: z.string(),
   /** Short line for cards and the link preview, e.g. "3 days · from Kochi". */
   tagline: z.string(),

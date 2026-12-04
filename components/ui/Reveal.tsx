@@ -15,7 +15,7 @@ export function Reveal({
   ...rest
 }: HTMLAttributes<HTMLElement> & {
   as?: ElementType;
-  kind: "stamp" | "route";
+  kind: "stamp" | "route" | "loop";
   className?: string;
   children: ReactNode;
   threshold?: number;
@@ -30,16 +30,23 @@ export function Reveal({
     }
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        const visible = entries.some((e) => e.isIntersecting);
+        if (kind === "loop") {
+          // decorative loops (drifting clouds, snow) stop while nobody can see them
+          if (visible) delete el.dataset.offscreen;
+          else el.dataset.offscreen = "";
+          return;
+        }
+        if (visible) {
           el.dataset.inview = "";
           io.disconnect();
         }
       },
-      { threshold },
+      { threshold: kind === "loop" ? 0 : threshold },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [threshold]);
+  }, [threshold, kind]);
   return (
     <Tag ref={ref} data-reveal={kind} className={className} {...rest}>
       {children}

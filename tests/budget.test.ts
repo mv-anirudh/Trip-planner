@@ -24,3 +24,19 @@ describe("budget maths", () => {
     expect(formatRange({ min: 100, max: 100 })).toBe("₹100");
   });
 });
+
+import { readPlan, writePlan, itemId } from "@/lib/budget";
+
+describe("plan in the link", () => {
+  const d = { group: 4, max: 8 };
+  it("round-trips people, stay and skipped lines", () => {
+    const q = writePlan("?utm_source=ig", { group: 6, stay: "mid", skip: ["fuel", "tea-factory-entry"] }, d);
+    expect(q).toBe("?utm_source=ig&people=6&stay=mid&skip=fuel%2Ctea-factory-entry");
+    expect(readPlan(q, d)).toEqual({ group: 6, stay: "mid", skip: ["fuel", "tea-factory-entry"] });
+  });
+  it("ignores bad group sizes and keeps defaults out of the link", () => {
+    expect(readPlan("?people=99", d).group).toBe(4);
+    expect(writePlan("", { group: 4, stay: "budget", skip: [] }, d)).toBe("");
+  });
+  it("makes stable ids", () => expect(itemId("Strawberries, jam, extras")).toBe("strawberries-jam-extras"));
+});

@@ -44,6 +44,7 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <div style={{ "--trip-accent": trip.accent } as CSSProperties} className="pb-24 md:pb-0">
+      <div className="read-progress no-print fixed inset-x-0 top-0 z-50 h-1 origin-left bg-red" aria-hidden="true" />
       <Hero trip={trip} shareUrl={shareUrl} />
       <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
         <AtAGlance trip={trip} />

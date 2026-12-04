@@ -56,8 +56,8 @@ export function ChecklistCard({ items, storageKey }: { items: string[]; storageK
           <li key={item}>
             <label className="group flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-1 py-1.5 hover:bg-white/5">
               <input type="checkbox" className="peer sr-only" checked={!!done[item]} onChange={() => toggle(item)} />
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg border-2 border-sun/80 text-ink transition-colors peer-checked:border-sun peer-checked:bg-sun peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sun" aria-hidden="true">
-                <Icon name="check" size={18} className={done[item] ? "opacity-100" : "opacity-0"} />
+              <span className="check-box grid size-7 shrink-0 place-items-center rounded-lg border-2 border-sun/80 text-ink transition-colors peer-checked:border-sun peer-checked:bg-sun peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sun" aria-hidden="true">
+                <Icon name="check" size={18} className="tick" strokeWidth={3} />
               </span>
               <span className={`leading-snug transition-colors ${done[item] ? "text-paper/60 line-through decoration-sun/70" : "text-paper"}`}>{item}</span>
             </label>

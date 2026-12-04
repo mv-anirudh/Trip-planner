@@ -33,18 +33,19 @@ export function DayTimeline({ trip }: { trip: Trip }) {
                 style={{ "--tilt": `${STAMP_TILT[di % 4]}deg`, transform: `rotate(${STAMP_TILT[di % 4]}deg)` } as CSSProperties}
                 aria-hidden="true"
               >
-                Day {dayWord(d.day)}
+                {/\d/.test(String(d.day)) ? `Day ${dayWord(d.day)}` : `${d.day} day`}
               </div>
               <h3 id={`day-${di}`} className="mt-4 text-[1.4rem] leading-tight font-extrabold">
-                <span className="sr-only">Day {String(d.day)}: </span>
+                <span className="sr-only">{/\d/.test(String(d.day)) ? `Day ${d.day}` : `${d.day} day`}: </span>
                 {d.title}
               </h3>
 
               <ol className="relative mt-4 flex flex-col gap-3.5 pl-8">
-                <span className="absolute top-2 bottom-2 left-[9px] w-[6px]" style={SPINE} aria-hidden="true" />
+                <span className="absolute top-2 bottom-2 left-[9px] w-[6px] opacity-30" style={SPINE} aria-hidden="true" />
+                <span className="spine-fill absolute top-2 bottom-2 left-[9px] w-[6px]" style={SPINE} aria-hidden="true" />
                 {d.steps.map((s, si) => (
                   <li key={si} className="relative">
-                    <span className="absolute top-[0.42em] -left-8 size-[18px] rounded-full border-[3px] border-orange bg-cream" aria-hidden="true" />
+                    <span className="step-node absolute top-[0.42em] -left-8 size-[18px] rounded-full border-[3px] border-orange bg-cream" aria-hidden="true" />
                     {s.time && <span className="block text-sm font-extrabold text-red-deep tabular">{s.time}</span>}
                     <span className="leading-snug">{s.text}</span>
                   </li>

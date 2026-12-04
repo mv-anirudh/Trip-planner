@@ -69,17 +69,33 @@ function simplify(pts: [number, number][], tol: number): [number, number][] {
   return pts.filter((_, i) => keep[i]);
 }
 
-export type PreviewPin = { n: number; name: string; nameMl: string; x: number; y: number; label: "right" | "left" | "above" | "below" | null };
+export type PreviewPin = {
+  /** Stop numbers in this pin (close stops share one pin). */
+  nums: number[];
+  name: string;
+  nameMl: string;
+  x: number;
+  y: number;
+  label: "right" | "left" | "above" | "below" | "ne" | "nw" | null;
+  /** When the travelling vehicle reaches it, in ms from the start of the route animation. */
+  t: number;
+};
 /** A stop far outside the map (e.g. the home city), shown as an arrow chip on the map edge. */
 export type OffMapStop = { n: number; name: string; nameMl: string; x: number; y: number; edge: "left" | "right" | "top" | "bottom" };
+export type TrailLeg = { d: string; mode: string; approx: boolean; t0: number; dur: number };
+export type ClosedLeg = { d: string; note: string; x: number; y: number };
 export type RoutePreview = {
   width: number;
   height: number;
   states: { name: string; d: string; home: boolean }[];
-  stateLabels: { name: string; x: number; y: number }[];
-  legs: { d: string; mode: string; approx: boolean }[];
+  legs: TrailLeg[];
+  closed: ClosedLeg[];
   pins: PreviewPin[];
   offMap: OffMapStop[];
+  /** Length of the whole route animation in ms. */
+  total: number;
+  /** Whether the frame is near the coast; inland maps get a land background, not sea. */
+  coastal: boolean;
 };
 
 const W = 1000; // viewBox width; height follows the route's shape
@@ -88,12 +104,15 @@ const km = (a: LonLat, b: LonLat) => {
   const kx = 111.32 * Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180);
   return Math.hypot((a[0] - b[0]) * kx, (a[1] - b[1]) * 110.6);
 };
+const segLen = (pts: [number, number][]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
 export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): RoutePreview {
   const { stops, lineGeoJSON } = trip.route;
   const stopPts = stops.map((s) => [s.lon, s.lat] as LonLat);
+  const trailFeatures = lineGeoJSON.features.filter((f) => f.properties.mode !== "closed");
+  const closedFeatures = lineGeoJSON.features.filter((f) => f.properties.mode === "closed");
 
-  // If the start city is far from everything else (Kochi → the hills, Kerala → Spiti),
+  // If the start is far from everything else (Kochi → the hills, Kerala → Spiti),
   // frame the destination and point to the start from the map edge instead.
   const far = new Set<number>();
   if (stops.length >= 3) {
@@ -102,8 +121,8 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
     for (const a of rest) for (const b of rest) restSpan = Math.max(restSpan, km(a, b));
     const gap = Math.min(...rest.map((b) => km(stopPts[0], b)));
     if (gap > 1.5 * Math.max(restSpan, 10)) {
-      stops.forEach((s, i) => {
-        if (km(stopPts[i], stopPts[0]) < 0.5 * gap) far.add(i); // the start, and anything near it (a return leg)
+      stops.forEach((_, i) => {
+        if (km(stopPts[i], stopPts[0]) < 0.5 * gap) far.add(i);
       });
     }
   }
@@ -113,7 +132,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   let minY = Math.min(...focus.map((p) => p[1])), maxY = Math.max(...focus.map((p) => p[1]));
   // let route bends near the focus widen the frame a little (jeep loops, hairpins)
   const gx = (maxX - minX) * 0.25, gy = (maxY - minY) * 0.25;
-  for (const f of lineGeoJSON.features)
+  for (const f of trailFeatures.filter((f) => f.properties.mode !== "train"))
     for (const [x, y] of f.geometry.coordinates as LonLat[])
       if (x >= minX - gx && x <= maxX + gx && y >= minY - gy && y <= maxY + gy) {
         minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
@@ -123,7 +142,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
 
   // pad, then keep it close to square: phones need the height for labels
   let spanX = (maxX - minX) * kx, spanY = maxY - minY;
-  const pad = 0.16 * Math.max(spanX, spanY);
+  const pad = 0.2 * Math.max(spanX, spanY);
   spanX += 2 * pad; spanY += 2 * pad;
   const aspect = spanX / spanY;
   if (aspect > 1.25) spanY = spanX / 1.25;
@@ -142,7 +161,6 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   const box: [number, number, number, number] = [minX - mx, minY - my, maxX + mx, maxY + my];
   const homeState = stateAt(stops[0].lon, stops[0].lat);
   const outStates: RoutePreview["states"] = [];
-  const area: Record<string, { a: number; x: number; y: number }> = {};
   for (const f of loadStates()) {
     const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as number[][][][];
     let d = "";
@@ -151,59 +169,137 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
       if (!ring.some(([x, y]) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) && !ringCovers(ring, box)) continue;
       const clipped = clipRing(ring, box);
       if (clipped.length < 3) continue;
-      const proj = simplify(clipped.map(P), 1.2);
-      d += fmt(proj, true);
-      const a = Math.abs(proj.reduce((s, p, i) => { const q = proj[(i + 1) % proj.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-      const c = centroid(proj);
-      const cur = area[f.properties.ST_NM];
-      if (!cur || a > cur.a) area[f.properties.ST_NM] = { a, ...c };
+      d += fmt(simplify(clipped.map(P), 1.2), true);
     }
     if (d) outStates.push({ name: f.properties.ST_NM, d, home: f.properties.ST_NM === homeState });
   }
-  const stateLabels = Object.entries(area)
-    .filter(([, v]) => v.a > W * H * 0.08)
-    .map(([name, v]) => ({ name, x: v.x, y: v.y }));
 
-  const legs = lineGeoJSON.features.map((f) => ({
-    d: fmt(simplify((f.geometry.coordinates as LonLat[]).map(P), 0.6), false),
-    mode: f.properties.mode,
-    approx: f.properties.approx,
-  }));
+  // ---- the trail: legs trimmed to the frame, timed so the vehicle rides the drawing head ----
+  const inFrame = ([x, y]: [number, number]) => x >= -0.12 * W && x <= 1.12 * W && y >= -0.12 * H && y <= 1.12 * H;
+  const trimmed = trailFeatures.map((f) => {
+    const pts = simplify((f.geometry.coordinates as LonLat[]).map(P), 0.6);
+    const first = pts.findIndex(inFrame);
+    let last = -1;
+    for (let i = pts.length - 1; i >= 0; i--) if (inFrame(pts[i])) { last = i; break; }
+    const kept = first === -1 ? pts.slice(-2) : pts.slice(Math.max(0, first - 1), Math.min(pts.length, last + 2));
+    return { f, pts: kept, len: segLen(kept) };
+  });
+  const totalLen = trimmed.reduce((s, l) => s + l.len, 0) || 1;
+  const PER_LEG = 280, MOVING = 2700; // ms: a beat per leg, plus travel time shared by length
+  let clock = 250;
+  const legs: TrailLeg[] = trimmed.map((l) => {
+    const dur = Math.round(PER_LEG + (MOVING * l.len) / totalLen);
+    const leg = { d: fmt(l.pts, false), mode: l.f.properties.mode, approx: l.f.properties.approx, t0: clock, dur };
+    clock += dur;
+    return leg;
+  });
+  const total = clock;
 
-  // label placement: greedy, in rendered pixels, so chips don't overlap each other or pins
+  // when does the vehicle reach each stop: first leg passing near it
+  const reachTime = (pt: [number, number]) => {
+    for (let li = 0; li < trimmed.length; li++) {
+      const pts = trimmed[li].pts;
+      let acc = 0, best = Infinity, bestAcc = 0;
+      for (let i = 0; i < pts.length; i++) {
+        if (i > 0) acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        const d = Math.hypot(pts[i][0] - pt[0], pts[i][1] - pt[1]);
+        if (d < best) { best = d; bestAcc = acc; }
+      }
+      if (best < W * 0.025) return Math.round(legs[li].t0 + legs[li].dur * (bestAcc / (trimmed[li].len || 1)));
+    }
+    return total;
+  };
+
+
+
+  // ---- pins: merge stops that would overlap, then place labels without collisions ----
   const rw = opts.renderWidth ?? 350;
   const k = rw / W;
+  const groups: { idx: number[]; x: number; y: number; pts: [number, number][] }[] = [];
+  stops.forEach((s, i) => {
+    if (far.has(i)) return;
+    const [x, y] = P([s.lon, s.lat]);
+    // join a group if within reach of any of its stops, so pins never overlap
+    const g = groups.find((g) => g.pts.some(([gx, gy]) => Math.hypot((gx - x) * k, (gy - y) * k) < 24));
+    if (g) { g.idx.push(i); g.pts.push([x, y]); }
+    else groups.push({ idx: [i], x, y, pts: [[x, y]] });
+  });
+
+  // closed roads: put the note where it is farthest from every pin
+  const closed: ClosedLeg[] = closedFeatures.map((f) => {
+    const pts = simplify((f.geometry.coordinates as LonLat[]).map(P), 0.6);
+    const inside = pts.filter(([x, y]) => x > W * 0.15 && x < W * 0.85 && y > H * 0.08 && y < H * 0.92);
+    const pick = (inside.length ? inside : pts).reduce(
+      (best, p) => {
+        const d = Math.min(...groups.map((g) => Math.hypot(g.x - p[0], g.y - p[1])));
+        return d > best.d ? { p, d } : best;
+      },
+      { p: pts[0], d: -1 },
+    ).p;
+    return { d: fmt(pts, false), note: f.properties.note ?? "Closed", x: (pick[0] / W) * 100, y: (pick[1] / H) * 100 };
+  });
+
   const placed: [number, number, number, number][] = [];
-  const pinsPx = stops.map((s) => P([s.lon, s.lat]));
-  pinsPx.forEach(([x, y]) => placed.push([x * k - 13, y * k - 13, x * k + 13, y * k + 13]));
+  groups.forEach(({ x, y }) => placed.push([x * k - 14, y * k - 14, x * k + 14, y * k + 14]));
   const Hpx = H * k;
   placed.push([rw - 170, Hpx - 60, rw, Hpx]); // "Open live map" button
+  placed.push([0, Hpx - 60, 60, Hpx]); // replay button
   stops.forEach((s, i) => {
     if (!far.has(i)) return;
     const [x, y] = P([s.lon, s.lat]);
     const dx = x - W / 2, dy = y - H / 2;
     const t = Math.min(dx ? W / 2 / Math.abs(dx) : Infinity, dy ? H / 2 / Math.abs(dy) : Infinity);
     const ex = (W / 2 + dx * t) * k, ey = (H / 2 + dy * t) * k;
-    placed.push([ex - 165, ey - 26, ex + 165, ey + 26]); // edge chip is ~155px wide, anchored at the edge
+    // edge chip is ~160px wide and ~44px tall; on the bottom edge it sits above the map buttons
+    const cx2 = Math.min(rw * 0.78, Math.max(rw * 0.22, ex));
+    if (ey >= Hpx - 1) placed.push([cx2 - 85, Hpx - 116, cx2 + 85, Hpx - 64]);
+    else if (ex <= 1) placed.push([0, ey - 26, 175, ey + 26]);
+    else if (ex >= rw - 1) placed.push([rw - 175, ey - 26, rw, ey + 26]);
+    else placed.push([ex - 85, 0, ex + 85, 52]);
+  });
+  closed.forEach((c) => {
+    const half = (c.note.length * 5.6 + 28) / 2;
+    placed.push([(c.x / 100) * rw - half, (c.y / 100) * Hpx - 16, (c.x / 100) * rw + half, (c.y / 100) * Hpx + 16]);
   });
   const hit = (r: [number, number, number, number]) =>
-    r[0] < 2 || r[1] < 2 || r[2] > rw - 2 || r[3] > H * k - 2 || placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
-  const pins: PreviewPin[] = stops.flatMap((s, i) => {
-    if (far.has(i)) return [];
-    const [x, y] = pinsPx[i];
-    const px = x * k, py = y * k;
-    const w = Math.max(s.nameMl.length * 10, s.name.length * 6.4) + 22, h = 38;
+    r[0] < 2 || r[1] < 2 || r[2] > rw - 2 || r[3] > Hpx - 2 || placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+
+  // label the busiest pins first: they have the least room
+  const labelOrder = groups.map((_, i) => i).sort((a, b) => groups[b].idx.length - groups[a].idx.length || a - b);
+  const labels = new Map<number, PreviewPin["label"]>();
+  for (const gi of labelOrder) {
+    const g = groups[gi];
+    const s = stops[g.idx[0]];
+    const extra = g.idx.length > 1 ? ` +${g.idx.length - 1}` : "";
+    const px = g.x * k, py = g.y * k;
+    const w = Math.max((s.nameMl.length + extra.length) * 10, (s.name.length + extra.length) * 6.4) + 22, h = 38;
     const tries: [PreviewPin["label"], [number, number, number, number]][] = [
-      ["right", [px + 16, py - h / 2, px + 16 + w, py + h / 2]],
-      ["left", [px - 16 - w, py - h / 2, px - 16, py + h / 2]],
-      ["above", [px - w / 2, py - 16 - h, px + w / 2, py - 16]],
-      ["below", [px - w / 2, py + 16, px + w / 2, py + 16 + h]],
+      ["right", [px + 17, py - h / 2, px + 17 + w, py + h / 2]],
+      ["left", [px - 17 - w, py - h / 2, px - 17, py + h / 2]],
+      ["below", [px - w / 2, py + 17, px + w / 2, py + 17 + h]],
+      ["above", [px - w / 2, py - 17 - h, px + w / 2, py - 17]],
+      ["ne", [px + 6, py - 15 - h, px + 6 + w, py - 15]],
+      ["nw", [px - 6 - w, py - 15 - h, px - 6, py - 15]],
     ];
-    let label: PreviewPin["label"] = null;
+    labels.set(gi, null);
     for (const [side, r] of tries) {
-      if (!hit(r)) { placed.push(r); label = side; break; }
+      if (!hit(r)) { placed.push(r); labels.set(gi, side); break; }
     }
-    return [{ n: i + 1, name: s.name, nameMl: s.nameMl, x: (x / W) * 100, y: (y / H) * 100, label }];
+  }
+
+  const pins: PreviewPin[] = groups.map((g, gi) => {
+    const s = stops[g.idx[0]];
+    const extra = g.idx.length > 1 ? ` +${g.idx.length - 1}` : "";
+    const label = labels.get(gi) ?? null;
+    return {
+      nums: g.idx.map((i) => i + 1),
+      name: s.name + extra,
+      nameMl: s.nameMl + extra,
+      x: (g.x / W) * 100,
+      y: (g.y / H) * 100,
+      label,
+      t: Math.min(...g.idx.map((i) => reachTime(P([stops[i].lon, stops[i].lat])))),
+    };
   });
 
   // off-map stops: where the line from the map centre towards them leaves the frame
@@ -213,19 +309,14 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
     seen.add(s.name);
     const [x, y] = P([s.lon, s.lat]);
     const dx = x - W / 2, dy = y - H / 2;
-    const t = Math.min(dx ? (W / 2) / Math.abs(dx) : Infinity, dy ? (H / 2) / Math.abs(dy) : Infinity);
+    const t = Math.min(dx ? W / 2 / Math.abs(dx) : Infinity, dy ? H / 2 / Math.abs(dy) : Infinity);
     const ex = W / 2 + dx * t, ey = H / 2 + dy * t;
     const edge: OffMapStop["edge"] = ex <= 1 ? "left" : ex >= W - 1 ? "right" : ey <= 1 ? "top" : "bottom";
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-    return [{ n: i + 1, name: s.name, nameMl: s.nameMl, x: clamp((ex / W) * 100, 4, 96), y: clamp((ey / H) * 100, 12, 88), edge }];
+    return [{ n: i + 1, name: s.name, nameMl: s.nameMl, x: clamp((ex / W) * 100, 22, 78), y: clamp((ey / H) * 100, 12, 88), edge }];
   });
 
-  return { width: W, height: H, states: outStates, stateLabels, legs, pins, offMap };
-}
-
-function centroid(pts: [number, number][]) {
-  const n = pts.length;
-  return { x: pts.reduce((s, p) => s + p[0], 0) / n, y: pts.reduce((s, p) => s + p[1], 0) / n };
+  return { width: W, height: H, states: outStates, legs, closed, pins, offMap, total, coastal: minY < 23.5 };
 }
 
 function pointInRing(x: number, y: number, ring: number[][]) {

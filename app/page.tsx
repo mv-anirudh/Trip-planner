@@ -6,6 +6,8 @@ import { TripCard } from "@/components/home/TripCard";
 import { HeroScene } from "@/components/scenery/HeroScene";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
+import { Reveal } from "@/components/ui/Reveal";
+import { HillEdge } from "@/components/scenery/HillEdge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SITE } from "@/lib/site";
 import { publishedTrips } from "@/lib/trips";
@@ -15,9 +17,10 @@ export default function Home() {
   return (
     <>
       <header className="grain relative overflow-hidden" style={{ background: "linear-gradient(180deg, #fbdca8 0%, #f7eed6 70%)" }}>
-        <div className="absolute inset-x-0 bottom-0 h-[min(72vw,440px)] md:h-[55%]">
+        <Reveal kind="loop" className="absolute inset-x-0 bottom-0 h-[min(72vw,440px)] md:h-[55%]">
           <HeroScene scene="home" />
-        </div>
+        </Reveal>
+        <HillEdge />
         <div className="relative z-[2] mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
           <LogoLink />
           <Link href="/about" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">

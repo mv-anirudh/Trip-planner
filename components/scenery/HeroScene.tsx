@@ -29,8 +29,8 @@ function Sun({ cx, cy, r, core, halo }: { cx: number; cy: number; r: number; cor
     <div className="parallax absolute inset-0" style={{ "--parallax": "70px" } as CSSProperties} aria-hidden="true">
       <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
         <g className="hero-sun" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-          <circle cx={cx} cy={cy} r={r * 2.1} fill={halo} opacity={0.22} />
-          <circle cx={cx} cy={cy} r={r * 1.5} fill={halo} opacity={0.4} />
+          <circle className="halo" cx={cx} cy={cy} r={r * 2.1} fill={halo} opacity={0.22} />
+          <circle className="halo" cx={cx} cy={cy} r={r * 1.5} fill={halo} opacity={0.4} />
           <circle cx={cx} cy={cy} r={r} fill={core} />
         </g>
       </svg>
@@ -51,13 +51,17 @@ function TeaScene() {
         <path d="M560 205 L583 232 L571 229 L560 243 L548 228Z" fill="#f6d9c4" />
       </Layer>
       <Layer depth={0.3} d={1}>
-        {Array.from({ length: 11 }, (_, i) => (
-          <path key={i} d={cloudPath(-40 + i * 120 + rnd(3, i) * 40, 352 + (i % 3) * 14, 0.9 + rnd(4, i) * 0.5)} fill="#fff" />
-        ))}
+        <g className="drift">
+          {Array.from({ length: 13 }, (_, i) => (
+            <path key={i} d={cloudPath(-160 + i * 120 + rnd(3, i) * 40, 352 + (i % 3) * 14, 0.9 + rnd(4, i) * 0.5)} fill="#fff" />
+          ))}
+        </g>
         <rect x="-60" y="372" width="1320" height="240" fill="#fff" />
-        {Array.from({ length: 9 }, (_, i) => (
-          <path key={"b" + i} d={cloudPath(20 + i * 140 + rnd(6, i) * 50, 392, 0.7 + rnd(7, i) * 0.4)} fill="#fdf3ea" />
-        ))}
+        <g className="drift drift-slow">
+          {Array.from({ length: 10 }, (_, i) => (
+            <path key={"b" + i} d={cloudPath(-120 + i * 140 + rnd(6, i) * 50, 392, 0.7 + rnd(7, i) * 0.4)} fill="#fdf3ea" />
+          ))}
+        </g>
       </Layer>
       <Layer depth={0.55} d={2}>
         <path d={ridgePath({ y: 450, amp: 60, seed: 12, bumps: 3 })} fill="#3f7c64" />
