@@ -45,26 +45,27 @@ Implement Phase 2 from docs/SPEC.md section 8 (plan changed 2026-12-04: no custo
 Run all checks and update the spec checkboxes.
 ```
 
-## Prompt 3 — Phase 3: agent slot (stub only)
+## Prompt 3 — Phase 3: launch on the custom domain
 
 ```
-Implement Phase 3 from docs/SPEC.md section 8 and section 6. Another developer owns the agent; do NOT build retrieval, embeddings, prompts or model calls.
+Implement Phase 3 from docs/SPEC.md section 8.
+- Domain setup steps written in README (I'll do the DNS myself); switch `site` and re-check canonical, hreflang and sitemap URLs.
+- apps/api: minimal Hono Worker with /health (no database).
+- /go/:partner/:id on the API (302 + click log via Workers Analytics Engine, see the risks in section 9). Affiliate links in a typed config file until the database exists.
+- Turnstile on any form that exists, CSP headers.
+Run all checks and update the spec checkboxes.
+```
+
+## Prompt 4 — Phase 4: agent slot (stub only, after launch)
+
+```
+Implement Phase 4 from docs/SPEC.md section 8 and section 6. Another developer owns the agent; do NOT build retrieval, embeddings, prompts or model calls.
 - packages/shared/src/agent.ts with the exact types in the spec.
-- apps/api: minimal Hono Worker with /health and POST /agent/ask stub (no database). The stub validates AskRequest with zod, verifies Turnstile, returns a canned AskResponse citing one seeded trip. Leave a clear TODO and keep code isolated in apps/api/src/agent/.
+- apps/api: add POST /agent/ask to the existing Worker (no database). The stub validates AskRequest with zod, verifies Turnstile, returns a canned AskResponse citing one seeded trip. Leave a clear TODO and keep code isolated in apps/api/src/agent/.
 - apps/api/src/agent/README.md: how to plug in, the contract, which wrangler bindings she should add (Vectorize, AI, AI Gateway) and where.
 - Chat sheet UI (bottom sheet on mobile, side panel on desktop) behind FEATURE_AGENT. Renders answer markdown, citations as links, and TripCards. Loading and error states with Kuttan.
 - `pnpm content:export` → dist/content.json with trips, places and facts (with source_url and last_checked), read from the MDX content.
 Add tests for the stub and the export.
-```
-
-## Prompt 4 — Phase 4: launch on the custom domain
-
-```
-Implement Phase 4 from docs/SPEC.md section 8.
-- Domain setup steps written in README (I'll do the DNS myself); switch `site` and re-check canonical, hreflang and sitemap URLs.
-- /go/:partner/:id on the API (302 + click log via Workers Analytics Engine, see the risks in section 9). Affiliate links in a typed config file until the database exists.
-- Turnstile on any form that exists, CSP headers.
-Run all checks and update the spec checkboxes.
 ```
 
 ## Prompt 4b — Phase 5: backend + admin (only when needed, see the triggers in SPEC section 8)
@@ -93,5 +94,5 @@ Report findings ranked by severity with file:line, then fix the high-severity on
 - Keep sessions short; `/clear` between phases.
 - If Claude Code proposes changing the stack, ask it to write an ADR first.
 - Commit after every green step so you can roll back.
-- Phase order changed on 2026-12-04 (see SPEC section 8): content + SEO, then the agent slot, then the domain, and the backend only when needed.
+- Phase order changed on 2026-12-04 (see SPEC section 8): static site, then content + SEO, then the domain launch; the AI agent slot comes after launch, and the backend only when needed.
 - When the agent developer starts, share `docs/SPEC.md` section 6, `apps/api/src/agent/README.md` and `dist/content.json`.

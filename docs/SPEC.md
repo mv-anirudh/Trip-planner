@@ -118,7 +118,7 @@ Static pages read facts at build time; a deploy hook rebuilds the site when admi
 
 ## 5. API (Hono Worker)
 
-_Phase 3 needs only `/health` and the `/agent/ask` stub; `/go/*` comes in Phase 4; the rest in Phase 5 (§8)._
+_`/health` and `/go/*` come in Phase 3 (launch); the `/agent/ask` stub in Phase 4; the rest in Phase 5 (§8)._
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -133,6 +133,8 @@ _Phase 3 needs only `/health` and the `/agent/ask` stub; `/go/*` comes in Phase 
 Validation with zod. Errors as `{ error: { code, message } }`. Rate limit write routes.
 
 ## 6. Agent integration contract (stub only — agent developer owns the internals)
+
+_Scheduled after launch (§8 Phase 4). Not part of the initial build._
 
 We build: shared types, a stub endpoint returning a fixed demo response, the chat UI shell behind `FEATURE_AGENT=false`, and a content export. We do **not** build retrieval, embeddings, prompts or model calls.
 
@@ -179,7 +181,7 @@ export type AskResponse = {
 - [ ] Search page working on built index.
 - [ ] Deployed to Cloudflare (preview + production) on the free `*.workers.dev` address, Lighthouse mobile ≥ 90 on Trip page.
 
-_Plan changed on 2026-12-04 (owner decision): the custom domain takes time, and nothing in v1 needs a database yet, so launch work that doesn't need the domain moves up, the domain moves to Phase 4, and the backend waits until a feature actually needs it. Old phase numbers: old 2 → split into new 2 and 4; old 3 → new 5; old 4 → new 3. Dates after Phase 1 are to be re-set by the owner._
+_Plan changed on 2026-12-04 (owner decision): the custom domain takes time, and nothing in v1 needs a database yet, so launch work that doesn't need the domain moves up, the domain moves to Phase 4, and the backend waits until a feature actually needs it. Later the same day the owner also moved the AI agent slot to after launch: v1 is a stunning itinerary site, one trip per video, with every v1 page in §2. Old phase numbers: old 2 → split into new 2 and 3; old 4 (agent) → new 4; old 3 (backend) → new 5; old 5 → new 6. Dates after Phase 1 are to be re-set by the owner._
 
 ### Phase 2 — Real content + SEO on the free address
 Runs on the `*.workers.dev` address from Phase 1; moving to the custom domain later is a config change (`site` in `astro.config.mjs`).
@@ -189,15 +191,17 @@ Runs on the `*.workers.dev` address from Phase 1; moving to the custom domain la
 - [ ] Sitemap, robots, hreflang, structured data (`TouristTrip`, `FAQPage`), per-trip Open Graph images.
 - [ ] 5 real trips published (owner supplies content).
 
-### Phase 3 — Agent slot (was Phase 4; unblocks the agent developer early)
-- [ ] Shared agent types, `/agent/ask` stub, `apps/api/src/agent/README.md`. Needs only a minimal Hono Worker (`/health` + the stub), no database.
-- [ ] Chat sheet UI shell (bottom sheet on mobile, side panel on desktop) behind `FEATURE_AGENT`.
-- [ ] `pnpm content:export` (reads the MDX content, so it works without D1).
-
-### Phase 4 — Launch on the custom domain (was the domain part of Phase 2)
+### Phase 3 — Launch on the custom domain (was the domain part of old Phase 2)
 - [ ] Custom domain on Cloudflare; switch `site` and re-check canonical/hreflang/sitemap URLs.
+- [ ] Minimal Hono Worker (`apps/api`) with `/health`.
 - [ ] `/go/:partner/:id` affiliate redirects with click logging (Analytics Engine, see §9 risks), once at least one affiliate program is approved; affiliate disclosure live.
 - [ ] Turnstile on any form that exists by then; CSP headers.
+
+### Phase 4 — Agent slot (after launch; owner decision 2026-12-04)
+Not part of the initial build: v1 is the itinerary site. Hidden UI hooks already planned (the "Ask Kuttan" button behind `FEATURE_AGENT`) stay off until this phase.
+- [ ] Shared agent types, `/agent/ask` stub on the existing Worker, `apps/api/src/agent/README.md`. No database.
+- [ ] Chat sheet UI shell (bottom sheet on mobile, side panel on desktop) behind `FEATURE_AGENT`.
+- [ ] `pnpm content:export` (reads the MDX content, so it works without D1).
 
 ### Phase 5 — Backend + admin (was Phase 3; start only when needed)
 Start this when one of these is true: someone other than the owner edits facts, facts change often enough that editing MDX and pushing is a burden, the agent developer needs `content_gaps`, or v2 features need storage.

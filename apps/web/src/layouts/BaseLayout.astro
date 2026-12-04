@@ -22,7 +22,7 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const pathname = Astro.url.pathname;
 
-// TODO(Phase 4): set `site` in astro.config once the domain is chosen, so these
+// TODO(Phase 3): set `site` in astro.config once the domain is chosen, so these
 // become absolute production URLs.
 const absolute = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
 const languageVersions = alternates(pathname);
