@@ -25,7 +25,7 @@ Working brand name: **BRAND_NAME** (not final). Never hard-code it. Read it from
 apps/web/          Astro site (pages, components, content collections)
 apps/web/src/content/trips/*.mdx   one file per trip
 apps/web/src/content/places/*.mdx  one file per place
-apps/api/          Hono Worker (saves, admin, affiliate redirects, agent stub)
+apps/api/          Hono Worker (health, later: agent stub, admin, saves)
 apps/api/src/agent/  RESERVED for the agent developer: only the stub + README lives here
 packages/config/   brand, shared constants, Tailwind preset
 packages/db/       Drizzle schema + migrations (D1)
@@ -54,11 +54,12 @@ docs/              SPEC.md, decisions (ADR-*.md)
 6. **Free-tier aware.** Cache reads in KV, keep D1 queries per request low, rate-limit write routes. Assume a viral spike can happen any day.
 7. **Accessibility:** contrast AA, tap targets ≥ 44px, captions/labels on media, keyboard navigable.
 8. **Dark mode** supported from the start via CSS variables.
-9. **Affiliate links** go through `/go/:partner/:id` on the API (for click tracking) and pages show an affiliate disclosure.
+9. **Affiliate links are deferred** (owner, 2026-12-04): no book buttons, `/go/*` or disclosure page in v1. When they return they go through `/go/:partner/:id` on the API (for click tracking) and pages show an affiliate disclosure.
 10. **Privacy:** collect minimum data; strip personal info from `agent_logs`; no third-party trackers beyond Cloudflare Web Analytics.
 11. **Secrets** only via `wrangler secret` / `.dev.vars` (gitignored). Never commit keys.
 12. **Small PR-sized steps.** For each phase: plan first, then implement in slices, run tests + typecheck after each slice, and update `docs/SPEC.md` checkboxes and this file's commands when they change.
 13. Record any significant technical choice in `docs/ADR-NNN-title.md` (context, decision, consequences).
+14. **Honest positioning.** Itineraries are researched and shared through Reels, not trips the owner took. Never claim "we did this trip", "tested" or similar unless `we_did_this: true`; budgets are estimates.
 
 ## Definition of done (every task)
 - Typecheck, lint and tests pass.

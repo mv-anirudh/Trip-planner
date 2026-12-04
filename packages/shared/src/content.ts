@@ -77,11 +77,6 @@ export const reachSchema = z.object({
   approx_cost_inr: inr.nullable(),
 });
 
-export const affiliateRefSchema = z.object({
-  partner: slugSchema,
-  ref: z.string().min(1),
-});
-
 export const tripStatusSchema = z.enum(['draft', 'published']);
 
 const tripObject = z.object({
@@ -93,6 +88,7 @@ const tripObject = z.object({
   series: seriesSchema,
   place: slugSchema,
   days: z.number().int().positive().nullable(),
+  /** Estimated cost per person in whole rupees, from the itinerary's own research. */
   budget_inr: inr.nullable(),
   budget_split: budgetSplitSchema,
   start_city: startCitySchema.nullable(),
@@ -106,12 +102,16 @@ const tripObject = z.object({
     .default({ youtube_id: null, instagram_url: null }),
   cover: blankToNull(r2Url),
   last_checked: isoDateSchema.nullable(),
+  /**
+   * True only for a trip the owner actually took. Most itineraries are
+   * researched, not travelled (owner, 2026-12-04), so it defaults to false and
+   * pages show the "we did this trip" badge only when it is true.
+   */
   we_did_this: z.boolean().default(false),
   /** Empty means TBD. */
   itinerary: z.array(itineraryDaySchema),
   /** Empty means TBD. */
   reach_from_kerala: z.array(reachSchema),
-  affiliate: z.array(affiliateRefSchema).default([]),
 });
 
 export type Trip = z.output<typeof tripObject>;
@@ -119,8 +119,8 @@ export type Trip = z.output<typeof tripObject>;
 /**
  * Lists every travel fact that is still TBD, as dotted paths
  * (`budget_split.food`, `itinerary.2.title_en`). Used to block publishing and,
- * later, by `content:check`. Media (video, cover) and affiliate links are optional
- * and never count as TBD.
+ * later, by `content:check`. Media (video, cover) is optional and never counts as
+ * TBD.
  */
 export function tbdFields(trip: Trip): string[] {
   const missing: string[] = [];

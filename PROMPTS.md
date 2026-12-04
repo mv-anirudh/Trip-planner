@@ -27,7 +27,7 @@ Work in this order, and after each step run typecheck, lint and tests, then show
 2. i18n: Malayalam default, English toggle in the header, cookie to remember it, Malayalam web font with correct line height.
 3. Content collections + zod schemas in packages/shared, matching SPEC section 3. Seed 3 sample trips and their places. Where a real fact is missing use a visible "TBD" placeholder. Never invent prices, timings, visa or permit details.
 4. Layout + design system: header, footer, bottom sticky bar on trip pages, cards, summary strip, timeline, budget split bar, buttons. Mobile 390px first.
-5. Pages: Home, Trip, Month, Series, Place, Search, About, Privacy, Affiliate disclosure, 404.
+5. Pages: Home, Trip, Month, Series, Place, Search, About, Privacy, 404.
 6. Lazy map island (MapLibre GL) and lazy YouTube embed (facade until tapped).
 7. Cloudflare deploy config (wrangler) for preview + production, plus a README section on deploying.
 
@@ -51,7 +51,6 @@ Run all checks and update the spec checkboxes.
 Implement Phase 3 from docs/SPEC.md section 8.
 - Domain setup steps written in README (I'll do the DNS myself); switch `site` and re-check canonical, hreflang and sitemap URLs.
 - apps/api: minimal Hono Worker with /health (no database).
-- /go/:partner/:id on the API (302 + click log via Workers Analytics Engine, see the risks in section 9). Affiliate links in a typed config file until the database exists.
 - Turnstile on any form that exists, CSP headers.
 Run all checks and update the spec checkboxes.
 ```
@@ -74,7 +73,7 @@ Add tests for the stub and the export.
 Implement Phase 5 from docs/SPEC.md.
 - packages/db: Drizzle schema for every table in section 4, migrations, local + remote migrate scripts, a seed script that imports the facts and month picks from the MDX content.
 - apps/api: all routes in section 5 (except /saves), zod validation, consistent error shape, caching for GET routes, simple rate limiting on write routes (follow the free-plan risks in section 9).
-- /admin in apps/web: protected by Cloudflare Access (verify the JWT in the API). Screens: facts, month picks, affiliate links, stale-facts list (> 90 days), "Rebuild site" button calling the deploy hook.
+- /admin in apps/web: protected by Cloudflare Access (verify the JWT in the API). Screens: facts, month picks, stale-facts list (> 90 days), "Rebuild site" button calling the deploy hook.
 - Trip and place pages read facts from D1 at build time and show "last checked".
 - Worker tests with @cloudflare/vitest-pool-workers for every route.
 Stay within D1 free-tier limits; explain the expected reads per page view.

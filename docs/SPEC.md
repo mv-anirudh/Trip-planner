@@ -4,11 +4,13 @@ Status: v1 build. Build starts 18 Dec 2026. Brand name is a placeholder (`BRAND_
 
 ## 1. Product
 
-**One-liner:** Tested trip plans in Malayalam, each starting from Kerala, each tied to a video.
+**One-liner:** Clear trip itineraries in Malayalam, each starting from Kerala, each tied to a Reel/video.
+
+_Owner update 2026-12-04: the itineraries are researched and shared through Instagram Reels, which are getting reach; they are not trips the owner has taken. Real trip photos and videos are limited for now. The site's job is to turn Reel viewers into readers with a stunning, easy-to-use itinerary page; trip-planning help (the AI agent and more) comes after launch._
 
 **Who uses it:** Malayalis aged roughly 18–35, mostly on phones, arriving from an Instagram Reel or YouTube Short with one trip in mind. Secondary: friend groups deciding a trip over WhatsApp.
 
-**Our edge vs big planners (Wanderlog, Mindtrip, Layla):** real trips we did, exact ₹ budgets, Kerala start points (Kochi, Kozhikode, Thiruvananthapuram, Kannur), Malayalam first, a monthly "where to go now" calendar. Don't try to build a giant places database.
+**Our edge vs big planners (Wanderlog, Mindtrip, Layla):** ready-made itineraries tied to a Reel people already liked, estimated ₹ budgets with sources, Kerala start points (Kochi, Kozhikode, Thiruvananthapuram, Kannur), Malayalam first, a monthly "where to go now" calendar. Don't try to build a giant places database.
 
 **Content series at launch**
 1. Northeast India
@@ -19,7 +21,7 @@ Status: v1 build. Build starts 18 Dec 2026. Brand name is a placeholder (`BRAND_
 **Goals (first 3 months after launch)**
 - 30% of viewers who tap the video link reach a trip page.
 - Average time on trip pages ≥ 2 minutes.
-- First affiliate payout.
+- ~~First affiliate payout.~~ Affiliate links are deferred (owner, 2026-12-04).
 - Site is a portfolio-quality engineering case study.
 
 ## 2. Pages and screens
@@ -30,14 +32,13 @@ All screens are designed at 390px first, then 768px and 1280px.
 | Route | Purpose | Key elements |
 | --- | --- | --- |
 | `/` | Home | Kuttan hero, "Where to go this month" cards (current month auto-selected), series tiles, latest trips, search box |
-| `/trips/[slug]` | Trip page (most important) | Video embed (lazy), summary strip (days, ₹ total, best months, start city), day-by-day timeline, map of stops, budget split (travel/stay/food/entry/other), "How to reach from Kerala", book buttons (affiliate), "last checked" date, share to WhatsApp, related trips |
+| `/trips/[slug]` | Trip page (most important) | Video embed (lazy), summary strip (days, ₹ total, best months, start city), day-by-day timeline, map of stops, budget split (travel/stay/food/entry/other), "How to reach from Kerala", "last checked" date, share to WhatsApp, related trips |
 | `/months/[month]` | Month calendar | 12 month tabs (`jan`…`dec`), place cards grouped by series, filters: budget band, days, type (trek/relax/international) |
 | `/series/[series]` | Series landing | Cover, intro, grid of places/trips |
 | `/places/[slug]` | Place page | Season, permits/visa facts with sources, spots list, all trips at this place, FAQ |
 | `/search` | Search | Client-side search over a prebuilt index (Pagefind or a small JSON index) |
-| `/about`, `/privacy`, `/affiliate-disclosure` | Static | Plain pages |
-| `/go/:partner/:id` (API) | Affiliate redirect | Logs click, 302 to partner URL |
-| `/admin` | Simple admin | Cloudflare Access protected. Edit `place_facts`, `month_picks`, `affiliate_links`; see stale facts (> 90 days) |
+| `/about`, `/privacy` | Static | Plain pages |
+| `/admin` | Simple admin | Cloudflare Access protected. Edit `place_facts`, `month_picks`; see stale facts (> 90 days) |
 
 ### v2 (after launch)
 - Saved trips (magic-link email login), "My trips" page, PDF export.
@@ -49,7 +50,7 @@ All screens are designed at 390px first, then 768px and 1280px.
 - Answer above the fold: days, ₹ total, best months visible before the video loads.
 - Sticky bottom bar on trip pages: Save · Share · Ask Kuttan (Ask hidden until the agent flag is on).
 - Kuttan appears in hero, empty states, loading and 404 — not on every card.
-- Trust: "last checked" date, "we did this trip" badge, receipt screenshots where available.
+- Trust: sources and "last checked" dates on facts; budgets labelled as estimates. The "we did this trip" badge appears only on a trip the owner actually took (`we_did_this: true`).
 - Language toggle ML/EN in the header; remember choice in a cookie.
 - Dark mode via `prefers-color-scheme` + toggle.
 
@@ -65,14 +66,14 @@ title_en: "Hornbill Festival, Kohima: 5 days from Kochi"
 series: northeast            # northeast | international | uttarakhand | weekend
 place: kohima                # places/<slug>
 days: 5
-budget_inr: 24870            # exact, per person
+budget_inr: 24870            # estimated, per person
 budget_split: { travel: 0, stay: 0, food: 0, entry: 0, other: 0 }
 start_city: kochi            # kochi | kozhikode | thiruvananthapuram | kannur
 best_months: [dec]
 video: { youtube_id: "", instagram_url: "" }
 cover: r2://covers/hornbill.avif
 last_checked: 2026-12-04
-we_did_this: true
+we_did_this: false           # true only if the owner actually took this trip
 itinerary:
   - day: 1
     title_en: "..."
@@ -83,7 +84,6 @@ reach_from_kerala:
     route_en: "Kochi → Guwahati → Dimapur"
     approx_hours: 0
     approx_cost_inr: 0
-affiliate: [{ partner: booking, ref: "..." }]
 ```
 **Implemented schema (Phase 1 step 3, `packages/shared/src/content.ts`)** differs from the example above in these ways:
 - A fact we don't have yet is `null` (shown as "TBD"); an empty list means TBD for `best_months`, `itinerary` and `reach_from_kerala`. `days`, `budget_inr`, each `budget_split` part, `start_city`, `last_checked`, coordinates and reach hours/costs can be `null`.
@@ -91,6 +91,7 @@ affiliate: [{ partner: booking, ref: "..." }]
 - `budget_split` must add up to `budget_inr` once every part is known. Itinerary days are numbered 1..n, one per day.
 - Stops gain optional `name_ml` and `note_ml`; reach entries gain `route_ml`. Places gain `state_or_country_ml` (rule 3: no English-only text on Malayalam pages).
 - Empty strings for `video.*` and `cover` mean "none".
+- No `affiliate` field while affiliate links are deferred. `budget_inr` is an estimate; `we_did_this` defaults to `false`.
 
 Body = the written guide (Malayalam with English toggle via `<Lang>` components or paired files — choose one approach and record it in an ADR).
 
@@ -108,8 +109,8 @@ _Deferred to Phase 5 (§8). Until then, place facts and month picks live in MDX/
 | --- | --- | --- |
 | `place_facts` | id, place_slug, fact_type (visa/permit/timing/price/other), label_en, label_ml, value, source_url, last_checked, updated_at | Admin-editable; shown on place + trip pages |
 | `month_picks` | id, month (1–12), place_slug, series, note_en, note_ml, sort | Drives `/months/*` |
-| `affiliate_links` | id, partner, place_slug, url, active | Used by `/go/*` |
-| `affiliate_clicks` | id, link_id, trip_slug, ts, country, referer_host | No IP stored |
+| `affiliate_links` | id, partner, place_slug, url, active | Deferred with affiliate links (§8 Later) |
+| `affiliate_clicks` | id, link_id, trip_slug, ts, country, referer_host | Deferred; no IP stored |
 | `users` | id, email, lang_pref, created_at | v2 |
 | `saved_trips` | id, user_id, trip_slug, params_json, created_at | v2 |
 | `content_gaps` | id, question_hash, lang, count, last_seen | Written by the agent developer later; create the table now |
@@ -118,12 +119,12 @@ Static pages read facts at build time; a deploy hook rebuilds the site when admi
 
 ## 5. API (Hono Worker)
 
-_`/health` and `/go/*` come in Phase 3 (launch); the `/agent/ask` stub in Phase 4; the rest in Phase 5 (§8)._
+_`/health` comes in Phase 3 (launch); the `/agent/ask` stub in Phase 4; `/go/*` when affiliate links return (§8 Later); the rest in Phase 5._
 
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/health` | Liveness |
-| GET | `/go/:partner/:id` | Affiliate redirect + click log |
+| GET | `/go/:partner/:id` | Affiliate redirect + click log (deferred) |
 | GET | `/facts/:place` | Facts for a place (KV-cached) |
 | POST | `/admin/facts` etc. | CRUD for admin tables (Cloudflare Access JWT required) |
 | POST | `/admin/rebuild` | Trigger web deploy hook |
@@ -176,7 +177,7 @@ export type AskResponse = {
 - [x] `packages/config/brand.ts` with name, tagline, colours; Tailwind preset; light/dark tokens. (Colours provisional until step 4.)
 - [x] i18n (ml default, en) with header toggle; Malayalam font loaded and tested. (ADR-004 for fonts.)
 - [x] Content collections + zod schemas; 3 sample trips and their places seeded (placeholders where facts are missing). (Drafts; every fact TBD until the planning doc arrives.)
-- [ ] Pages: Home, Trip, Month, Series, Place, About, Privacy, Affiliate disclosure, 404.
+- [ ] Pages: Home, Trip, Month, Series, Place, About, Privacy, 404. Stunning UI is the priority: it is what turns Reel viewers into readers.
 - [ ] Map (lazy-loaded island, free tiles e.g. MapLibre + OSM-based tiles) and lazy video embed.
 - [ ] Search page working on built index.
 - [ ] Deployed to Cloudflare (preview + production) on the free `*.workers.dev` address, Lighthouse mobile ≥ 90 on Trip page.
@@ -189,12 +190,11 @@ Runs on the `*.workers.dev` address from Phase 1; moving to the custom domain la
 - [ ] Month picks as a content file (instead of the `month_picks` table) driving `/months/*`.
 - [ ] `pnpm content:check`: required fields, no TBD in published trips, `last_checked` older than 90 days, balanced `<Lang>` blocks.
 - [ ] Sitemap, robots, hreflang, structured data (`TouristTrip`, `FAQPage`), per-trip Open Graph images.
-- [ ] 5 real trips published (owner supplies content).
+- [ ] 5 itineraries published, each linked from its Reel (owner supplies content).
 
 ### Phase 3 — Launch on the custom domain (was the domain part of old Phase 2)
 - [ ] Custom domain on Cloudflare; switch `site` and re-check canonical/hreflang/sitemap URLs.
 - [ ] Minimal Hono Worker (`apps/api`) with `/health`.
-- [ ] `/go/:partner/:id` affiliate redirects with click logging (Analytics Engine, see §9 risks), once at least one affiliate program is approved; affiliate disclosure live.
 - [ ] Turnstile on any form that exists by then; CSP headers.
 
 ### Phase 4 — Agent slot (after launch; owner decision 2026-12-04)
@@ -207,7 +207,7 @@ Not part of the initial build: v1 is the itinerary site. Hidden UI hooks already
 Start this when one of these is true: someone other than the owner edits facts, facts change often enough that editing MDX and pushing is a burden, the agent developer needs `content_gaps`, or v2 features need storage.
 - [ ] D1 schema + migrations via Drizzle; seed script (imports the MDX facts and month picks).
 - [ ] Hono API routes in section 5; caching; rate limiting.
-- [ ] `/admin` behind Cloudflare Access: facts, month picks, affiliate links, stale-facts list; rebuild hook.
+- [ ] `/admin` behind Cloudflare Access: facts, month picks, affiliate links, stale-facts list; rebuild hook. (Affiliate links screen only once affiliate links return.)
 - [ ] Trip/place pages read facts from D1 at build time with "last checked".
 
 ### Phase 6 — v2 features (was Phase 5)
@@ -215,10 +215,13 @@ Start this when one of these is true: someone other than the owner edits facts, 
 - [ ] Remix UI wired to the agent endpoint once the agent developer ships it.
 - [ ] Newsletter signup.
 
+### Later — Affiliate links (removed from v1 by the owner, 2026-12-04)
+- [ ] `/go/:partner/:id` redirects with click logging (Analytics Engine, see §9 risks), `affiliate` field on trips, book buttons, `/affiliate-disclosure` page, CLAUDE.md rule 9.
+
 ## 9. Open items
 - Final brand name + domain.
 - ~~Malayalam/English body content approach~~: decided in ADR-001 (inline `<Lang>` blocks). Language URLs are in ADR-002 (`/` = ML, `/en/` = EN). Toolchain versions are in ADR-003. Fonts are in ADR-004.
-- Which affiliate programs are approved (Booking.com, Agoda, GetYourGuide, Travelpayouts…).
+- Affiliate programs: deferred until affiliate links return (§8 Later).
 - **Planning doc missing from the repo.** §3 "Seed content" refers to a month-by-month table and place list that isn't in `docs/`. Until the owner adds it (e.g. `docs/planning.md`), seed trips use real place names only, and every price, timing, permit and visa fact is `TBD`.
 
 - **Malayalam UI strings need a native-speaker review** before launch (`apps/web/src/i18n/ml.ts`, brand tagline).
@@ -230,7 +233,7 @@ Start this when one of these is true: someone other than the owner edits facts, 
 Re-check these against Cloudflare's current free-plan limits before Phase 3; the limits change.
 - **KV writes (free plan: about 1,000 a day).** "KV caches API reads for 5 minutes" (§4) means one KV write per key every 5 minutes. With about 60 places that's about 17,000 writes a day, so the cap runs out by mid-morning. Plan: cache GET responses with the Workers Cache API (`caches.default`, no write quota). Keep KV for rarely-changing data, refreshed when admin saves. The §4 wording gets updated in Phase 3.
 - **Rate limiting** must not count requests in KV, for the same reason. Plan: the Workers Rate Limiting binding if the free plan offers it, else a SQLite-backed Durable Object.
-- **Click logging** (`affiliate_clicks`) is one D1 write per click; a viral spike could reach the daily write cap. Plan: Workers Analytics Engine for raw clicks, with daily rollups into D1.
+- **Click logging** (`affiliate_clicks`, deferred with affiliate links) is one D1 write per click; a viral spike could reach the daily write cap. Plan: Workers Analytics Engine for raw clicks, with daily rollups into D1.
 - **Map JS vs the 100 KB budget.** MapLibre GL alone is several hundred KB. Plan: show a static placeholder first and load MapLibre only when the reader taps "Show map"; it is excluded from the initial-load budget, and that exclusion is documented. Tiles: the OSM Foundation tile servers' usage policy forbids this kind of app use. Use OpenFreeMap (free, no key) or a Protomaps `.pmtiles` extract on R2.
 - **Open Graph images in Malayalam.** Satori/resvg-style OG generators don't shape complex scripts, so Malayalam conjuncts would render broken. Plan (Phase 2): render OG images with English titles plus the brand, or pre-render through a headless browser at build time.
 - **Malayalam font weight.** A full Malayalam font with several weights costs a lot over Indian 4G. Plan: subset WOFF2 (Malayalam + Latin ranges), at most 2 weights, preload one, `font-display: swap`.

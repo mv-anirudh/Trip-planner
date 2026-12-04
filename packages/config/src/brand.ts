@@ -12,8 +12,8 @@ export const brand = {
   guide: { ml: 'കുട്ടൻ', en: 'Kuttan' },
   // TODO(owner): Malayalam tagline needs a native-speaker review before launch.
   tagline: {
-    ml: 'കേരളത്തിൽ നിന്ന് തുടങ്ങുന്ന, ഞങ്ങൾ പോയി നോക്കിയ യാത്രാ പ്ലാനുകൾ',
-    en: 'Tested trip plans that start from Kerala',
+    ml: 'കേരളത്തിൽ നിന്ന് തുടങ്ങുന്ന യാത്രാ പ്ലാനുകൾ, മലയാളത്തിൽ',
+    en: 'Trip plans that start from Kerala, in Malayalam',
   },
   /**
    * PROVISIONAL palette: structural placeholder so light/dark tokens work from
