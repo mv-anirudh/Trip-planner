@@ -102,6 +102,8 @@ Seed with the month-by-month table and place list from the planning doc (Northea
 
 ## 4. Database (D1 via Drizzle)
 
+_Deferred to Phase 5 (§8). Until then, place facts and month picks live in MDX/content files with the same fields._
+
 | Table | Columns | Notes |
 | --- | --- | --- |
 | `place_facts` | id, place_slug, fact_type (visa/permit/timing/price/other), label_en, label_ml, value, source_url, last_checked, updated_at | Admin-editable; shown on place + trip pages |
@@ -115,6 +117,8 @@ Seed with the month-by-month table and place list from the planning doc (Northea
 Static pages read facts at build time; a deploy hook rebuilds the site when admin edits facts. KV caches API reads for 5 minutes.
 
 ## 5. API (Hono Worker)
+
+_Phase 3 needs only `/health` and the `/agent/ask` stub; `/go/*` comes in Phase 4; the rest in Phase 5 (§8)._
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -173,25 +177,36 @@ export type AskResponse = {
 - [ ] Pages: Home, Trip, Month, Series, Place, About, Privacy, Affiliate disclosure, 404.
 - [ ] Map (lazy-loaded island, free tiles e.g. MapLibre + OSM-based tiles) and lazy video embed.
 - [ ] Search page working on built index.
-- [ ] Deployed to Cloudflare (preview + production), Lighthouse mobile ≥ 90 on Trip page.
+- [ ] Deployed to Cloudflare (preview + production) on the free `*.workers.dev` address, Lighthouse mobile ≥ 90 on Trip page.
 
-### Phase 2 — Launch v1 (1–7 Jan 2027)
-- [ ] Custom domain, sitemap, OG images, structured data.
-- [ ] `/go/:partner/:id` redirects with click logging.
+_Plan changed on 2026-12-04 (owner decision): the custom domain takes time, and nothing in v1 needs a database yet, so launch work that doesn't need the domain moves up, the domain moves to Phase 4, and the backend waits until a feature actually needs it. Old phase numbers: old 2 → split into new 2 and 4; old 3 → new 5; old 4 → new 3. Dates after Phase 1 are to be re-set by the owner._
+
+### Phase 2 — Real content + SEO on the free address
+Runs on the `*.workers.dev` address from Phase 1; moving to the custom domain later is a config change (`site` in `astro.config.mjs`).
+- [ ] Place facts (visa/permit/timing/price) in the place MDX files, each with `source_url` and `last_checked`, shown on place and trip pages. Same fields as the `place_facts` table in §4, so they can move to D1 later without changing pages.
+- [ ] Month picks as a content file (instead of the `month_picks` table) driving `/months/*`.
+- [ ] `pnpm content:check`: required fields, no TBD in published trips, `last_checked` older than 90 days, balanced `<Lang>` blocks.
+- [ ] Sitemap, robots, hreflang, structured data (`TouristTrip`, `FAQPage`), per-trip Open Graph images.
 - [ ] 5 real trips published (owner supplies content).
 
-### Phase 3 — Backend + admin (8–21 Jan 2027)
-- [ ] D1 schema + migrations via Drizzle; seed script.
-- [ ] Hono API routes in section 5; KV caching; rate limiting.
-- [ ] `/admin` behind Cloudflare Access: facts, month picks, affiliate links, stale-facts list; rebuild hook.
-- [ ] Trip/place pages show facts from D1 at build time with "last checked".
-
-### Phase 4 — Agent slot (alongside Phase 3)
-- [ ] Shared agent types, `/agent/ask` stub, `apps/api/src/agent/README.md`.
+### Phase 3 — Agent slot (was Phase 4; unblocks the agent developer early)
+- [ ] Shared agent types, `/agent/ask` stub, `apps/api/src/agent/README.md`. Needs only a minimal Hono Worker (`/health` + the stub), no database.
 - [ ] Chat sheet UI shell (bottom sheet on mobile, side panel on desktop) behind `FEATURE_AGENT`.
-- [ ] `pnpm content:export`.
+- [ ] `pnpm content:export` (reads the MDX content, so it works without D1).
 
-### Phase 5 — v2 features (Feb 2027)
+### Phase 4 — Launch on the custom domain (was the domain part of Phase 2)
+- [ ] Custom domain on Cloudflare; switch `site` and re-check canonical/hreflang/sitemap URLs.
+- [ ] `/go/:partner/:id` affiliate redirects with click logging (Analytics Engine, see §9 risks), once at least one affiliate program is approved; affiliate disclosure live.
+- [ ] Turnstile on any form that exists by then; CSP headers.
+
+### Phase 5 — Backend + admin (was Phase 3; start only when needed)
+Start this when one of these is true: someone other than the owner edits facts, facts change often enough that editing MDX and pushing is a burden, the agent developer needs `content_gaps`, or v2 features need storage.
+- [ ] D1 schema + migrations via Drizzle; seed script (imports the MDX facts and month picks).
+- [ ] Hono API routes in section 5; caching; rate limiting.
+- [ ] `/admin` behind Cloudflare Access: facts, month picks, affiliate links, stale-facts list; rebuild hook.
+- [ ] Trip/place pages read facts from D1 at build time with "last checked".
+
+### Phase 6 — v2 features (was Phase 5)
 - [ ] Magic-link auth, saved trips, PDF export, WhatsApp share polish.
 - [ ] Remix UI wired to the agent endpoint once the agent developer ships it.
 - [ ] Newsletter signup.

@@ -34,39 +34,49 @@ Work in this order, and after each step run typecheck, lint and tests, then show
 Finish by running Lighthouse (mobile) on one trip page and reporting the scores and the JS size. Tick the Phase 1 checkboxes in docs/SPEC.md and list anything deferred under "Open items".
 ```
 
-## Prompt 2 — Phase 2: launch v1
+## Prompt 2 — Phase 2: real content + SEO on the free address
 
 ```
-Implement Phase 2 from docs/SPEC.md.
-- Sitemap, robots, hreflang, per-trip Open Graph images (generated at build), structured data (TouristTrip, FAQPage).
-- apps/api: Hono Worker with /health and /go/:partner/:id (302 + click log). Until D1 exists, store affiliate links in a typed config file and log clicks with console + Workers Analytics Engine if available on the free plan; otherwise just console.
-- A content checklist script (`pnpm content:check`) that fails if a trip has missing required fields, TBD in published trips, or last_checked older than 90 days.
-- Domain setup steps written in README (I'll do the DNS myself).
+Implement Phase 2 from docs/SPEC.md section 8 (plan changed 2026-12-04: no custom domain and no database yet).
+- Place facts in the place MDX files (same fields as the place_facts table in section 4, each with source_url and last_checked), shown on place and trip pages with "last checked".
+- Month picks as a content file driving /months/*.
+- `pnpm content:check` that fails if a trip has missing required fields, TBD in published trips, last_checked older than 90 days, or unbalanced <Lang> blocks.
+- Sitemap, robots, hreflang, per-trip Open Graph images (generated at build), structured data (TouristTrip, FAQPage), all on the *.workers.dev address.
 Run all checks and update the spec checkboxes.
 ```
 
-## Prompt 3 — Phase 3: backend + admin
+## Prompt 3 — Phase 3: agent slot (stub only)
 
 ```
-Implement Phase 3 from docs/SPEC.md.
-- packages/db: Drizzle schema for every table in section 4, migrations, local + remote migrate scripts, seed script from the month-by-month data.
-- apps/api: all routes in section 5 (except /saves), zod validation, consistent error shape, KV caching (5 min) for GET routes, simple rate limiting on write routes.
-- /admin in apps/web: protected by Cloudflare Access (verify the JWT in the API). Screens: facts, month picks, affiliate links, stale-facts list (> 90 days), "Rebuild site" button calling the deploy hook.
-- Trip and place pages read facts at build time and show "last checked".
-- Worker tests with @cloudflare/vitest-pool-workers for every route.
-Stay within D1 free-tier limits; explain the expected reads per page view.
-```
-
-## Prompt 4 — Phase 4: agent slot (stub only)
-
-```
-Implement Phase 4 from docs/SPEC.md section 6. Another developer owns the agent; do NOT build retrieval, embeddings, prompts or model calls.
+Implement Phase 3 from docs/SPEC.md section 8 and section 6. Another developer owns the agent; do NOT build retrieval, embeddings, prompts or model calls.
 - packages/shared/src/agent.ts with the exact types in the spec.
-- POST /agent/ask stub: validates AskRequest with zod, verifies Turnstile, returns a canned AskResponse citing one seeded trip. Leave a clear TODO and keep code isolated in apps/api/src/agent/.
+- apps/api: minimal Hono Worker with /health and POST /agent/ask stub (no database). The stub validates AskRequest with zod, verifies Turnstile, returns a canned AskResponse citing one seeded trip. Leave a clear TODO and keep code isolated in apps/api/src/agent/.
 - apps/api/src/agent/README.md: how to plug in, the contract, which wrangler bindings she should add (Vectorize, AI, AI Gateway) and where.
 - Chat sheet UI (bottom sheet on mobile, side panel on desktop) behind FEATURE_AGENT. Renders answer markdown, citations as links, and TripCards. Loading and error states with Kuttan.
-- `pnpm content:export` → dist/content.json with trips, places and facts (with source_url and last_checked).
+- `pnpm content:export` → dist/content.json with trips, places and facts (with source_url and last_checked), read from the MDX content.
 Add tests for the stub and the export.
+```
+
+## Prompt 4 — Phase 4: launch on the custom domain
+
+```
+Implement Phase 4 from docs/SPEC.md section 8.
+- Domain setup steps written in README (I'll do the DNS myself); switch `site` and re-check canonical, hreflang and sitemap URLs.
+- /go/:partner/:id on the API (302 + click log via Workers Analytics Engine, see the risks in section 9). Affiliate links in a typed config file until the database exists.
+- Turnstile on any form that exists, CSP headers.
+Run all checks and update the spec checkboxes.
+```
+
+## Prompt 4b — Phase 5: backend + admin (only when needed, see the triggers in SPEC section 8)
+
+```
+Implement Phase 5 from docs/SPEC.md.
+- packages/db: Drizzle schema for every table in section 4, migrations, local + remote migrate scripts, a seed script that imports the facts and month picks from the MDX content.
+- apps/api: all routes in section 5 (except /saves), zod validation, consistent error shape, caching for GET routes, simple rate limiting on write routes (follow the free-plan risks in section 9).
+- /admin in apps/web: protected by Cloudflare Access (verify the JWT in the API). Screens: facts, month picks, affiliate links, stale-facts list (> 90 days), "Rebuild site" button calling the deploy hook.
+- Trip and place pages read facts from D1 at build time and show "last checked".
+- Worker tests with @cloudflare/vitest-pool-workers for every route.
+Stay within D1 free-tier limits; explain the expected reads per page view.
 ```
 
 ## Prompt 5 — Review pass (run any time)
@@ -83,4 +93,5 @@ Report findings ranked by severity with file:line, then fix the high-severity on
 - Keep sessions short; `/clear` between phases.
 - If Claude Code proposes changing the stack, ask it to write an ADR first.
 - Commit after every green step so you can roll back.
+- Phase order changed on 2026-12-04 (see SPEC section 8): content + SEO, then the agent slot, then the domain, and the backend only when needed.
 - When the agent developer starts, share `docs/SPEC.md` section 6, `apps/api/src/agent/README.md` and `dist/content.json`.
