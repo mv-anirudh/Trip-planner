@@ -1,0 +1,114 @@
+# Kuttante Koode · trip plans
+
+Mobile-first itinerary pages for the [@kuttante_koode](https://www.instagram.com/kuttante_koode/) reels. Each reel gets one page, such as `/kolukkumalai-vattavada`. The page has the route map, a day-by-day plan, a budget calculator and a share button for WhatsApp.
+
+Built with Next.js (App Router), TypeScript and Tailwind CSS. Every page is generated at build time, and there is no database or login.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build; fails if a trip file is invalid
+npm start          # serve the production build
+npm test           # budget maths and trip-file checks
+npm run lint
+```
+
+Node 20.9 or newer.
+
+## Add a new trip
+
+1. Copy a file in `content/trips/` and rename it to the new slug, for example `content/trips/jibhi-winter.json`. The file name must match `slug`.
+2. Fill in the fields (see below). Set `"status": "draft"` while you work. Drafts show in `npm run dev` but are left out of the live site.
+3. Run `npm run build`. If a field is missing or wrong, the build stops and names the file and the field.
+4. Set `"status": "published"`, commit and push. Vercel deploys it.
+
+### Fields
+
+| Field | What it is |
+| --- | --- |
+| `slug` | The URL: `kuttantekoode.in/<slug>`. Lowercase words joined by hyphens. |
+| `shortSlugs` | Extra short links that redirect to the page, such as `["kolu"]`. UTM tags carry over (`/kolu?utm_source=ig`). |
+| `order` | Position on the home page. |
+| `title`, `titleMl` | Full trip name in English and Malayalam. Used for the browser tab and link previews. |
+| `places` | The big hero lines. The first place is shown largest. Each has `name` and `nameMl`. |
+| `hook` | One line under the title: the reason to open the plan. |
+| `tagline` | Short line for cards and link previews, such as `3 days · from Kochi`. |
+| `shareText` | The WhatsApp message. The page link is added after it. |
+| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows) or `snow` (snow ranges, falling snow). |
+| `heroGradient` | Two colours for the sky, top to bottom, such as `["#f29a5a", "#f9e6c0"]`. |
+| `accent` | The trip's accent colour. |
+| `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget` or `difficulty`. The `budget` chip is shown dark. |
+| `atAGlance` | Key facts. `icon` is `route`, `season`, `trick`, `transport`, `border`, `altitude` or `cold`. Set `"highlight": true` on "the trick" to show it in yellow. |
+| `route.stops` | Stops in order, with `name`, `nameMl`, `lat`, `lon`. |
+| `route.lineGeoJSON` | A GeoJSON FeatureCollection of LineStrings. Each has `properties.mode` (`car`, `jeep`, `walk`, `train`, `toytrain`, `bus`) and `properties.approx`. |
+| `route.approx` | `true` shows the "approx. route" note. |
+| `infoChecked` | When timings and closures were last checked, such as `Dec 2026`. |
+| `days` | `day` (number, or text like `"12–13"`), `title`, `steps` (`time` is optional), `tips`, `warnings` and `night` (a place, or `null`). |
+| `budget` | See below. |
+| `beforeYouGo` | Lists for `book`, `money`, `packing` (becomes the tickable checklist) and `safety`. |
+| `reels` | `{ "platform": "instagram" \| "youtube", "url", "title" }`. While this is empty, "Watch the reel" opens the Instagram profile. |
+| `sources` | Links used to check the facts. Shown in small print at the bottom. |
+
+### Budget
+
+```json
+"budget": {
+  "status": "ready",
+  "groupDefault": 4,
+  "groupOptions": [2, 4, 6],
+  "basisNote": "One car from Kochi, budget homestays",
+  "items": [
+    { "label": "Fuel", "basis": "perGroup", "min": 3200, "max": 3200 },
+    { "label": "Jeep", "basis": "perVehicle", "capacity": 6, "min": 3100, "max": 3500 },
+    { "label": "Stay", "basis": "perPerson", "min": 750, "max": 1100 }
+  ],
+  "midRange": { "min": 9000, "max": 11000, "note": "For a group of 4." },
+  "notes": ["Christmas and New Year rates can be higher."],
+  "lastChecked": "Dec 2026"
+}
+```
+
+- `perPerson`: each person pays this.
+- `perGroup`: one cost shared by everyone, such as fuel for one car.
+- `perVehicle`: cost per vehicle that seats `capacity` people. With 7 people and a 6-seat jeep, it counts 2 jeeps.
+
+The page totals the lines for the chosen group size and rounds to the nearest ₹100. Keep the budget chip in the hero in step with that total; `npm test` checks it. Set `"status": "todo"` to show "Budget coming soon" instead.
+
+### Route lines from a reel's map
+
+The reels' map builder already makes the route. To turn its JSON into `route.lineGeoJSON`:
+
+```bash
+node scripts/reels-map-to-geojson.mjs path/to/kolumap.json drive1:car jeep:jeep:approx walk:walk:approx drive2:car:approx
+```
+
+Each argument is `<leg in the JSON>:<mode>[:approx]`. The script simplifies the lines (to about 65 m) and prints the FeatureCollection to paste in.
+
+## Deploy on Vercel
+
+1. Import the GitHub repo at vercel.com/new. The defaults work (framework: Next.js).
+2. Optional: set `NEXT_PUBLIC_SITE_URL` (for example `https://kuttantekoode.in`) once a domain is connected. Without it, link previews and the sitemap use the Vercel production address.
+3. Push to `main` to deploy.
+
+After deploying, paste a trip link into WhatsApp to check the preview image. Then run [PageSpeed Insights](https://pagespeed.web.dev/) on it.
+
+## How it's put together
+
+- `content/trips/*.json` holds one file per trip, checked against `lib/schema.ts` at build time.
+- `app/[slug]/page.tsx` is the trip page. `opengraph-image.tsx` makes its link preview. Previews use the English title, because the image renderer can't shape Malayalam.
+- The route map's preview is an SVG drawn at build time (`lib/geo.ts`), using real state boundaries in `data/india-states.geojson`. The live MapLibre map and its tiles (OpenFreeMap) load only after someone taps "Open live map".
+- Sharing uses the phone's share sheet where the browser has one. Otherwise it is a WhatsApp link, so it works in Instagram's in-app browser. Packing ticks are saved in localStorage when the browser allows it.
+- The theme is light only. The page tells in-app browsers not to auto-darken it.
+- Fonts are Noto Sans (with a width axis for the condensed headings) and Noto Sans Malayalam, self-hosted through `next/font`. `app/fonts/rupee.woff2` is a 1.6 KB cut of Noto Sans that holds only ₹. Without it, every page with a price downloads a 284 KB font file for that one character.
+- "Save as PDF" prints the page with print styles. There is no separate PDF file.
+
+## Credits
+
+- State boundaries: [DataMeet](https://github.com/datameet/maps), CC BY 2.5 IN.
+- Live map: © OpenStreetMap contributors, tiles by OpenFreeMap.
+- Fonts: Noto Sans and Noto Sans Malayalam, SIL Open Font License.
+- Illustrations: drawn in code from the Kuttante Koode reels' flat kit.
+
+Every page ends with a disclaimer: the plans are sample itineraries for reference, and prices are approximate.

@@ -1,0 +1,27 @@
+import type { Trip } from "@/lib/schema";
+
+export function Disclaimer({ trip }: { trip: Trip }) {
+  return (
+    <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
+      <p>
+        This is a sample itinerary for planning reference only. Prices, timings, road access and closures change with season and weather. Verify with official sources before you travel.
+        Travel at your own risk.
+      </p>
+      <p className="mt-1.5">
+        Info last checked: {trip.infoChecked}
+        {trip.budget.lastChecked ? ` · Prices last checked: ${trip.budget.lastChecked}` : ""}.
+      </p>
+      {trip.sources.length > 0 && (
+        <p className="mt-1.5">
+          Sources:{" "}
+          {trip.sources.map((s, i) => (
+            <span key={s.url}>
+              {i > 0 && ", "}
+              <a href={s.url} rel="noopener" className="underline">{s.title}</a>
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
+  );
+}

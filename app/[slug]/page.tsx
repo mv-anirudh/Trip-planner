@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+import { SiteFooter } from "@/components/brand/SiteFooter";
+import { AtAGlance } from "@/components/trip/AtAGlance";
+import { BeforeYouGo } from "@/components/trip/BeforeYouGo";
+import { Budget } from "@/components/trip/Budget";
+import { DayTimeline } from "@/components/trip/DayTimeline";
+import { Disclaimer } from "@/components/trip/Disclaimer";
+import { EndCard } from "@/components/trip/EndCard";
+import { Hero } from "@/components/trip/Hero";
+import { ReelLinks } from "@/components/trip/ReelLinks";
+import { RouteMap } from "@/components/trip/RouteMap";
+import { StickyBar } from "@/components/trip/StickyBar";
+import { siteUrl } from "@/lib/site";
+import { getTrip, publishedTrips } from "@/lib/trips";
+
+// Every trip page is built ahead of time; unknown slugs get the 404 page.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return publishedTrips().map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const trip = getTrip(slug);
+  if (!trip) return {};
+  const description = `${trip.tagline}. ${trip.hook}`;
+  return {
+    title: trip.title,
+    description,
+    alternates: { canonical: `/${trip.slug}` },
+    openGraph: { title: `${trip.title} · ${trip.tagline}`, description, url: `/${trip.slug}`, type: "article" },
+    twitter: { card: "summary_large_image", title: trip.title, description },
+  };
+}
+
+export default async function TripPage({ params }: PageProps<"/[slug]">) {
+  const { slug } = await params;
+  const trip = getTrip(slug);
+  if (!trip) notFound();
+  const shareUrl = new URL(`/${trip.slug}`, siteUrl()).toString();
+
+  return (
+    <div style={{ "--trip-accent": trip.accent } as CSSProperties} className="pb-24 md:pb-0">
+      <Hero trip={trip} shareUrl={shareUrl} />
+      <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
+        <AtAGlance trip={trip} />
+        <RouteMap trip={trip} />
+        <DayTimeline trip={trip} />
+        <Budget trip={trip} />
+        <BeforeYouGo trip={trip} />
+        <ReelLinks trip={trip} />
+        <EndCard trip={trip} shareUrl={shareUrl} />
+        <Disclaimer trip={trip} />
+      </main>
+      <SiteFooter />
+      <StickyBar trip={trip} shareUrl={shareUrl} />
+    </div>
+  );
+}

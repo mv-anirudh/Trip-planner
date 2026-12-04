@@ -1,0 +1,359 @@
+{
+  "slug": "kolukkumalai-vattavada",
+  "shortSlugs": [
+    "kolu"
+  ],
+  "status": "published",
+  "order": 1,
+  "title": "Kolukkumalai Sunrise + Vattavada",
+  "titleMl": "കൊളുക്കുമല സൂര്യോദയം + വട്ടവട",
+  "places": [
+    {
+      "name": "Kolukkumalai",
+      "nameMl": "കൊളുക്കുമല"
+    },
+    {
+      "name": "Vattavada",
+      "nameMl": "വട്ടവട"
+    }
+  ],
+  "hook": "Most people leave Munnar at 2:45 AM for this sunrise. Sleep in Suryanelli instead. The jeep stand is next door.",
+  "tagline": "3 days · from Kochi",
+  "shareText": "ചങ്കേ, ഇത് നോക്ക്! കൊളുക്കുമല sunrise + വട്ടവട, കൊച്ചിയിൽ നിന്ന് 3 ദിവസത്തെ plan. നമുക്ക് പോയാലോ?",
+  "scene": "tea",
+  "heroGradient": [
+    "#f29a5a",
+    "#f9e6c0"
+  ],
+  "accent": "#e2452f",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "3 days · 2 nights"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹4,700–6,100 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Strawberries Nov–Feb"
+    },
+    {
+      "icon": "difficulty",
+      "text": "Rough jeep · 1.25 km walk"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Route",
+      "value": "Kochi → Munnar → Suryanelli → Kolukkumalai → Vattavada → Kochi"
+    },
+    {
+      "icon": "trick",
+      "label": "The trick",
+      "value": "Don't start from Munnar at 2:45 AM. Stay in Suryanelli, where the jeep stand is next door.",
+      "highlight": true
+    },
+    {
+      "icon": "season",
+      "label": "Best time",
+      "value": "Sunrise is around 6:00–6:40 AM. Strawberries are in season Nov–Feb."
+    },
+    {
+      "icon": "transport",
+      "label": "Getting around",
+      "value": "Your own car from Kochi. Kolukkumalai is reached only by 4×4 jeep from Suryanelli: 11 km offroad, then a ~1.25 km walk."
+    },
+    {
+      "icon": "border",
+      "label": "Good to know",
+      "value": "Kolukkumalai is across the border, in Theni district, Tamil Nadu. Vattavada is a farming village 44 km from Munnar on the Top Station road."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Kochi",
+        "nameMl": "കൊച്ചി",
+        "lat": 9.967,
+        "lon": 76.318
+      },
+      {
+        "name": "Munnar",
+        "nameMl": "മൂന്നാർ",
+        "lat": 10.0889,
+        "lon": 77.0597
+      },
+      {
+        "name": "Lockhart Gap",
+        "nameMl": "ലോക്ക്ഹാർട്ട് ഗ്യാപ്",
+        "lat": 10.0354,
+        "lon": 77.1523
+      },
+      {
+        "name": "Anayirangal Dam",
+        "nameMl": "ആനയിറങ്ങൽ ഡാം",
+        "lat": 10.018,
+        "lon": 77.207
+      },
+      {
+        "name": "Suryanelli",
+        "nameMl": "സൂര്യനെല്ലി",
+        "lat": 10.047,
+        "lon": 77.214
+      },
+      {
+        "name": "Kolukkumalai",
+        "nameMl": "കൊളുക്കുമല",
+        "lat": 10.0795,
+        "lon": 77.2385
+      },
+      {
+        "name": "Vattavada",
+        "nameMl": "വട്ടവട",
+        "lat": 10.1697,
+        "lon": 77.2584
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.3183, 9.9668], [76.3176, 9.9368], [76.3304, 9.9396], [76.3351, 9.943], [76.3318, 9.9502], [76.3433, 9.954], [76.3585, 9.9577], [76.3585, 9.9512], [76.3621, 9.9518], [76.368, 9.9461], [76.3739, 9.9437], [76.3774, 9.9481], [76.384, 9.9494], [76.3864, 9.9532], [76.3908, 9.9533], [76.3913, 9.9551], [76.3939, 9.9542], [76.3958, 9.9552], [76.3982, 9.9542], [76.4004, 9.9547], [76.4047, 9.9575], [76.4084, 9.9653], [76.4119, 9.9659], [76.4161, 9.9644], [76.4195, 9.9654], [76.4258, 9.9711], [76.4301, 9.9703], [76.4326, 9.9712], [76.4375, 9.9694], [76.4433, 9.9705], [76.4489, 9.975], [76.4558, 9.9767], [76.4602, 9.9764], [76.4632, 9.9779], [76.4641, 9.9794], [76.4676, 9.9805], [76.4694, 9.9795], [76.4761, 9.9793], [76.4835, 9.9809], [76.4906, 9.9777], [76.4936, 9.9781], [76.4973, 9.977], [76.5001, 9.9745], [76.5056, 9.9765], [76.5109, 9.9759], [76.5191, 9.981], [76.5298, 9.9764], [76.5328, 9.9765], [76.5372, 9.98], [76.5462, 9.9807], [76.5483, 9.9796], [76.552, 9.9797], [76.5754, 9.9912], [76.5817, 9.9893], [76.5848, 9.9923], [76.5908, 9.9944], [76.5944, 9.9969], [76.5992, 9.9976], [76.5998, 10.001], [76.6027, 10.0026], [76.6052, 10.0074], [76.606, 10.0117], [76.6043, 10.0166], [76.6088, 10.0231], [76.6114, 10.036], [76.6154, 10.0424], [76.6154, 10.0468], [76.6173, 10.0481], [76.6152, 10.0548], [76.6157, 10.0592], [76.6235, 10.0647], [76.6262, 10.0646], [76.6327, 10.0608], [76.6387, 10.0591], [76.641, 10.0598], [76.6448, 10.0585], [76.659, 10.0592], [76.665, 10.0566], [76.667, 10.0581], [76.6825, 10.0582], [76.685, 10.0603], [76.6879, 10.0604], [76.7039, 10.0522], [76.7136, 10.0515], [76.7214, 10.0492], [76.7241, 10.0503], [76.7359, 10.0504], [76.7393, 10.052], [76.7468, 10.0503], [76.7564, 10.0505], [76.7585, 10.0488], [76.7612, 10.0486], [76.7647, 10.0498], [76.7653, 10.0517], [76.7671, 10.0532], [76.7733, 10.053], [76.7768, 10.0557], [76.7742, 10.0646], [76.7745, 10.0661], [76.782, 10.0669], [76.7824, 10.0656], [76.7855, 10.0655], [76.7916, 10.0634], [76.7957, 10.0653], [76.7999, 10.0632], [76.801, 10.0613], [76.8006, 10.0598], [76.8025, 10.0576], [76.8104, 10.0581], [76.8122, 10.0591], [76.8194, 10.0565], [76.8267, 10.0552], [76.84, 10.0478], [76.8406, 10.0468], [76.839, 10.0452], [76.8397, 10.0426], [76.8443, 10.041], [76.8467, 10.0386], [76.8497, 10.0389], [76.8532, 10.0372], [76.8565, 10.0375], [76.8603, 10.0362], [76.8616, 10.0369], [76.864, 10.0334], [76.8663, 10.0318], [76.8732, 10.0293], [76.8786, 10.0299], [76.8791, 10.028], [76.8827, 10.0273], [76.8845, 10.0275], [76.8862, 10.029], [76.8879, 10.0286], [76.8896, 10.0296], [76.8932, 10.0284], [76.8965, 10.0299], [76.8973, 10.0287], [76.9012, 10.0283], [76.9049, 10.0265], [76.9061, 10.0245], [76.9156, 10.022], [76.9164, 10.0211], [76.9235, 10.0199], [76.9267, 10.0176], [76.9278, 10.0177], [76.9285, 10.0194], [76.9334, 10.0195], [76.9375, 10.0175], [76.9386, 10.0156], [76.9408, 10.0157], [76.944, 10.0142], [76.9508, 10.0147], [76.9529, 10.0159], [76.9554, 10.0142], [76.9671, 10.0135], [76.9684, 10.012], [76.9704, 10.0132], [76.9731, 10.0117], [76.976, 10.0129], [76.9802, 10.0113], [76.9844, 10.013], [76.9852, 10.0163], [76.9872, 10.0171], [76.994, 10.0178], [76.9983, 10.0162], [77.0007, 10.0173], [77.0008, 10.0224], [76.9997, 10.0234], [76.9943, 10.0251], [76.9931, 10.027], [76.9914, 10.0267], [76.9866, 10.029], [76.9859, 10.0335], [76.9891, 10.0347], [76.9925, 10.0381], [76.9952, 10.0377], [76.9993, 10.0392], [77.0041, 10.0391], [77.0094, 10.0371], [77.0132, 10.0376], [77.0182, 10.0366], [77.0189, 10.0394], [77.0212, 10.0393], [77.0238, 10.0407], [77.0241, 10.0398], [77.0297, 10.0376], [77.0321, 10.039], [77.0311, 10.0407], [77.0356, 10.0406], [77.0499, 10.0455], [77.0516, 10.0488], [77.0524, 10.0551], [77.0541, 10.0586], [77.0644, 10.0646], [77.0666, 10.0681], [77.066, 10.0693], [77.0609, 10.0696], [77.0631, 10.075], [77.0618, 10.0799], [77.0621, 10.0846], [77.0733, 10.0827], [77.0866, 10.0788], [77.0873, 10.0768], [77.0921, 10.0725], [77.0963, 10.0705], [77.0978, 10.0712], [77.0987, 10.0706], [77.0984, 10.0667], [77.1007, 10.0651], [77.1004, 10.064], [77.1024, 10.0643], [77.1035, 10.0635], [77.1026, 10.0578], [77.1063, 10.0563], [77.1073, 10.0532], [77.1112, 10.0501], [77.1127, 10.0468], [77.1125, 10.0454], [77.111, 10.0444], [77.1112, 10.0423], [77.1158, 10.0368], [77.1196, 10.036], [77.1258, 10.0372], [77.1331, 10.037], [77.1419, 10.035], [77.1471, 10.0356], [77.1512, 10.0343], [77.1524, 10.0355], [77.1518, 10.0371], [77.1542, 10.0378], [77.157, 10.0366], [77.1636, 10.0298], [77.1641, 10.029], [77.1624, 10.0283], [77.1643, 10.0258], [77.1753, 10.0218], [77.1779, 10.0218], [77.1792, 10.0195], [77.1811, 10.0196], [77.1826, 10.0171], [77.1868, 10.0146], [77.2011, 10.0107], [77.2051, 10.0049], [77.20703, 10.00929], [77.20747, 10.013], [77.20428, 10.03006], [77.20417, 10.03484], [77.20688, 10.03972], [77.214, 10.047]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "jeep",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[77.2148, 10.047], [77.2154, 10.04844], [77.21882, 10.04907], [77.2226, 10.05233], [77.22077, 10.05318], [77.21911, 10.0574], [77.21945, 10.05956], [77.22653, 10.0602], [77.22765, 10.06457], [77.22671, 10.0663], [77.22523, 10.06621], [77.2283, 10.06896], [77.2325, 10.06907], [77.23519, 10.07214], [77.23738, 10.07181], [77.23649, 10.07478], [77.2375, 10.0745]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[77.2375, 10.0745], [77.2395, 10.0775], [77.2385, 10.0795]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[77.214, 10.047], [77.20688, 10.03972], [77.20417, 10.03484], [77.20428, 10.03006], [77.20747, 10.013], [77.20703, 10.00929], [77.2051, 10.0049], [77.2011, 10.0107], [77.1868, 10.0146], [77.1826, 10.0171], [77.1811, 10.0196], [77.1792, 10.0195], [77.1779, 10.0218], [77.1753, 10.0218], [77.1643, 10.0258], [77.1624, 10.0283], [77.1641, 10.029], [77.1636, 10.0298], [77.157, 10.0366], [77.1542, 10.0378], [77.1518, 10.0371], [77.1524, 10.0355], [77.1512, 10.0343], [77.1471, 10.0356], [77.1419, 10.035], [77.1331, 10.037], [77.1258, 10.0372], [77.1196, 10.036], [77.1158, 10.0368], [77.1112, 10.0423], [77.111, 10.0444], [77.1125, 10.0454], [77.1127, 10.0468], [77.1112, 10.0501], [77.1073, 10.0532], [77.1063, 10.0563], [77.1026, 10.0578], [77.1035, 10.0635], [77.1024, 10.0643], [77.1004, 10.064], [77.1007, 10.0651], [77.0984, 10.0667], [77.0987, 10.0706], [77.0978, 10.0712], [77.0963, 10.0705], [77.0921, 10.0725], [77.0873, 10.0768], [77.0866, 10.0788], [77.0733, 10.0827], [77.0621, 10.0846], [77.10249, 10.09804], [77.1243, 10.1063], [77.13714, 10.11274], [77.16319, 10.12802], [77.17936, 10.13383], [77.19053, 10.1355], [77.205, 10.1355], [77.21558, 10.13378], [77.23786, 10.12808], [77.24368, 10.12763], [77.24789, 10.12881], [77.25063, 10.13148], [77.25285, 10.1373], [77.2584, 10.1697]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "Dec 2026",
+  "days": [
+    {
+      "day": 1,
+      "title": "Kochi → Munnar → Suryanelli",
+      "steps": [
+        {
+          "text": "Drive Kochi → Munnar (~4 h)."
+        },
+        {
+          "text": "Stop at the Lockhart Gap viewpoint."
+        },
+        {
+          "text": "Anayirangal Dam on the way down."
+        },
+        {
+          "text": "Reach Suryanelli and check in near the jeep stand."
+        }
+      ],
+      "tips": [
+        "Book the jeep and confirm by phone the night before. In Nov 2026 some people who booked through apps got no jeep."
+      ],
+      "warnings": [
+        "Avoid driving the ghat roads at night: wildlife on the road, and elephants near Anayirangal."
+      ],
+      "night": {
+        "name": "Suryanelli",
+        "nameMl": "സൂര്യനെല്ലി"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Kolukkumalai sunrise → Vattavada",
+      "steps": [
+        {
+          "time": "4:00–4:30 AM",
+          "text": "Jeep from Suryanelli: 11 km of mud-and-rock offroad."
+        },
+        {
+          "text": "Walk the last ~1.25 km to the top."
+        },
+        {
+          "time": "6:00–6:40 AM",
+          "text": "Sunrise over a bed of clouds, with Meesapulimala right in front."
+        },
+        {
+          "text": "See the Tiger-faced rock."
+        },
+        {
+          "text": "Visit the century-old orthodox tea factory (~₹100 entry, closed on Sundays)."
+        },
+        {
+          "text": "Drive back via Munnar to Vattavada, 44 km out on the Top Station road."
+        }
+      ],
+      "tips": [
+        "The forest checkpost on the way to Vattavada notes visitor details, so keep an ID card handy."
+      ],
+      "warnings": [
+        "The jeep ride is very bumpy. Skip it if you have back or neck problems, or if you are pregnant."
+      ],
+      "night": {
+        "name": "Vattavada homestay",
+        "nameMl": "വട്ടവട"
+      }
+    },
+    {
+      "day": 3,
+      "title": "Vattavada farms → Kochi",
+      "steps": [
+        {
+          "text": "Walk through the terrace farms: cabbage, carrot and garlic."
+        },
+        {
+          "text": "Pick strawberries (Nov–Feb). You pay for what you pick."
+        },
+        {
+          "text": "Buy homemade strawberry or tree-tomato jam."
+        },
+        {
+          "text": "Drive back to Kochi (~5–6 h)."
+        }
+      ],
+      "tips": [
+        "Don't pick any crops without the farmer's permission."
+      ],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "basisNote": "One car from Kochi, budget homestays",
+    "items": [
+      {
+        "label": "Fuel",
+        "detail": "One car, shared by the group",
+        "basis": "perGroup",
+        "min": 3200,
+        "max": 3200
+      },
+      {
+        "label": "Kolukkumalai jeep",
+        "detail": "₹3,100–3,500 per jeep, max 6 people",
+        "basis": "perVehicle",
+        "capacity": 6,
+        "min": 3100,
+        "max": 3500
+      },
+      {
+        "label": "Tea factory entry",
+        "detail": "Closed on Sundays",
+        "basis": "perPerson",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "label": "Suryanelli stay",
+        "detail": "1 night, budget homestay",
+        "basis": "perPerson",
+        "min": 750,
+        "max": 1100
+      },
+      {
+        "label": "Vattavada stay",
+        "detail": "1 night, homestay",
+        "basis": "perPerson",
+        "min": 750,
+        "max": 1250
+      },
+      {
+        "label": "Food",
+        "detail": "3 days",
+        "basis": "perPerson",
+        "min": 1200,
+        "max": 1500
+      },
+      {
+        "label": "Strawberries, jam, extras",
+        "basis": "perPerson",
+        "min": 300,
+        "max": 500
+      }
+    ],
+    "midRange": {
+      "min": 9000,
+      "max": 11000,
+      "note": "For a group of 4. Line-by-line mid-range prices are coming soon."
+    },
+    "notes": [
+      "Christmas and New Year rates can be higher."
+    ],
+    "lastChecked": "Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Book stays early if you're going around Christmas.",
+      "Book the Kolukkumalai jeep, then confirm by phone the night before.",
+      "The jeep safari may be suspended on red-alert days."
+    ],
+    "money": [
+      "Carry cash.",
+      "The network is weak at Kolukkumalai and Vattavada.",
+      "Download offline maps before you leave Munnar."
+    ],
+    "packing": [
+      "Cash",
+      "ID card for the forest checkpost",
+      "Jeep driver's phone number",
+      "Offline maps downloaded",
+      "A warm layer for the 4 AM jeep"
+    ],
+    "safety": [
+      "Avoid night driving on the ghat roads: wildlife, and elephants near Anayirangal.",
+      "Skip the jeep with back or neck problems, or if you are pregnant.",
+      "Stay on the marked paths.",
+      "Don't pick crops without permission.",
+      "Don't litter."
+    ]
+  },
+  "reels": [],
+  "sources": []
+}

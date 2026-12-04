@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ---------- tokens ---------- */
+@theme {
+  --color-cream: #f7eed6;
+  --color-paper: #fffaee;
+  --color-ink: #1d1b18;
+  --color-ink-soft: #4d463b;
+  --color-green: #1e7a52;
+  --color-green-deep: #165e3f;
+  --color-orange: #f2a33a;
+  --color-red: #e2452f;
+  --color-red-deep: #b3311d;
+  --color-sun: #ffd43b;
+  --color-sky: #9fd3ea;
+  --color-tip: #fff0b0;
+  --color-warn: #fde2da;
+  --color-line: #e3d6b6;
+
+  --font-sans: var(--font-rupee), var(--font-noto), var(--font-ml), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* springy pop for badges: overshoots a little, then settles */
+  --ease-pop: linear(0, 0.29 9%, 0.77 21%, 1.09 33%, 1.13 39%, 1.08 50%, 1.01 63%, 0.99 78%, 1);
+
+  --breakpoint-xs: 25rem;
+}
+
+/* ---------- base ---------- */
+@layer base {
+  :root {
+    color-scheme: light; /* one theme, done properly; stops forced dark in in-app browsers */
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variation-settings: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Malayalam needs taller lines than Latin so stacked vowel signs never touch */
+  :lang(ml) {
+    line-height: 1.7;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  input, textarea {
+    caret-color: var(--color-red);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-sun);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
+  }
+  html {
+    scrollbar-color: var(--color-ink-soft) var(--color-cream);
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- type helpers ---------- */
+@utility font-poster {
+  font-stretch: 62.5%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+@utility font-poster-ml {
+  font-weight: 800;
+  line-height: 1.25;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- paper grain: flat colour that reads as printed ---------- */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* A tiny pre-rendered noise tile. An SVG noise filter with a blend mode cost ~2 s of paint on
+       slow phones; this tile is also light enough that browsers don't treat it as the page's main image. */
+    background-image: url("/grain.png");
+    background-size: 48px 48px;
+    opacity: 0.55;
+    border-radius: inherit;
+    z-index: 1;
+  }
+}
+
+/* ---------- motion ----------
+   Everything is visible by default. Hidden starting states apply only when
+   JS has run (html.js) and motion is allowed, so no-JS and reduced-motion
+   readers always see the full page. */
+@keyframes kk-rise {
+  from { transform: translateY(var(--rise, 40px)); }
+}
+@keyframes kk-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+}
+/* hero copy starts visible (it is the first thing people read) and only settles into place */
+@keyframes kk-settle {
+  from { transform: translateY(18px); }
+}
+@keyframes kk-pop {
+  from { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(0.4); }
+}
+@keyframes kk-stamp {
+  0% { opacity: 0; transform: rotate(var(--tilt, -3deg)) scale(1.6); }
+  60% { opacity: 1; transform: rotate(var(--tilt, -3deg)) scale(0.94); }
+  100% { transform: rotate(var(--tilt, -3deg)) scale(1); }
+}
+@keyframes kk-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes kk-sunrise {
+  from { transform: translateY(70%); }
+}
+@keyframes kk-parallax {
+  to { transform: translateY(var(--parallax, 0px)); }
+}
+@keyframes kk-drift {
+  from { transform: translate3d(0, -10%, 0); }
+  to { transform: translate3d(-3%, 110%, 0); }
+}
+@keyframes kk-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: the sun comes up, the ridges settle in front of it, then the badges pop */
+  .js .hero-sun { animation: kk-sunrise 1.6s var(--ease-out-expo) both; }
+  .js .hero-ridge { animation: kk-rise 1.1s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0) * 90ms); }
+  .js .hero-copy > * { animation: kk-settle 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0) * 70ms); }
+  .js .pop { animation: kk-pop 0.55s var(--ease-pop) both; animation-delay: calc(500ms + var(--d, 0) * 70ms); }
+
+  /* ridges drift at different speeds as the hero scrolls away */
+  @supports (animation-timeline: scroll()) {
+    .parallax {
+      animation: kk-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+
+  /* on-scroll reveals, triggered once by <Reveal> */
+  .js [data-reveal="stamp"]:not([data-inview]) .stamp { opacity: 0; }
+  .js [data-reveal="stamp"][data-inview] .stamp { animation: kk-stamp 0.5s var(--ease-out-expo) both; }
+
+  .js [data-reveal="route"] .route-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js [data-reveal="route"][data-inview] .route-line {
+    animation: kk-draw 1.4s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 450ms);
+  }
+  .js [data-reveal="route"]:not([data-inview]) .route-pin { opacity: 0; }
+  .js [data-reveal="route"][data-inview] .route-pin {
+    animation: kk-pop 0.45s var(--ease-pop) both;
+    animation-delay: calc(300ms + var(--i, 0) * 160ms);
+  }
+
+  .js [data-reveal="route"]:not([data-inview]) .route-fade { opacity: 0; }
+  .js [data-reveal="route"][data-inview] .route-fade { animation: kk-fade-up 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 450ms); }
+
+  .js .snowfall { animation: kk-drift 14s linear infinite; }
+  .js .kuttan-wave { animation: kk-wave 1.6s ease-in-out infinite; }
+}
+
+/* ---------- print: the "Download PDF" button prints this ---------- */
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .grain::after { display: none; }
+  .print-break { break-before: page; }
+  section, article, li, tr { break-inside: avoid; }
+  a { text-decoration: none; }
+  * { animation: none !important; transition: none !important; }
+  .js [data-reveal] .stamp, .js [data-reveal] .route-pin, .js [data-reveal] .route-fade { opacity: 1 !important; }
+  .js [data-reveal="route"] .route-line { stroke-dashoffset: 0 !important; }
+}

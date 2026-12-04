@@ -1,0 +1,134 @@
+import { z } from "zod";
+
+/** Content model for one trip file in content/trips/<slug>.json. */
+
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "use a #rrggbb colour");
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase words joined by hyphens");
+
+export const Place = z.object({ name: z.string(), nameMl: z.string() });
+
+export const Stop = Place.extend({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+});
+
+const LineFeature = z.object({
+  type: z.literal("Feature"),
+  properties: z.object({
+    mode: z.enum(["car", "jeep", "walk", "train", "toytrain", "bus"]),
+    approx: z.boolean().default(false),
+  }),
+  geometry: z.object({
+    type: z.literal("LineString"),
+    coordinates: z.array(z.tuple([z.number(), z.number()])).min(2),
+  }),
+});
+
+export const Chip = z.object({
+  icon: z.enum(["season", "days", "budget", "difficulty"]),
+  text: z.string(),
+});
+
+export const Fact = z.object({
+  icon: z.enum(["route", "season", "trick", "transport", "border", "altitude", "cold"]),
+  label: z.string(),
+  value: z.string(),
+  /** Shown as the yellow "trick" row. */
+  highlight: z.boolean().default(false),
+});
+
+export const Step = z.object({
+  /** Free text such as "4:00 AM" or "4:00–4:30 AM"; leave out when there is no set time. */
+  time: z.string().optional(),
+  text: z.string(),
+});
+
+export const Day = z.object({
+  /** Day number, or a range such as "12–13". */
+  day: z.union([z.number().int().positive(), z.string()]),
+  title: z.string(),
+  steps: z.array(Step).min(1),
+  tips: z.array(z.string()).default([]),
+  warnings: z.array(z.string()).default([]),
+  night: Place.nullable().default(null),
+});
+
+export const BudgetItem = z.object({
+  label: z.string(),
+  detail: z.string().optional(),
+  /**
+   * perPerson: each person pays min–max.
+   * perGroup: one cost shared by the whole group (fuel for one car).
+   * perVehicle: cost per vehicle that seats `capacity` people (a jeep that takes 6).
+   */
+  basis: z.enum(["perPerson", "perGroup", "perVehicle"]),
+  capacity: z.number().int().positive().optional(),
+  min: z.number().nonnegative(),
+  max: z.number().nonnegative(),
+});
+
+export const Budget = z.object({
+  /** "todo" shows a "budget coming soon" card instead of the calculator. */
+  status: z.enum(["ready", "todo"]),
+  groupDefault: z.number().int().positive().default(4),
+  groupOptions: z.array(z.number().int().positive()).default([2, 4, 6]),
+  /** Describes who the line items are for, e.g. "4 people in one car, budget homestays". */
+  basisNote: z.string().optional(),
+  items: z.array(BudgetItem).default([]),
+  /** Mid-range total per person until line items exist. */
+  midRange: z.object({ min: z.number(), max: z.number(), note: z.string().optional() }).nullable().default(null),
+  notes: z.array(z.string()).default([]),
+  lastChecked: z.string().nullable(),
+});
+
+export const Reel = z.object({
+  platform: z.enum(["instagram", "youtube"]),
+  url: z.url(),
+  title: z.string(),
+});
+
+export const Trip = z.object({
+  slug,
+  /** Extra short URLs that redirect here, e.g. ["kolu"]. */
+  shortSlugs: z.array(slug).default([]),
+  status: z.enum(["draft", "published"]),
+  order: z.number().default(0),
+  title: z.string(),
+  titleMl: z.string(),
+  /** The big hero lines: first place large, the rest smaller. */
+  places: z.array(Place).min(1),
+  hook: z.string(),
+  /** Short line for cards and the link preview, e.g. "3 days · from Kochi". */
+  tagline: z.string(),
+  /** Prefilled WhatsApp message; the page URL is added after it. */
+  shareText: z.string(),
+  scene: z.enum(["tea", "snow"]),
+  heroGradient: z.tuple([hex, hex]),
+  accent: hex,
+  chips: z.array(Chip).max(5),
+  atAGlance: z.array(Fact).min(1),
+  route: z.object({
+    stops: z.array(Stop).min(2),
+    lineGeoJSON: z.object({ type: z.literal("FeatureCollection"), features: z.array(LineFeature).min(1) }),
+    approx: z.boolean(),
+  }),
+  /** When timings, closures and road info were last checked, e.g. "Dec 2026". */
+  infoChecked: z.string(),
+  days: z.array(Day).min(1),
+  budget: Budget,
+  beforeYouGo: z.object({
+    book: z.array(z.string()).default([]),
+    money: z.array(z.string()).default([]),
+    packing: z.array(z.string()).default([]),
+    safety: z.array(z.string()).default([]),
+  }),
+  reels: z.array(Reel).default([]),
+  sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+});
+
+export type Trip = z.infer<typeof Trip>;
+export type Day = z.infer<typeof Day>;
+export type BudgetT = z.infer<typeof Budget>;
+export type BudgetItemT = z.infer<typeof BudgetItem>;
+export type StopT = z.infer<typeof Stop>;
+export type PlaceT = z.infer<typeof Place>;
