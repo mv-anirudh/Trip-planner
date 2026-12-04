@@ -32,6 +32,13 @@ export function ReelLinks({ trip }: { trip: Trip }) {
           </li>
         ))}
       </ul>
+      {trip.reels.length > 0 && (
+        <p className="mt-4">
+          <a href={SITE.instagram} rel="noopener" className="inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-4">
+            <Icon name="instagram" size={18} /> More trips on {SITE.handle}
+          </a>
+        </p>
+      )}
     </section>
   );
 }

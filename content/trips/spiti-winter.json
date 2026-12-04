@@ -497,6 +497,9 @@
       "Ask the driver before heading to Langza: the road depends on snow."
     ]
   },
-  "reels": [],
+  "reels": [
+    { "platform": "instagram", "url": "https://www.instagram.com/reel/DgfDc5KPgC4/", "title": "Spiti in winter · Part 1" },
+    { "platform": "instagram", "url": "https://www.instagram.com/reel/DghEK_gomeu/", "title": "Spiti in winter · Part 2" }
+  ],
   "sources": []
 }
