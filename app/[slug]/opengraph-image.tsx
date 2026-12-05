@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -35,8 +35,21 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: "M-60 612 C300 598 700 622 1260 606 L1260 630 L-60 630Z", fill: "#4f93ad" },
     ];
   };
+  const valley = () => {
+    // drawn in the hero's space; the <g> below lowers it so the peaks sit under the title
+    const v = valleyShapes(630);
+    return [
+      { d: v.far.d, fill: "#86689a" }, ...v.far.caps.map((d) => ({ d, fill: "#f6eaf1" })),
+      { d: v.left.d, fill: "#4c3564" }, { d: v.right.d, fill: "#4c3564" },
+      ...[...v.left.trees, ...v.right.trees].flatMap((t) => [{ d: t.d, fill: "#4c3564" }, ...t.caps.map((d) => ({ d, fill: "#efe4ef" }))]),
+      { d: v.river, fill: "#5cc0bd" },
+      { d: v.bankL, fill: "#2b1d3d" }, { d: v.bankR, fill: "#2b1d3d" }, { d: v.snowL, fill: "#f1e8f0" },
+    ];
+  };
   const layers =
-    trip.scene === "pine"
+    trip.scene === "valley"
+      ? valley()
+      : trip.scene === "pine"
       ? pine()
       : trip.scene === "snow"
       ? (() => {
@@ -59,9 +72,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />
-          {layers.map((l, i) => (
-            <path key={i} d={l.d} fill={l.fill} />
-          ))}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : undefined}>
+            {layers.map((l, i) => (
+              <path key={i} d={l.d} fill={l.fill} />
+            ))}
+          </g>
         </svg>
         <div style={{ display: "flex", flexDirection: "column", padding: "56px 64px", color: ink, width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>

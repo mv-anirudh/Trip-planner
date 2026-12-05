@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Kuttan } from "@/components/brand/Kuttan";
 import { LogoLink } from "@/components/brand/Logo";
 import { SiteFooter } from "@/components/brand/SiteFooter";
-import { TripCard } from "@/components/home/TripCard";
 import { TripsArrival } from "@/components/home/TripsArrival";
+import { TripStack } from "@/components/home/TripStack";
 import { HeroScene } from "@/components/scenery/HeroScene";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
@@ -51,13 +51,9 @@ export default function Home() {
             Every plan has the route map, a day-by-day plan and a budget planner you can share with your friends.
           </p>
         </div>
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
-          {trips.map((t, i) => (
-            <Reveal as="li" kind="rise" key={t.slug} threshold={0.15} className="h-full" style={{ "--i": i } as CSSProperties}>
-              <TripCard trip={t} index={i} />
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal kind="rise" threshold={0.1}>
+          <TripStack trips={trips} />
+        </Reveal>
         <div className="mt-10 flex items-center gap-4 rounded-[28px] border-2 border-dashed border-line p-5 sm:gap-6 sm:p-6">
           <Kuttan pose="idle" className="h-24 w-auto shrink-0 sm:h-28" />
           <p className="text-lg leading-snug">

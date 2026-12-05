@@ -111,8 +111,9 @@ export const Trip = z.object({
   tagline: z.string(),
   /** Prefilled WhatsApp message; the page URL is added after it. */
   shareText: z.string(),
-  /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi). */
-  scene: z.enum(["tea", "snow", "pine"]),
+  /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi).
+   *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol). */
+  scene: z.enum(["tea", "snow", "pine", "valley"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),
