@@ -6,6 +6,7 @@ import { useCountUp } from "@/components/ui/useCountUp";
 import { formatRange, itemId, perPerson, readPlan, roundTo, rupees, total, vehiclesFor, writePlan, type Plan } from "@/lib/budget";
 import type { BudgetT } from "@/lib/schema";
 import { whatsappHref } from "@/lib/share";
+import { ev, track } from "@/lib/track";
 
 // The plan lives in the page URL (?people=6&skip=fuel), so "send to the group" opens the same plan.
 const listeners = new Set<() => void>();
@@ -141,7 +142,10 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
                       type="checkbox"
                       className="peer sr-only"
                       checked={on}
-                      onChange={() => update({ skip: on ? [...plan.skip, id] : plan.skip.filter((s) => s !== id) })}
+                      onChange={() => {
+                        if (on) track("Budget line off", { item: it.label });
+                        update({ skip: on ? [...plan.skip, id] : plan.skip.filter((s) => s !== id) });
+                      }}
                     />
                     <span
                       className="relative mt-0.5 h-7 w-12 shrink-0 rounded-full bg-line transition-colors duration-200 peer-checked:bg-green peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
@@ -187,6 +191,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
         )}
         <a
           href={whatsappHref(shareText, shareUrl)}
+          {...ev("Send budget to group", { people: group })}
           className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun px-5 font-extrabold text-ink transition-transform active:scale-[0.97]"
         >
           <Icon name="whatsapp" /> Send to the group

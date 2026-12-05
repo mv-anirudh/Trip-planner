@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { Pill } from "@/components/ui/Pill";
 import type { Trip } from "@/lib/schema";
+import { ev } from "@/lib/track";
 
 function CardScene({ scene }: { scene: Trip["scene"] }) {
   if (scene === "pine") {
@@ -92,7 +93,7 @@ export function TripCard({ trip, index }: { trip: Trip; index: number }) {
   const budget = trip.chips.find((c) => c.icon === "budget");
   const season = trip.chips.find((c) => c.icon === "season");
   return (
-    <Link href={`/${trip.slug}`} className="card-link group block h-full rounded-[32px]">
+    <Link href={`/${trip.slug}`} {...ev("Open trip", { trip: trip.slug })} className="card-link group block h-full rounded-[32px]">
       <span
         className={`card-surface grain relative flex h-full flex-col overflow-hidden rounded-[32px] shadow-[0_24px_50px_-30px_rgb(29_27_24/0.7)] [container-type:inline-size] ${dark ? "on-dark text-paper" : "text-ink"}`}
         style={{ background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]} 80%)`, "--card-bg": trip.heroGradient[0] } as CSSProperties}

@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { SITE } from "@/lib/site";
+import { ev } from "@/lib/track";
 
 /**
  * "Buy Kuttan a coffee": a cup whose steam rises. It plays a few times when the
@@ -13,6 +14,7 @@ export function CoffeeLink({ size = "md" }: { size?: "md" | "lg" }) {
       <a
         href={SITE.coffee}
         rel="noopener"
+        {...ev("Coffee")}
         className={`coffee group relative inline-flex items-center gap-3 rounded-full bg-sun font-extrabold text-ink shadow-[0_10px_24px_-12px_rgb(0_0_0/0.6)] transition-[transform,box-shadow] duration-200 ease-out hover:shadow-[0_14px_28px_-12px_rgb(0_0_0/0.65)] active:scale-[0.97] ${
           big ? "min-h-16 py-2 pr-7 pl-3 text-lg" : "min-h-14 py-1.5 pr-6 pl-2.5"
         }`}

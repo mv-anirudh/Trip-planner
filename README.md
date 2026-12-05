@@ -103,6 +103,7 @@ After deploying, paste a trip link into WhatsApp to check the preview image. The
 - The route map's preview is an SVG drawn at build time (`lib/geo.ts`), using real state boundaries in `data/india-states.geojson`. The live MapLibre map and its tiles (OpenFreeMap) load only after someone taps "Open live map".
 - Sharing uses the phone's share sheet where the browser has one. Otherwise it is a WhatsApp link, so it works in Instagram's in-app browser. Packing ticks are saved in localStorage when the browser allows it.
 - The theme is light only. The page tells in-app browsers not to auto-darken it.
+- Visitor stats come from Umami Cloud (no cookies). The script loads only on the production deployment (`SITE.umamiWebsiteId` in `lib/site.ts`, or `UMAMI_WEBSITE_ID` on Vercel). Clicks are tagged with `ev()` from `lib/track.ts`; the dashboard lists them under Events.
 - Noto Sans Malayalam is self-hosted in `public/fonts` as three fixed weights (400, 700, 800), about 24 KB each, made with `scripts/malayalam-font-cuts.py`. Only the 800 cut used by the hero titles is preloaded.
 - Fonts are Noto Sans (with a width axis for the condensed headings) and Noto Sans Malayalam, self-hosted through `next/font`. `app/fonts/rupee.woff2` is a 1.6 KB cut of Noto Sans that holds only ₹. Without it, every page with a price downloads a 284 KB font file for that one character.
 - "Save as PDF" prints the page with print styles. There is no separate PDF file.

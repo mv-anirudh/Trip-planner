@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { preload } from "react-dom";
-import { SITE, siteUrl } from "@/lib/site";
+import { SITE, siteUrl, umamiId } from "@/lib/site";
 import "./globals.css";
 
 // Latin carries the width axis so English headlines go condensed like the reels' posters.
@@ -49,13 +50,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   // The hero titles are Malayalam at 800, and they are the largest thing on most pages.
   // Fetch that one cut early; 400 and 700 load only when text in them is on screen.
   preload("/fonts/ml-800.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  const umami = umamiId();
   return (
     <html lang="en" className={`${rupee.variable} ${noto.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide reveal-on-scroll starting states only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Visitor stats (Umami Cloud, no cookies). The budget planner keeps its choices in the
+            ?query, so ignore the query and hash or every tap would count as a new page view. */}
+        {umami && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={umami}
+            data-domains={siteUrl().hostname}
+            data-exclude-search="true"
+            data-exclude-hash="true"
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
     </html>
   );
 }

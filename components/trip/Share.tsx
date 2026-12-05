@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { whatsappHref } from "@/lib/share";
+import { ev } from "@/lib/track";
 
 type ShareProps = { title: string; text: string; path: string; fallbackUrl: string };
 
@@ -29,12 +30,13 @@ function canNativeShare() {
  * Main share action. Without JS, or where the Web Share API is missing
  * (often in Instagram's in-app browser), it is a plain WhatsApp link.
  */
-export function ShareButton({ title, text, path, fallbackUrl, className, children }: ShareProps & { className?: string; children: ReactNode }) {
+export function ShareButton({ title, text, path, fallbackUrl, className, children, from }: ShareProps & { className?: string; children: ReactNode; from?: string }) {
   const url = usePageUrl(path, fallbackUrl);
   return (
     <a
       href={whatsappHref(text, url)}
       className={className}
+      {...ev("Share", { from })}
       onClick={async (e) => {
         if (!canNativeShare()) return; // follow the WhatsApp link
         e.preventDefault();
@@ -87,22 +89,22 @@ export function ShareRow({ title, text, path, fallbackUrl, pdf }: ShareProps & {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2.5">
         {native && (
-          <button type="button" className={`${btn} bg-sun text-ink hover:bg-[#ffdf6b]`} onClick={() => navigator.share({ title, text, url }).catch(() => {})}>
+          <button type="button" className={`${btn} bg-sun text-ink hover:bg-[#ffdf6b]`} onClick={() => navigator.share({ title, text, url }).catch(() => {})} {...ev("Share", { from: "end card" })}>
             <Icon name="share" /> Share
           </button>
         )}
-        <a href={whatsappHref(text, url)} className={`${btn} ${native ? "bg-paper text-ink hover:bg-white" : "bg-sun text-ink hover:bg-[#ffdf6b]"}`}>
+        <a href={whatsappHref(text, url)} {...ev("WhatsApp share", { from: "end card" })} className={`${btn} ${native ? "bg-paper text-ink hover:bg-white" : "bg-sun text-ink hover:bg-[#ffdf6b]"}`}>
           <Icon name="whatsapp" /> WhatsApp
         </a>
-        <button type="button" className={`${btn} bg-paper text-ink hover:bg-white`} onClick={copy}>
+        <button type="button" className={`${btn} bg-paper text-ink hover:bg-white`} onClick={copy} {...ev("Copy link")}>
           <Icon name={copied === "done" ? "check" : "link"} /> {copied === "done" ? "Copied" : "Copy link"}
         </button>
         {pdf ? (
-          <a href={pdf} target="_blank" rel="noopener" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`}>
+          <a href={pdf} target="_blank" rel="noopener" {...ev("Download PDF")} className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`}>
             <Icon name="download" /> Download the PDF
           </a>
         ) : (
-          <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()}>
+          <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()} {...ev("Save as PDF")}>
             <Icon name="print" /> Save as PDF
           </button>
         )}
