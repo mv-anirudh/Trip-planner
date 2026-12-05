@@ -37,7 +37,7 @@ Node 20.9 or newer.
 | `hook` | One line under the title: the reason to open the plan. |
 | `tagline` | Short line for cards and link previews, such as `3 days · from Kochi`. |
 | `shareText` | The WhatsApp message. The page link is added after it. |
-| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows) or `snow` (snow ranges, falling snow). |
+| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows), `snow` (snow ranges, falling snow) or `pine` (deodar forest, a wooden homestay, the river, light snow). `snow` and `pine` use light text. |
 | `heroGradient` | Two colours for the sky, top to bottom, such as `["#f29a5a", "#f9e6c0"]`. |
 | `accent` | The trip's accent colour. |
 | `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget`, `difficulty`, `cold`, `altitude` or `transport`. The `budget` chip is shown dark. |
@@ -74,7 +74,7 @@ Node 20.9 or newer.
 
 - `perPerson`: each person pays this.
 - `perGroup`: one cost shared by everyone, such as fuel for one car.
-- `perVehicle`: cost per vehicle that seats `capacity` people. With 7 people and a 6-seat jeep, it counts 2 jeeps.
+- `perVehicle`: cost per vehicle that seats `capacity` people. With 7 people and a 6-seat jeep, it counts 2 jeeps. Add `"unit": "room"` for a room shared by `capacity` people: one person pays the whole room, four people take two rooms.
 
 The page is a planner: people set how many are going (1 to `groupMax`) and switch off lines they don't need. The choices go into the link (`?people=6&skip=fuel`), so "Send to the group" opens the same plan for everyone. Totals round to the nearest ₹100. Keep the budget chip in the hero in step with that total; `npm test` checks it. Set `"status": "todo"` to show "Budget coming soon" instead.
 

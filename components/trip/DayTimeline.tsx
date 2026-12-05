@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { dayWord } from "@/lib/words";
+import { dayLabel, dayStamp } from "@/lib/words";
 import type { Trip } from "@/lib/schema";
 import { Callout } from "./Callout";
 
@@ -33,10 +33,10 @@ export function DayTimeline({ trip }: { trip: Trip }) {
                 style={{ "--tilt": `${STAMP_TILT[di % 4]}deg`, transform: `rotate(${STAMP_TILT[di % 4]}deg)` } as CSSProperties}
                 aria-hidden="true"
               >
-                {/\d/.test(String(d.day)) ? `Day ${dayWord(d.day)}` : `${d.day} day`}
+                {dayStamp(d.day)}
               </div>
               <h3 id={`day-${di}`} className="mt-4 text-[1.4rem] leading-tight font-extrabold">
-                <span className="sr-only">{/\d/.test(String(d.day)) ? `Day ${d.day}` : `${d.day} day`}: </span>
+                <span className="sr-only">{dayLabel(d.day)}: </span>
                 {d.title}
               </h3>
 

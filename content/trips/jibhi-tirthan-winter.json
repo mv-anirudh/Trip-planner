@@ -1,0 +1,1533 @@
+{
+  "slug": "jibhi-tirthan-winter",
+  "shortSlugs": [
+    "jibhi"
+  ],
+  "status": "published",
+  "order": 3,
+  "title": "Jibhi & Tirthan in Winter",
+  "titleMl": "ജിഭി + തീർത്ഥൻ, മഞ്ഞുകാലത്ത്",
+  "places": [
+    {
+      "name": "Jibhi",
+      "nameMl": "ജിഭി"
+    },
+    {
+      "name": "Tirthan",
+      "nameMl": "തീർത്ഥൻ"
+    }
+  ],
+  "titleSuffix": "in winter",
+  "hook": "Jalori Pass is snowed shut in winter. Go up to Shoja for the snow instead, and sleep in wooden homestays by the river.",
+  "tagline": "6 days · from Delhi",
+  "shareText": "ഈ winter-ൽ ജിഭി + തീർത്ഥൻ പോയാലോ? ഡൽഹിയിൽ നിന്ന് Volvo, local bus, wooden homestay: 6 ദിവസത്തെ full plan.",
+  "scene": "pine",
+  "heroGradient": [
+    "#10302c",
+    "#3f7a6a"
+  ],
+  "accent": "#2f6f73",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "6 days · 4 homestay nights"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹8,800–13,000 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Best Dec–Feb"
+    },
+    {
+      "icon": "difficulty",
+      "text": "No trekking needed"
+    },
+    {
+      "icon": "transport",
+      "text": "Volvo · local bus · cab"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Route",
+      "value": "Delhi → Aut → Banjar → Jibhi → Shoja → Gushaini (Tirthan) → back to Delhi"
+    },
+    {
+      "icon": "trick",
+      "label": "The trick",
+      "value": "Jalori Pass is usually snowed shut from mid-December to early March. Go up to Shoja for the snow instead, and skip the Serolsar Lake trek.",
+      "highlight": true
+    },
+    {
+      "icon": "season",
+      "label": "Best for",
+      "value": "A slow trip: snow views, waterfalls and village walks. December to February."
+    },
+    {
+      "icon": "transport",
+      "label": "Getting around",
+      "value": "Overnight Volvo from Delhi to Aut, HRTC local buses, and taxi-union cabs for the short hops."
+    },
+    {
+      "icon": "border",
+      "label": "Last ATM",
+      "value": "Banjar, about 8 km before Jibhi. Small cafes and homestays often want cash."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Delhi",
+        "nameMl": "ഡൽഹി",
+        "lat": 28.6687,
+        "lon": 77.2304
+      },
+      {
+        "name": "Aut",
+        "nameMl": "ഔട്ട്",
+        "lat": 31.7427,
+        "lon": 77.2084
+      },
+      {
+        "name": "Banjar",
+        "nameMl": "ബഞ്ജാർ",
+        "lat": 31.6372,
+        "lon": 77.3451
+      },
+      {
+        "name": "Jibhi",
+        "nameMl": "ജിഭി",
+        "lat": 31.5923,
+        "lon": 77.3526
+      },
+      {
+        "name": "Shoja",
+        "nameMl": "ഷോജ",
+        "lat": 31.5645,
+        "lon": 77.3712
+      },
+      {
+        "name": "Gushaini",
+        "nameMl": "ഗുഷൈനി",
+        "lat": 31.6373,
+        "lon": 77.4276
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.2303,
+                28.6687
+              ],
+              [
+                77.2558,
+                28.6728
+              ],
+              [
+                77.261,
+                28.7407
+              ],
+              [
+                77.2814,
+                28.7686
+              ],
+              [
+                77.2737,
+                28.8158
+              ],
+              [
+                77.2499,
+                28.8758
+              ],
+              [
+                77.2226,
+                28.8922
+              ],
+              [
+                77.1717,
+                28.9166
+              ],
+              [
+                77.1024,
+                28.9147
+              ],
+              [
+                76.9689,
+                29.3902
+              ],
+              [
+                76.9728,
+                29.5371
+              ],
+              [
+                76.983,
+                29.619
+              ],
+              [
+                76.9774,
+                29.6283
+              ],
+              [
+                76.9905,
+                29.6676
+              ],
+              [
+                77.0043,
+                29.6778
+              ],
+              [
+                77.0059,
+                29.706
+              ],
+              [
+                76.9823,
+                29.7182
+              ],
+              [
+                76.8998,
+                29.9409
+              ],
+              [
+                76.8545,
+                30.2189
+              ],
+              [
+                76.8523,
+                30.2784
+              ],
+              [
+                76.8343,
+                30.3358
+              ],
+              [
+                76.8017,
+                30.3577
+              ],
+              [
+                76.7782,
+                30.4284
+              ],
+              [
+                76.8041,
+                30.5075
+              ],
+              [
+                76.8291,
+                30.5628
+              ],
+              [
+                76.8469,
+                30.5875
+              ],
+              [
+                76.8466,
+                30.5965
+              ],
+              [
+                76.8247,
+                30.6198
+              ],
+              [
+                76.8206,
+                30.6586
+              ],
+              [
+                76.7903,
+                30.7035
+              ],
+              [
+                76.7666,
+                30.6892
+              ],
+              [
+                76.7222,
+                30.7431
+              ],
+              [
+                76.7026,
+                30.7312
+              ],
+              [
+                76.6412,
+                30.7498
+              ],
+              [
+                76.5941,
+                30.8092
+              ],
+              [
+                76.5635,
+                30.818
+              ],
+              [
+                76.5591,
+                30.8329
+              ],
+              [
+                76.5641,
+                30.8545
+              ],
+              [
+                76.5303,
+                30.9529
+              ],
+              [
+                76.5376,
+                30.9854
+              ],
+              [
+                76.5916,
+                31.0202
+              ],
+              [
+                76.5988,
+                31.0776
+              ],
+              [
+                76.6148,
+                31.0958
+              ],
+              [
+                76.591,
+                31.1144
+              ],
+              [
+                76.5655,
+                31.1823
+              ],
+              [
+                76.5887,
+                31.1857
+              ],
+              [
+                76.6162,
+                31.2085
+              ],
+              [
+                76.6261,
+                31.2045
+              ],
+              [
+                76.6574,
+                31.2169
+              ],
+              [
+                76.6613,
+                31.2317
+              ],
+              [
+                76.7003,
+                31.2608
+              ],
+              [
+                76.6989,
+                31.2759
+              ],
+              [
+                76.7147,
+                31.2709
+              ],
+              [
+                76.7438,
+                31.2939
+              ],
+              [
+                76.746,
+                31.299
+              ],
+              [
+                76.7373,
+                31.307
+              ],
+              [
+                76.737,
+                31.3374
+              ],
+              [
+                76.7192,
+                31.3634
+              ],
+              [
+                76.7317,
+                31.4035
+              ],
+              [
+                76.7517,
+                31.4088
+              ],
+              [
+                76.7564,
+                31.4184
+              ],
+              [
+                76.7646,
+                31.413
+              ],
+              [
+                76.8228,
+                31.4268
+              ],
+              [
+                76.8422,
+                31.4463
+              ],
+              [
+                76.8603,
+                31.4547
+              ],
+              [
+                76.8743,
+                31.4905
+              ],
+              [
+                76.8798,
+                31.5304
+              ],
+              [
+                76.9221,
+                31.587
+              ],
+              [
+                76.9241,
+                31.6016
+              ],
+              [
+                76.9387,
+                31.6157
+              ],
+              [
+                76.9412,
+                31.6348
+              ],
+              [
+                76.9512,
+                31.6448
+              ],
+              [
+                76.9457,
+                31.6641
+              ],
+              [
+                76.9521,
+                31.694
+              ],
+              [
+                77.0144,
+                31.7227
+              ],
+              [
+                77.0424,
+                31.6947
+              ],
+              [
+                77.0479,
+                31.6737
+              ],
+              [
+                77.0596,
+                31.664
+              ],
+              [
+                77.0888,
+                31.6847
+              ],
+              [
+                77.1989,
+                31.7106
+              ],
+              [
+                77.2091,
+                31.7163
+              ],
+              [
+                77.2081,
+                31.7428
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.2081,
+                31.7428
+              ],
+              [
+                77.207,
+                31.7405
+              ],
+              [
+                77.209,
+                31.716
+              ],
+              [
+                77.2103,
+                31.7172
+              ],
+              [
+                77.2103,
+                31.7192
+              ],
+              [
+                77.212,
+                31.719
+              ],
+              [
+                77.2187,
+                31.7241
+              ],
+              [
+                77.2183,
+                31.7251
+              ],
+              [
+                77.224,
+                31.7273
+              ],
+              [
+                77.2261,
+                31.7272
+              ],
+              [
+                77.2221,
+                31.7247
+              ],
+              [
+                77.2346,
+                31.7212
+              ],
+              [
+                77.2373,
+                31.7188
+              ],
+              [
+                77.241,
+                31.7174
+              ],
+              [
+                77.2425,
+                31.7138
+              ],
+              [
+                77.2439,
+                31.7127
+              ],
+              [
+                77.2461,
+                31.7133
+              ],
+              [
+                77.2504,
+                31.7121
+              ],
+              [
+                77.2519,
+                31.7126
+              ],
+              [
+                77.2535,
+                31.7102
+              ],
+              [
+                77.2527,
+                31.7096
+              ],
+              [
+                77.2535,
+                31.7085
+              ],
+              [
+                77.2567,
+                31.7098
+              ],
+              [
+                77.259,
+                31.7081
+              ],
+              [
+                77.2601,
+                31.7053
+              ],
+              [
+                77.259,
+                31.7038
+              ],
+              [
+                77.2762,
+                31.6957
+              ],
+              [
+                77.2781,
+                31.6934
+              ],
+              [
+                77.2794,
+                31.6878
+              ],
+              [
+                77.2861,
+                31.6853
+              ],
+              [
+                77.2839,
+                31.6831
+              ],
+              [
+                77.2875,
+                31.6787
+              ],
+              [
+                77.2913,
+                31.6767
+              ],
+              [
+                77.2924,
+                31.6733
+              ],
+              [
+                77.2978,
+                31.6724
+              ],
+              [
+                77.2991,
+                31.6698
+              ],
+              [
+                77.3022,
+                31.668
+              ],
+              [
+                77.3022,
+                31.6668
+              ],
+              [
+                77.3036,
+                31.6678
+              ],
+              [
+                77.304,
+                31.6658
+              ],
+              [
+                77.3068,
+                31.6661
+              ],
+              [
+                77.309,
+                31.6628
+              ],
+              [
+                77.3179,
+                31.6607
+              ],
+              [
+                77.3178,
+                31.6593
+              ],
+              [
+                77.3193,
+                31.6583
+              ],
+              [
+                77.3267,
+                31.6548
+              ],
+              [
+                77.3291,
+                31.6547
+              ],
+              [
+                77.3328,
+                31.6519
+              ],
+              [
+                77.3356,
+                31.652
+              ],
+              [
+                77.3394,
+                31.6504
+              ],
+              [
+                77.3441,
+                31.6465
+              ],
+              [
+                77.349,
+                31.6477
+              ],
+              [
+                77.3468,
+                31.6471
+              ],
+              [
+                77.3442,
+                31.6442
+              ],
+              [
+                77.3434,
+                31.6413
+              ],
+              [
+                77.3443,
+                31.6375
+              ],
+              [
+                77.3453,
+                31.6364
+              ],
+              [
+                77.3453,
+                31.6372
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.3453,
+                31.6372
+              ],
+              [
+                77.3453,
+                31.6364
+              ],
+              [
+                77.3443,
+                31.6375
+              ],
+              [
+                77.3446,
+                31.6364
+              ],
+              [
+                77.3433,
+                31.6353
+              ],
+              [
+                77.343,
+                31.6286
+              ],
+              [
+                77.3416,
+                31.6271
+              ],
+              [
+                77.3404,
+                31.6268
+              ],
+              [
+                77.3415,
+                31.6268
+              ],
+              [
+                77.3407,
+                31.6265
+              ],
+              [
+                77.3406,
+                31.6245
+              ],
+              [
+                77.342,
+                31.6241
+              ],
+              [
+                77.3434,
+                31.6221
+              ],
+              [
+                77.3429,
+                31.621
+              ],
+              [
+                77.3451,
+                31.6189
+              ],
+              [
+                77.3446,
+                31.6165
+              ],
+              [
+                77.3456,
+                31.618
+              ],
+              [
+                77.3445,
+                31.6138
+              ],
+              [
+                77.3456,
+                31.6132
+              ],
+              [
+                77.3466,
+                31.6135
+              ],
+              [
+                77.3469,
+                31.6116
+              ],
+              [
+                77.348,
+                31.6108
+              ],
+              [
+                77.3468,
+                31.6091
+              ],
+              [
+                77.3482,
+                31.6072
+              ],
+              [
+                77.3477,
+                31.6057
+              ],
+              [
+                77.3486,
+                31.6043
+              ],
+              [
+                77.3479,
+                31.6024
+              ],
+              [
+                77.3503,
+                31.6021
+              ],
+              [
+                77.351,
+                31.6028
+              ],
+              [
+                77.3533,
+                31.6027
+              ],
+              [
+                77.3524,
+                31.6018
+              ],
+              [
+                77.3516,
+                31.5989
+              ],
+              [
+                77.3515,
+                31.5968
+              ],
+              [
+                77.3528,
+                31.5931
+              ],
+              [
+                77.3523,
+                31.5925
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.3523,
+                31.5925
+              ],
+              [
+                77.3512,
+                31.5917
+              ],
+              [
+                77.3515,
+                31.5888
+              ],
+              [
+                77.3535,
+                31.5883
+              ],
+              [
+                77.3547,
+                31.5872
+              ],
+              [
+                77.3557,
+                31.5876
+              ],
+              [
+                77.3588,
+                31.5864
+              ],
+              [
+                77.3596,
+                31.5855
+              ],
+              [
+                77.3594,
+                31.5846
+              ],
+              [
+                77.3606,
+                31.5842
+              ],
+              [
+                77.3608,
+                31.5834
+              ],
+              [
+                77.3601,
+                31.5816
+              ],
+              [
+                77.3602,
+                31.58
+              ],
+              [
+                77.3596,
+                31.5796
+              ],
+              [
+                77.3595,
+                31.5777
+              ],
+              [
+                77.3615,
+                31.5765
+              ],
+              [
+                77.3638,
+                31.5762
+              ],
+              [
+                77.3636,
+                31.5757
+              ],
+              [
+                77.361,
+                31.5754
+              ],
+              [
+                77.3624,
+                31.5733
+              ],
+              [
+                77.363,
+                31.5709
+              ],
+              [
+                77.3627,
+                31.5692
+              ],
+              [
+                77.3615,
+                31.5684
+              ],
+              [
+                77.3616,
+                31.5673
+              ],
+              [
+                77.362,
+                31.5667
+              ],
+              [
+                77.3627,
+                31.5672
+              ],
+              [
+                77.3643,
+                31.5666
+              ],
+              [
+                77.3649,
+                31.566
+              ],
+              [
+                77.3644,
+                31.5653
+              ],
+              [
+                77.3645,
+                31.5637
+              ],
+              [
+                77.3686,
+                31.5615
+              ],
+              [
+                77.3687,
+                31.5609
+              ],
+              [
+                77.3681,
+                31.5602
+              ],
+              [
+                77.3692,
+                31.5581
+              ],
+              [
+                77.3693,
+                31.557
+              ],
+              [
+                77.3689,
+                31.5565
+              ],
+              [
+                77.3692,
+                31.5559
+              ],
+              [
+                77.3693,
+                31.5566
+              ],
+              [
+                77.3698,
+                31.5559
+              ],
+              [
+                77.3696,
+                31.5568
+              ],
+              [
+                77.3701,
+                31.5573
+              ],
+              [
+                77.3703,
+                31.5597
+              ],
+              [
+                77.3721,
+                31.5605
+              ],
+              [
+                77.3722,
+                31.5618
+              ],
+              [
+                77.3711,
+                31.5645
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.3453,
+                31.6372
+              ],
+              [
+                77.3453,
+                31.6364
+              ],
+              [
+                77.3443,
+                31.6375
+              ],
+              [
+                77.3441,
+                31.6407
+              ],
+              [
+                77.3434,
+                31.6413
+              ],
+              [
+                77.3445,
+                31.6447
+              ],
+              [
+                77.3476,
+                31.6474
+              ],
+              [
+                77.3517,
+                31.6468
+              ],
+              [
+                77.3545,
+                31.648
+              ],
+              [
+                77.3677,
+                31.6449
+              ],
+              [
+                77.3785,
+                31.6454
+              ],
+              [
+                77.3838,
+                31.6411
+              ],
+              [
+                77.3875,
+                31.6417
+              ],
+              [
+                77.3924,
+                31.6391
+              ],
+              [
+                77.3979,
+                31.6395
+              ],
+              [
+                77.3995,
+                31.6382
+              ],
+              [
+                77.4083,
+                31.6419
+              ],
+              [
+                77.4111,
+                31.6409
+              ],
+              [
+                77.4148,
+                31.6412
+              ],
+              [
+                77.4198,
+                31.6384
+              ],
+              [
+                77.4221,
+                31.6397
+              ],
+              [
+                77.4276,
+                31.6375
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "closed",
+            "approx": false,
+            "note": "Usually snowed shut mid-Dec to early Mar"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                77.3711,
+                31.5645
+              ],
+              [
+                77.3711,
+                31.5683
+              ],
+              [
+                77.3727,
+                31.5647
+              ],
+              [
+                77.3749,
+                31.5622
+              ],
+              [
+                77.3752,
+                31.5599
+              ],
+              [
+                77.3746,
+                31.5588
+              ],
+              [
+                77.3752,
+                31.5586
+              ],
+              [
+                77.3761,
+                31.5567
+              ],
+              [
+                77.3761,
+                31.5514
+              ],
+              [
+                77.3763,
+                31.5506
+              ],
+              [
+                77.3772,
+                31.5499
+              ],
+              [
+                77.3775,
+                31.5485
+              ],
+              [
+                77.3783,
+                31.5485
+              ],
+              [
+                77.3787,
+                31.548
+              ],
+              [
+                77.3783,
+                31.5465
+              ],
+              [
+                77.3798,
+                31.5464
+              ],
+              [
+                77.3797,
+                31.5456
+              ],
+              [
+                77.3807,
+                31.5454
+              ],
+              [
+                77.381,
+                31.5443
+              ],
+              [
+                77.3829,
+                31.5435
+              ],
+              [
+                77.3836,
+                31.5426
+              ],
+              [
+                77.3819,
+                31.542
+              ],
+              [
+                77.3807,
+                31.5422
+              ],
+              [
+                77.3787,
+                31.5389
+              ],
+              [
+                77.3764,
+                31.5395
+              ],
+              [
+                77.3761,
+                31.5384
+              ],
+              [
+                77.375,
+                31.5376
+              ],
+              [
+                77.3729,
+                31.5372
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": false
+  },
+  "infoChecked": "Dec 2026",
+  "days": [
+    {
+      "day": "Night 0",
+      "title": "Delhi → Aut by overnight Volvo",
+      "steps": [
+        {
+          "text": "Overnight Volvo from Kashmere Gate ISBT: the same buses that go to Manali. Get down at Aut."
+        }
+      ],
+      "tips": [
+        "Book both directions early. Weekend buses fill up."
+      ],
+      "warnings": [],
+      "night": {
+        "name": "On the bus",
+        "nameMl": "ബസ്സിൽ"
+      }
+    },
+    {
+      "day": 1,
+      "title": "Aut → Banjar → Jibhi",
+      "steps": [
+        {
+          "time": "From ~6:30 AM",
+          "text": "Local HRTC bus Aut → Banjar (₹35–70). Buses run every 30–45 minutes."
+        },
+        {
+          "text": "Banjar → Jibhi (8 km): taxi-union cab, ₹400–600 per car, about 15 minutes. Or a taxi straight from Aut to Jibhi: ₹1,000–1,500."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Jibhi waterfall and the river pools people call “Mini Thailand”."
+        }
+      ],
+      "tips": [
+        "Withdraw cash at Banjar. It's the last ATM, about 8 km before Jibhi."
+      ],
+      "warnings": [],
+      "night": {
+        "name": "Jibhi",
+        "nameMl": "ജിഭി"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Shringa Rishi temple + Chehni Kothi",
+      "steps": [
+        {
+          "text": "Shringa Rishi temple at Bagi: the ruling deity of the Banjar valley, in carved wood."
+        },
+        {
+          "text": "Walk on along the same ridge to Chehni Kothi, the tall stone-and-wood tower temple."
+        },
+        {
+          "time": "Evening",
+          "text": "Bonfire and siddu at your homestay."
+        }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": {
+        "name": "Jibhi",
+        "nameMl": "ജിഭി"
+      }
+    },
+    {
+      "day": 3,
+      "title": "Shoja snow day",
+      "steps": [
+        {
+          "text": "Full-day cab up the Jalori road to Shoja (about 7 km): snow, pine forest and valley views. ₹1,400–2,000 per car."
+        },
+        {
+          "text": "Waterfall Point: about 1 km walk from Shoja through the forest."
+        },
+        {
+          "text": "Back in Jibhi before dark."
+        }
+      ],
+      "tips": [
+        "Ask your homestay about the road the evening before. They can book the cab."
+      ],
+      "warnings": [
+        "Jalori Pass (12 km from Jibhi) is usually closed by snow from mid-December to early March. Go up only if locals say the road is open. Serolsar Lake in deep snow needs a guide, boots, gaiters and poles."
+      ],
+      "night": {
+        "name": "Jibhi",
+        "nameMl": "ജിഭി"
+      }
+    },
+    {
+      "day": 4,
+      "title": "Jibhi → Gushaini (Tirthan Valley)",
+      "steps": [
+        {
+          "text": "Cab to Banjar (₹400–600), then the local bus to Gushaini (₹25)."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Walk along the Tirthan river and try the local trout."
+        }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": {
+        "name": "Gushaini",
+        "nameMl": "ഗുഷൈനി"
+      }
+    },
+    {
+      "day": 5,
+      "title": "Tirthan villages, then the night bus",
+      "steps": [
+        {
+          "text": "Easy village walks in the national park's buffer zone. No permit needed."
+        },
+        {
+          "time": "Evening",
+          "text": "Bus back to Aut, then the overnight Volvo to Delhi."
+        }
+      ],
+      "tips": [
+        "Going into the Great Himalayan National Park's core zone? Get the permit and check the fee at the Sai Ropa range office, about 5 km before Gushaini."
+      ],
+      "warnings": [],
+      "night": {
+        "name": "On the bus",
+        "nameMl": "ബസ്സിൽ"
+      }
+    },
+    {
+      "day": 6,
+      "title": "Reach Delhi",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Arrive at Kashmere Gate."
+        }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "groupMax": 8,
+    "basisNote": "Volvo from Delhi, local buses, shared cabs and two people to a homestay room",
+    "items": [
+      {
+        "label": "Overnight Volvo, Delhi ⇄ Aut",
+        "detail": "₹1,241–1,599 each way",
+        "basis": "perPerson",
+        "min": 2482,
+        "max": 3198
+      },
+      {
+        "label": "Local HRTC buses",
+        "detail": "Aut ⇄ Banjar ₹35–70, Banjar → Gushaini ₹25",
+        "basis": "perPerson",
+        "min": 120,
+        "max": 190
+      },
+      {
+        "label": "Banjar ⇄ Jibhi cab",
+        "detail": "₹400–600 per car, twice",
+        "basis": "perVehicle",
+        "capacity": 4,
+        "min": 800,
+        "max": 1200
+      },
+      {
+        "label": "Shoja snow-day cab",
+        "detail": "₹1,400–2,000 per car for the day, hatchback to SUV",
+        "basis": "perVehicle",
+        "capacity": 4,
+        "min": 1400,
+        "max": 2000
+      },
+      {
+        "label": "Homestay, 4 nights",
+        "detail": "₹800–1,500 a night per room",
+        "basis": "perVehicle",
+        "unit": "room",
+        "capacity": 2,
+        "min": 3200,
+        "max": 6000
+      },
+      {
+        "label": "Food, 6 days",
+        "detail": "₹500–800 a day",
+        "basis": "perPerson",
+        "min": 3000,
+        "max": 4800
+      },
+      {
+        "label": "Buffer: snow delays, chai, tips",
+        "detail": "Keep it in cash",
+        "basis": "perPerson",
+        "min": 1000,
+        "max": 1000
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Starting from Kerala? Add the Kerala Express (12625) to Delhi: about ₹2,050 return in sleeper or ₹5,080 in 3AC, roughly 45 hours each way, plus food on the train.",
+      "zingbus and FlixBus sell one ticket Delhi → Jibhi (Volvo to Aut, then their cab). Easier, but it costs more than this plan.",
+      "Christmas, New Year and weekend rates can be higher."
+    ],
+    "lastChecked": "Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Book the Volvo both ways early. Weekend buses fill up.",
+      "Jibhi, 3 nights: wooden homestays by the river or up in Tandi. Gushaini, 1 night: riverside homestays, many with dinner.",
+      "Ask for a heater or extra blankets.",
+      "Hostels if you're going solo: The Hosteller, Madpackers, Young Monk (Jibhi); Zostel and Odin (Shoja). Dorm beds from about ₹400."
+    ],
+    "money": [
+      "Carry cash. The last ATM is at Banjar.",
+      "Download offline maps and save your homestay's number.",
+      "In winter some cafes shorten hours or close. Ask your homestay."
+    ],
+    "packing": [
+      "2 sets of thermals",
+      "Fleece + down jacket",
+      "Woollen cap",
+      "Gloves",
+      "Woollen socks",
+      "Shoes with grip",
+      "Sunglasses",
+      "Sunscreen + lip balm",
+      "Power bank",
+      "Small torch",
+      "Personal medicines",
+      "ID proof"
+    ],
+    "safety": [
+      "Don't walk or ride on icy roads after dark.",
+      "Confirm the Shoja road with locals before Day 3.",
+      "Keep a spare day in case snow stops the buses.",
+      "Skip scooties and bikes on snow and ice.",
+      "Carry your waste back."
+    ]
+  },
+  "reels": [],
+  "sources": []
+}

@@ -12,3 +12,15 @@ export function dayWord(day: number | string): string {
     })
     .join("–");
 }
+
+/** The stamp on a day card: "Day ONE", "Buffer day", or a night label as written ("Night 0"). */
+export function dayStamp(day: number | string): string {
+  if (/^night/i.test(String(day))) return String(day);
+  return /\d/.test(String(day)) ? `Day ${dayWord(day)}` : `${day} day`;
+}
+
+/** The same label in plain digits, for screen readers. */
+export function dayLabel(day: number | string): string {
+  if (/^night/i.test(String(day))) return String(day);
+  return /\d/.test(String(day)) ? `Day ${day}` : `${day} day`;
+}

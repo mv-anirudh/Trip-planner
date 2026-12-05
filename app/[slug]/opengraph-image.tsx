@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { ridgePath, teaRows, snowRange } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -21,11 +21,24 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     readFile(path.join(process.cwd(), "public/logo.png")),
   ]);
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-  const light = trip.scene === "snow";
+  const light = trip.scene !== "tea";
   const ink = light ? "#fffaee" : "#1d1b18";
 
+  const pine = () => {
+    const far = snowRange({ y: 470, amp: 170, seed: 31, n: 5, cap: 0.55, bottom: 630 });
+    const back = forestRidge({ y: 530, amp: 34, seed: 37, trees: 22, hMin: 40, hMax: 64, bottom: 630 });
+    const front = forestRidge({ y: 590, amp: 26, seed: 43, trees: 14, hMin: 70, hMax: 110, bottom: 630 });
+    return [
+      { d: far.d, fill: "#5f8790" }, ...far.caps.map((d) => ({ d, fill: "#eef5f6" })),
+      { d: back.ridge, fill: "#2c5a50" }, ...back.trees.map((t) => ({ d: t.d, fill: "#2c5a50" })),
+      { d: front.ridge, fill: "#173d34" }, ...front.trees.flatMap((t) => [{ d: t.d, fill: "#173d34" }, ...t.caps.map((d) => ({ d, fill: "#eaf3f2" }))]),
+      { d: "M-60 612 C300 598 700 622 1260 606 L1260 630 L-60 630Z", fill: "#4f93ad" },
+    ];
+  };
   const layers =
-    trip.scene === "snow"
+    trip.scene === "pine"
+      ? pine()
+      : trip.scene === "snow"
       ? (() => {
           const far = snowRange({ y: 470, amp: 200, seed: 4, n: 5, cap: 0.5, bottom: 630 });
           const mid = snowRange({ y: 560, amp: 140, seed: 7, n: 6, cap: 0.42, bottom: 630 });

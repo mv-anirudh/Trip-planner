@@ -41,8 +41,8 @@
       "text": "Up to ~4,200 m"
     },
     {
-      "icon": "transport",
-      "text": "Train · toy train · bus"
+      "icon": "budget",
+      "text": "~₹16,400–26,700 / person"
     }
   ],
   "atAGlance": [
@@ -463,10 +463,107 @@
     }
   ],
   "budget": {
-    "status": "todo",
-    "items": [],
-    "notes": [],
-    "lastChecked": null
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "groupMax": 8,
+    "basisNote": "Sleeper train from Kerala, HRTC buses, shared taxis in Kaza, two to a room and Spiti homestays with meals",
+    "items": [
+      {
+        "label": "Train, Kerala ⇄ Chandigarh",
+        "detail": "12217 Kerala Sampark Kranti, sleeper about ₹1,150 each way",
+        "basis": "perPerson",
+        "min": 2300,
+        "max": 2300
+      },
+      {
+        "label": "Kalka toy train to Shimla",
+        "detail": "Chandigarh → Kalka ₹30–60, then the toy train ₹265–565 by train and class",
+        "basis": "perPerson",
+        "min": 300,
+        "max": 620
+      },
+      {
+        "label": "HRTC bus, Shimla ⇄ Reckong Peo",
+        "detail": "₹350–620 each way, plus the local bus up to Kalpa",
+        "basis": "perPerson",
+        "min": 760,
+        "max": 1360
+      },
+      {
+        "label": "HRTC bus, Reckong Peo ⇄ Kaza",
+        "detail": "₹400–600 each way, one bus a day in winter, stops at Nako and Tabo",
+        "basis": "perPerson",
+        "min": 800,
+        "max": 1200
+      },
+      {
+        "label": "Bus, Shimla → Chandigarh",
+        "detail": "HRTC ordinary about ₹270, Volvo about ₹470",
+        "basis": "perPerson",
+        "min": 270,
+        "max": 470
+      },
+      {
+        "label": "Kaza taxis, 2 days",
+        "detail": "Key, Kibber and Chicham one day, Langza the next: ₹2,500–3,500 a day per car",
+        "basis": "perVehicle",
+        "capacity": 6,
+        "min": 5000,
+        "max": 7000
+      },
+      {
+        "label": "Shimla stay, 2 nights",
+        "detail": "Budget hotel, ₹1,000–2,000 a night per room",
+        "basis": "perVehicle",
+        "unit": "room",
+        "capacity": 2,
+        "min": 2000,
+        "max": 4000
+      },
+      {
+        "label": "Kalpa / Reckong Peo stay, 2 nights",
+        "detail": "Guesthouse, ₹1,000–1,800 a night per room",
+        "basis": "perVehicle",
+        "unit": "room",
+        "capacity": 2,
+        "min": 2000,
+        "max": 3600
+      },
+      {
+        "label": "Spiti homestays, 4 nights",
+        "detail": "Tabo 1 + Kaza 3, ₹1,000–1,800 a night per person with meals",
+        "basis": "perPerson",
+        "min": 4000,
+        "max": 7200
+      },
+      {
+        "label": "Food on the train and the road",
+        "detail": "4 days on the train, 5 days in Shimla and Kinnaur",
+        "basis": "perPerson",
+        "min": 3200,
+        "max": 5500
+      },
+      {
+        "label": "Buffer day + extras",
+        "detail": "A spare night, heater charges, chai, tips. Keep it in cash",
+        "basis": "perPerson",
+        "min": 1500,
+        "max": 2500
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "3AC instead of sleeper (about ₹2,825 each way) adds about ₹3,350 per person.",
+      "After heavy snow the Kaza bus can stop at Sumdo. A shared taxi on from there costs extra.",
+      "Many Kaza hotels close in winter. Homestays charge per person and include meals.",
+      "Christmas and New Year rates can be higher."
+    ],
+    "lastChecked": "Dec 2026"
   },
   "beforeYouGo": {
     "book": [
@@ -502,5 +599,38 @@
     { "platform": "instagram", "url": "https://www.instagram.com/reel/DghEK_gomeu/", "title": "Spiti in winter · Part 2" }
   ],
   "pdf": "https://drive.google.com/file/d/1MG66e9A2Rs6skBrhoFYuPucV8cOzoZcs/view",
-  "sources": []
+  "sources": [
+    {
+      "title": "erail: 12217 Kerala Sampark Kranti fares",
+      "url": "https://erail.in/train-fare/12217"
+    },
+    {
+      "title": "Travel Coffee: Kalka–Shimla toy train fares (2026)",
+      "url": "https://travelcoffee.in/blog/kalka-to-shimla-toy-train-guide"
+    },
+    {
+      "title": "AbhiBus: HRTC Shimla–Reckong Peo fares",
+      "url": "https://www.abhibus.com/bus-tickets/hrtc-shimla-reckong-peo-bus-booking"
+    },
+    {
+      "title": "Discover with Dheeraj: Spiti by bus, Reckong Peo–Kaza in winter (2026)",
+      "url": "https://discoverwithdheeraj.com/budget-trip-to-spiti-valley-public-transport/"
+    },
+    {
+      "title": "EaseMyTrip: Shimla–Chandigarh bus fares",
+      "url": "https://www.easemytrip.com/bus/shimla-to-chandigarh-bus-tickets"
+    },
+    {
+      "title": "Discover with Dheeraj: Key–Kibber taxi from Kaza",
+      "url": "https://discoverwithdheeraj.com/key-kibber-gette-tashigang-local-sightseeing-in-kaza/"
+    },
+    {
+      "title": "Hill Post: Kaza homestays under ₹2,000 a night (2026)",
+      "url": "https://hillpost.in/2026/04/best-homestays-in-kaza/168655/"
+    },
+    {
+      "title": "Discover with Dheeraj: Spiti trip cost (2026)",
+      "url": "https://discoverwithdheeraj.com/cost-budget-for-spiti-valley-trip/"
+    }
+  ]
 }

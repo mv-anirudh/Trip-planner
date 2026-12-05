@@ -1,12 +1,36 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { cloudPath, ridgePath, rnd, snowRange, teaRows } from "@/components/scenery/shapes";
+import { Homestay } from "@/components/scenery/Homestay";
+import { cloudPath, forestRidge, ridgePath, rnd, snowRange, teaRows } from "@/components/scenery/shapes";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { Pill } from "@/components/ui/Pill";
 import type { Trip } from "@/lib/schema";
 
 function CardScene({ scene }: { scene: Trip["scene"] }) {
+  if (scene === "pine") {
+    const far = snowRange({ y: 360, amp: 170, seed: 31, n: 5, cap: 0.55, bottom: 600 });
+    const back = forestRidge({ y: 420, amp: 40, seed: 37, trees: 18, hMin: 46, hMax: 74, bottom: 600 });
+    const front = forestRidge({ y: 490, amp: 34, seed: 43, trees: 11, hMin: 90, hMax: 140, bottom: 600 });
+    return (
+      <>
+        <path d={far.d} fill="#5f8790" />
+        {far.caps.map((c, i) => <path key={i} d={c} fill="#eef5f6" />)}
+        <path d={back.ridge} fill="#2c5a50" />
+        {back.trees.map((t, i) => <path key={`b${i}`} d={t.d} fill="#2c5a50" />)}
+        <path d={front.ridge} fill="#173d34" />
+        {front.trees.map((t, i) => (
+          <g key={`f${i}`}>
+            <path d={t.d} fill="#173d34" />
+            {t.caps.map((c, k) => <path key={k} d={c} fill="#eaf3f2" />)}
+          </g>
+        ))}
+        <Homestay transform="translate(900 548) scale(0.8)" smoke={false} />
+        <path d={ridgePath({ y: 548, amp: 12, seed: 47, bumps: 2, bottom: 600 })} fill="#e9f1f2" />
+        <path d="M-60 578 C300 560 700 590 1260 572 L1260 600 L-60 600Z" fill="#4f93ad" />
+      </>
+    );
+  }
   if (scene === "snow") {
     const far = snowRange({ y: 360, amp: 210, seed: 4, n: 5, cap: 0.5, bottom: 600 });
     const mid = snowRange({ y: 450, amp: 150, seed: 7, n: 6, cap: 0.42, bottom: 600 });
@@ -63,7 +87,7 @@ function RouteStrip({ trip }: { trip: Trip }) {
 
 /** A trip as a small poster. The whole card is the link; the poster lifts, the link stays put. */
 export function TripCard({ trip, index }: { trip: Trip; index: number }) {
-  const dark = trip.scene === "snow";
+  const dark = trip.scene !== "tea";
   const [first, ...rest] = trip.places;
   const budget = trip.chips.find((c) => c.icon === "budget");
   const season = trip.chips.find((c) => c.icon === "season");

@@ -66,6 +66,8 @@ export const BudgetItem = z.object({
    */
   basis: z.enum(["perPerson", "perGroup", "perVehicle"]),
   capacity: z.number().int().positive().optional(),
+  /** What a perVehicle line counts: a jeep or car, or a room shared by `capacity` people. */
+  unit: z.enum(["vehicle", "room"]).optional(),
   min: z.number().nonnegative(),
   max: z.number().nonnegative(),
 });
@@ -109,7 +111,8 @@ export const Trip = z.object({
   tagline: z.string(),
   /** Prefilled WhatsApp message; the page URL is added after it. */
   shareText: z.string(),
-  scene: z.enum(["tea", "snow"]),
+  /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi). */
+  scene: z.enum(["tea", "snow", "pine"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

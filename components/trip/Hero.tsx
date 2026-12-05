@@ -16,7 +16,7 @@ const TILTS = [-2.5, 1.5, -1, 2];
 
 
 export function Hero({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
-  const light = trip.scene === "snow";
+  const light = trip.scene !== "tea";
   const [first, ...rest] = trip.places;
   return (
     <header

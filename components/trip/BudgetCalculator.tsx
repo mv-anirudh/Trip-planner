@@ -131,8 +131,9 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
               const id = itemId(it.label);
               const on = !skipped.has(id);
               const r = perPerson(it, group);
-              const split =
-                it.basis === "perGroup" ? `split ${group} ways` : it.basis === "perVehicle" ? `${vehiclesFor(it, group)} × ${it.capacity ? `${it.capacity}-seater` : "vehicle"} · split ${group} ways` : null;
+              const n = vehiclesFor(it, group);
+              const unit = it.unit === "room" ? `${n} room${n > 1 ? "s" : ""}${it.capacity ? ` for ${it.capacity}` : ""}` : `${n} × ${it.capacity ? `${it.capacity}-seater` : "vehicle"}`;
+              const split = it.basis === "perGroup" ? `split ${group} ways` : it.basis === "perVehicle" ? (group === 1 ? `${unit} · all yours` : `${unit} · split ${group} ways`) : null;
               return (
                 <li key={id}>
                   <label className="group flex cursor-pointer items-start gap-3.5 px-5 py-3 transition-colors hover:bg-cream/60">

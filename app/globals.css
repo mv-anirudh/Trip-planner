@@ -204,6 +204,11 @@
   35% { opacity: 1; }
   100% { opacity: 0; transform: translateY(-5px); }
 }
+@keyframes kk-smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  25% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(22px, -80px) scale(1.9); }
+}
 @keyframes kk-sip {
   50% { transform: rotate(-8deg) scale(1.06); }
 }
@@ -261,7 +266,9 @@
   .js .drift { animation: kk-cloud 38s ease-in-out infinite alternate; }
   .js .drift-slow { animation-duration: 56s; animation-direction: alternate-reverse; }
   .js .halo { animation: kk-breathe 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-  [data-offscreen] :is(.drift, .halo, .snowfall) { animation-play-state: paused; }
+  /* homestay chimney smoke curls up and fades, one puff after another */
+  .js .smoke { animation: kk-smoke 4.8s ease-out infinite both; transform-box: fill-box; transform-origin: center; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -287,6 +294,7 @@
   .peer:checked + .check-box .tick path { stroke-dashoffset: 0; }
 
   .js .snowfall { animation: kk-drift 14s linear infinite; }
+  .js .snowfall-soft { animation-duration: 22s; }
   .js .kuttan-wave { animation: kk-wave 1.6s ease-in-out infinite; }
 }
 
@@ -306,6 +314,7 @@
   .card-link:hover .card-scene { transform: scale(1.04); }
 }
 .card-link:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+.smoke { opacity: 0.45; }
 @media (prefers-reduced-motion: reduce) {
   .steam { opacity: 1; }
   .card-link:hover :is(.card-surface, .card-scene) { transform: none; }
