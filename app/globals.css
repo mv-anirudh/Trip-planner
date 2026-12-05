@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
+/* Noto Sans Malayalam, cut into the three weights the site uses (scripts/malayalam-font-cuts.py).
+   600 text uses the 700 cut and 900 uses the 800 cut. Same range as Google's malayalam subset, minus ₹. */
+@font-face {
+  font-family: "KK Malayalam";
+  src: url("/fonts/ml-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "KK Malayalam";
+  src: url("/fonts/ml-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC, U+A830-A832;
+}
+@font-face {
+  font-family: "KK Malayalam";
+  src: url("/fonts/ml-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC, U+A830-A832;
+}
+
 /* ---------- tokens ---------- */
 @theme {
   --color-cream: #f7eed6;
@@ -17,7 +44,7 @@
   --color-warn: #fde2da;
   --color-line: #e3d6b6;
 
-  --font-sans: var(--font-rupee), var(--font-noto), var(--font-ml), system-ui, sans-serif;
+  --font-sans: var(--font-rupee), var(--font-noto), "KK Malayalam", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   /* springy pop for badges: overshoots a little, then settles */

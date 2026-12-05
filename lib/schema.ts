@@ -130,6 +130,8 @@ export const Trip = z.object({
     safety: z.array(z.string()).default([]),
   }),
   reels: z.array(Reel).default([]),
+  /** The trip's PDF (a Google Drive share link). Shown as "Download the PDF"; without it the page offers print-to-PDF. */
+  pdf: z.url().optional(),
   sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
 });
 

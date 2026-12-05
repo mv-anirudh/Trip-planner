@@ -50,8 +50,8 @@ export function ShareButton({ title, text, path, fallbackUrl, className, childre
   );
 }
 
-/** End-card row: native share (when the browser has it), WhatsApp, copy link, print. */
-export function ShareRow({ title, text, path, fallbackUrl }: ShareProps) {
+/** End-card row: native share (when the browser has it), WhatsApp, copy link, and the trip's PDF (or print). */
+export function ShareRow({ title, text, path, fallbackUrl, pdf }: ShareProps & { pdf?: string }) {
   const url = usePageUrl(path, fallbackUrl);
   const native = useSyncExternalStore(noSubscribe, canNativeShare, () => false);
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -97,9 +97,15 @@ export function ShareRow({ title, text, path, fallbackUrl }: ShareProps) {
         <button type="button" className={`${btn} bg-paper text-ink hover:bg-white`} onClick={copy}>
           <Icon name={copied === "done" ? "check" : "link"} /> {copied === "done" ? "Copied" : "Copy link"}
         </button>
-        <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()}>
-          <Icon name="print" /> Save as PDF
-        </button>
+        {pdf ? (
+          <a href={pdf} target="_blank" rel="noopener" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`}>
+            <Icon name="download" /> Download the PDF
+          </a>
+        ) : (
+          <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()}>
+            <Icon name="print" /> Save as PDF
+          </button>
+        )}
       </div>
       <p role="status" aria-live="polite" className="min-h-6 text-sm font-semibold text-paper">
         {copied === "done" && "Link copied. Paste it in your group chat."}

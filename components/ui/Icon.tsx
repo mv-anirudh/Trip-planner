@@ -34,6 +34,7 @@ const paths = {
   walk: <><circle cx="13" cy="4.5" r="2" /><path d="m9 21 2.5-6.5L14 17v4M7.5 12l2-4 3.5-.5 2.5 3.5 2.5 1M11.5 14.5 13 7.5" /></>,
   replay: <><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4.5h4.5" /></>,
   minus: <path d="M5 12h14" />,
+  download: <><path d="M12 3.5v12M6.5 10.5 12 16l5.5-5.5" /><path d="M4.5 20.5h15" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
   ticket: <><path d="M3 8a2 2 0 0 0 0 4v4.5A1.5 1.5 0 0 0 4.5 18h15a1.5 1.5 0 0 0 1.5-1.5V12a2 2 0 0 1 0-4V5.5A1.5 1.5 0 0 0 19.5 4h-15A1.5 1.5 0 0 0 3 5.5z" /><path d="M14.5 4v14" strokeDasharray="2 2.5" /></>,
 } as const;

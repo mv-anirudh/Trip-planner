@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return shortLinks();
   },
+  // The Malayalam cuts in public/fonts never change under the same name: cache them for a year.
+  // Make a new file name if they are ever regenerated.
+  async headers() {
+    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {

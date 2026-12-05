@@ -1,20 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans, Noto_Sans_Malayalam } from "next/font/google";
+import { Noto_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import { preload } from "react-dom";
 import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Latin carries the width axis so English headlines go condensed like the reels' posters.
-// Malayalam stays weight-only: the width axis would cost ~60 KB more on slow hill networks.
+// Malayalam is self-hosted as fixed weights (see globals.css and scripts/malayalam-font-cuts.py).
 const noto = Noto_Sans({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-noto",
-  display: "swap",
-});
-const notoMl = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  variable: "--font-ml",
   display: "swap",
 });
 
@@ -50,8 +46,11 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // The hero titles are Malayalam at 800, and they are the largest thing on most pages.
+  // Fetch that one cut early; 400 and 700 load only when text in them is on screen.
+  preload("/fonts/ml-800.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="en" className={`${rupee.variable} ${noto.variable} ${notoMl.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${rupee.variable} ${noto.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide reveal-on-scroll starting states only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
