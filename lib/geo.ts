@@ -96,6 +96,10 @@ export type RoutePreview = {
   total: number;
   /** Whether the frame is near the coast; inland maps get a land background, not sea. */
   coastal: boolean;
+  /** Small "where is this" map for close-ups that sit inside one state; 0–100 units, frame as x, y, w, h. */
+  locator: { states: { name: string; d: string }[]; frame: [number, number, number, number]; home: string | null } | null;
+  /** The stops the preview frames (without a far-away start), as [[west, south], [east, north]]: the live map opens on these. */
+  focusBounds: [LonLat, LonLat];
 };
 
 const W = 1000; // viewBox width; height follows the route's shape
@@ -127,6 +131,10 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
     }
   }
   const focus = stopPts.filter((_, i) => !far.has(i));
+  const focusBounds: [LonLat, LonLat] = [
+    [Math.min(...focus.map((p) => p[0])), Math.min(...focus.map((p) => p[1]))],
+    [Math.max(...focus.map((p) => p[0])), Math.max(...focus.map((p) => p[1]))],
+  ];
 
   let minX = Math.min(...focus.map((p) => p[0])), maxX = Math.max(...focus.map((p) => p[0]));
   let minY = Math.min(...focus.map((p) => p[1])), maxY = Math.max(...focus.map((p) => p[1]));
@@ -140,10 +148,20 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   const lat0 = (minY + maxY) / 2;
   const kx = Math.cos((lat0 * Math.PI) / 180);
 
-  // pad, then keep it close to square: phones need the height for labels
+  // pad, then keep it close to square: phones need the height for labels.
+  // The bottom gets extra room for the replay and "Open live map" buttons, and the side
+  // where a far start lies gets room for its "from Kochi" chip, so neither covers a stop.
+  const base = Math.max((maxX - minX) * kx, maxY - minY, 0.05);
+  const pad = { l: 0.2 * base, r: 0.2 * base, t: 0.2 * base, b: 0.38 * base };
+  const ccx = (minX + maxX) / 2, ccy = (minY + maxY) / 2;
+  const chipSides = new Set<keyof typeof pad>();
+  for (const i of far) {
+    const dx = (stopPts[i][0] - ccx) * kx, dy = stopPts[i][1] - ccy;
+    chipSides.add(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "l" : "r") : dy < 0 ? "b" : "t");
+  }
+  for (const side of chipSides) pad[side] += 0.28 * base;
+  minX -= pad.l / kx; maxX += pad.r / kx; minY -= pad.b; maxY += pad.t;
   let spanX = (maxX - minX) * kx, spanY = maxY - minY;
-  const pad = 0.2 * Math.max(spanX, spanY);
-  spanX += 2 * pad; spanY += 2 * pad;
   const aspect = spanX / spanY;
   if (aspect > 1.25) spanY = spanX / 1.25;
   if (aspect < 0.9) spanX = spanY * 0.9;
@@ -172,6 +190,30 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
       d += fmt(simplify(clipped.map(P), 1.2), true);
     }
     if (d) outStates.push({ name: f.properties.ST_NM, d, home: f.properties.ST_NM === homeState });
+  }
+
+  // A close-up inside one state shows no boundaries at all, so add a small locator map:
+  // the states around it, with the frame marked.
+  let locator: RoutePreview["locator"] = null;
+  if (outStates.length <= 1) {
+    const half = 4.5; // degrees of latitude either side
+    const lb: [number, number, number, number] = [cx - half / kx, cy - half, cx + half / kx, cy + half];
+    const L = ([lon, lat]: LonLat): [number, number] => [((lon - lb[0]) / (lb[2] - lb[0])) * 100, ((lb[3] - lat) / (lb[3] - lb[1])) * 100];
+    const shapes: { name: string; d: string }[] = [];
+    for (const f of loadStates()) {
+      const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as number[][][][];
+      let d = "";
+      for (const poly of polys) {
+        const ring = poly[0] as LonLat[];
+        if (!ring.some(([x, y]) => x >= lb[0] && x <= lb[2] && y >= lb[1] && y <= lb[3]) && !ringCovers(ring, lb)) continue;
+        const clipped = clipRing(ring, lb);
+        if (clipped.length < 3) continue;
+        d += fmt(simplify(clipped.map(L), 0.6), true);
+      }
+      if (d) shapes.push({ name: f.properties.ST_NM, d });
+    }
+    const [fx0, fy0] = L([minX, maxY]), [fx1, fy1] = L([maxX, minY]);
+    locator = { states: shapes, frame: [fx0, fy0, Math.max(fx1 - fx0, 3), Math.max(fy1 - fy0, 3)], home: stateAt(cx, cy) };
   }
 
   // ---- the trail: legs trimmed to the frame, timed so the vehicle rides the drawing head ----
@@ -244,6 +286,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   const Hpx = H * k;
   placed.push([rw - 170, Hpx - 60, rw, Hpx]); // "Open live map" button
   placed.push([0, Hpx - 60, 60, Hpx]); // replay button
+  if (locator) placed.push([rw - 92, 0, rw, 92]); // locator map, top right
   stops.forEach((s, i) => {
     if (!far.has(i)) return;
     const [x, y] = P([s.lon, s.lat]);
@@ -316,7 +359,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
     return [{ n: i + 1, name: s.name, nameMl: s.nameMl, x: clamp((ex / W) * 100, 22, 78), y: clamp((ey / H) * 100, 12, 88), edge }];
   });
 
-  return { width: W, height: H, states: outStates, legs, closed, pins, offMap, total, coastal: minY < 23.5 };
+  return { width: W, height: H, states: outStates, legs, closed, pins, offMap, total, coastal: minY < 23.5, locator, focusBounds };
 }
 
 function pointInRing(x: number, y: number, ring: number[][]) {

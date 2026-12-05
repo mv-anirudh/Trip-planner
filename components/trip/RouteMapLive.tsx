@@ -19,11 +19,13 @@ const MapView = dynamic(() => import("./MapView"), {
 export function RouteMapLive({
   stops,
   lines,
+  fit,
   aspect,
   children,
 }: {
   stops: StopT[];
   lines: Trip["route"]["lineGeoJSON"];
+  fit: [[number, number], [number, number]];
   aspect: string;
   children: ReactNode;
 }) {
@@ -31,7 +33,7 @@ export function RouteMapLive({
   return (
     <div className="grain relative overflow-hidden rounded-[28px] bg-sky shadow-[0_18px_40px_-28px_rgb(29_27_24/0.6)]" style={{ aspectRatio: aspect }}>
       {live ? (
-        <MapView stops={stops} lines={lines} />
+        <MapView stops={stops} lines={lines} fit={fit} />
       ) : (
         <>
           {children}

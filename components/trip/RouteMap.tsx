@@ -24,7 +24,7 @@ export function RouteMap({ trip }: { trip: Trip }) {
   return (
     <section aria-labelledby="route">
       <SectionHeading id="route" en="Route map" ml="റൂട്ട്" />
-      <RouteMapLive stops={trip.route.stops} lines={trip.route.lineGeoJSON} aspect={`${pv.width} / ${pv.height}`}>
+      <RouteMapLive stops={trip.route.stops} lines={trip.route.lineGeoJSON} fit={pv.focusBounds} aspect={`${pv.width} / ${pv.height}`}>
         <RoutePlayer>
           <svg viewBox={`0 0 ${pv.width} ${pv.height}`} className="absolute inset-0 h-full w-full" role="img" aria-label={`Map of the route: ${trip.route.stops.map((s) => s.name).join(", ")}`}>
             <rect width={pv.width} height={pv.height} fill={pv.coastal ? "#9fd3ea" : "#e4dcc6"} />
@@ -104,6 +104,15 @@ export function RouteMap({ trip }: { trip: Trip }) {
               </span>
             </div>
           ))}
+
+          {pv.locator && (
+            <svg viewBox="0 0 100 100" className="absolute top-2 right-2 size-[84px] overflow-hidden rounded-2xl border-2 border-white bg-[#e4dcc6] shadow-[0_4px_10px_-4px_rgb(0_0_0/0.45)]" aria-hidden="true">
+              {pv.locator.states.map((s) => (
+                <path key={s.name} d={s.d} fill={s.name === pv.locator!.home ? "#eef1e4" : "#d9cfb3"} stroke="#b8a77a" strokeWidth={0.8} strokeLinejoin="round" />
+              ))}
+              <rect x={pv.locator.frame[0]} y={pv.locator.frame[1]} width={pv.locator.frame[2]} height={pv.locator.frame[3]} fill="#e2452f" fillOpacity={0.25} stroke="#b3311d" strokeWidth={2.2} />
+            </svg>
+          )}
 
           {pv.offMap.map((o) => (
             <div
