@@ -25,7 +25,7 @@ export function SiteFooter({ stickyGap = false, coffee = true }: { stickyGap?: b
       </div>
       <div className="mx-auto flex max-w-5xl flex-col gap-3 border-t border-paper/15 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
         <nav aria-label="Footer" className="-mx-3 flex flex-wrap gap-x-1 text-[0.9375rem] font-bold sm:mx-0">
-          <Link href="/#trips" className={link}>All trips</Link>
+          <Link href="/#trips" scroll={false} className={link}>All trips</Link>
           <Link href="/about" className={link}>About</Link>
           <a href={SITE.instagram} rel="noopener" className={link}>
             <Icon name="instagram" size={18} /> Instagram

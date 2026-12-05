@@ -4,6 +4,7 @@ import { Kuttan } from "@/components/brand/Kuttan";
 import { LogoLink } from "@/components/brand/Logo";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { TripCard } from "@/components/home/TripCard";
+import { TripsArrival } from "@/components/home/TripsArrival";
 import { HeroScene } from "@/components/scenery/HeroScene";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
@@ -17,6 +18,7 @@ export default function Home() {
   const trips = publishedTrips();
   return (
     <>
+      <TripsArrival />
       <header className="grain relative overflow-hidden" style={{ background: "linear-gradient(180deg, #fbdca8 0%, #f7eed6 70%)" }}>
         <Reveal kind="loop" className="absolute inset-x-0 bottom-0 h-[min(72vw,440px)] md:h-[clamp(300px,30vw,500px)]">
           <HeroScene scene="home" />

@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   preload("/fonts/ml-800.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const umami = umamiId();
   return (
-    <html lang="en" className={`${rupee.variable} ${noto.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${rupee.variable} ${noto.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide reveal-on-scroll starting states only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

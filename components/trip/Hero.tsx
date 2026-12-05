@@ -31,8 +31,13 @@ export function Hero({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
 
       <div className="relative z-[2] mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
         <LogoLink tone={light ? "light" : "ink"} />
-        <Link href="/#trips" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold underline-offset-4 hover:underline">
-          All trips
+        {/* scroll={false}: the home page glides down to the trips itself (TripsArrival) */}
+        <Link
+          href="/#trips"
+          scroll={false}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper py-1 pr-4 pl-3 text-sm font-extrabold text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.5)] transition-transform duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 active:scale-[0.97]"
+        >
+          <Icon name="back" size={16} /> All trips
         </Link>
       </div>
 

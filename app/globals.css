@@ -218,6 +218,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* in-page links ("See the trips") glide; data-scroll-behavior on <html> keeps page changes instant */
+  html { scroll-behavior: smooth; }
+
   /* hero: the sun comes up, the ridges settle in front of it, then the badges pop */
   .js .hero-sun { animation: kk-sunrise 1.6s var(--ease-out-expo) both; }
   .js .hero-ridge { animation: kk-rise 1.1s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0) * 90ms); }
