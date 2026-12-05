@@ -299,6 +299,12 @@
   .js .snowfall { animation: kk-drift 14s linear infinite; }
   .js .snowfall-soft { animation-duration: 22s; }
   .js .kuttan-wave { animation: kk-wave 1.6s ease-in-out infinite; }
+  .scroll-cue-arrow { animation: kk-nudge 1.4s ease-in-out infinite; }
+}
+
+@keyframes kk-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

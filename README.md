@@ -50,7 +50,7 @@ Node 20.9 or newer.
 | `budget` | See below. |
 | `beforeYouGo` | Lists for `book`, `money`, `packing` (becomes the tickable checklist) and `safety`. |
 | `reels` | `{ "platform": "instagram" \| "youtube", "url", "title" }`. While this is empty, "Watch the reel" opens the Instagram profile. |
-| `pdf` | Optional link to the trip's PDF (a Google Drive share link). The end card shows "Download the PDF"; without it, the button prints the page to PDF. |
+| `pdf` | Optional link to the trip's PDF: a Google Drive share link, or a file put in `public/pdf/` and written as `/pdf/<name>.pdf`. The end card shows "Download the PDF"; without it, the button prints the page to PDF (which in-app browsers such as Instagram's cannot do, so give every trip a PDF). |
 | `sources` | Links used to check the facts. Shown in small print at the bottom. |
 
 ### Budget

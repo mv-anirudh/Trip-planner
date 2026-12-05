@@ -11,6 +11,7 @@ import { EndCard } from "@/components/trip/EndCard";
 import { Hero } from "@/components/trip/Hero";
 import { ReelLinks } from "@/components/trip/ReelLinks";
 import { RouteMap } from "@/components/trip/RouteMap";
+import { ScrollCue } from "@/components/trip/ScrollCue";
 import { StickyBar } from "@/components/trip/StickyBar";
 import { siteUrl } from "@/lib/site";
 import { getTrip, publishedTrips } from "@/lib/trips";
@@ -58,6 +59,7 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
       </main>
       <SiteFooter stickyGap />
       <StickyBar trip={trip} shareUrl={shareUrl} />
+      <ScrollCue />
     </div>
   );
 }
