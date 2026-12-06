@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Homestay } from "@/components/scenery/Homestay";
-import { cloudPath, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes } from "@/components/scenery/shapes";
+import { Dhoni, Stupa } from "@/components/scenery/Stupa";
+import { cloudPath, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { total } from "@/lib/budget";
@@ -11,6 +12,24 @@ import { TripFilter, type Filter } from "./TripFilter";
 
 /** The trip's scenery, cropped to a wide strip. Drawn in the hero's 1200×600 space, bottom-anchored. */
 function BandScene({ scene }: { scene: Trip["scene"] }) {
+  if (scene === "himal") {
+    const h = himalShapes(600);
+    return (
+      <>
+        <circle cx={300} cy={290} r={34} fill="#fff0c9" />
+        <path d={h.far.d} fill="#8f7fb4" />
+        {h.far.caps.map((c, i) => <path key={i} d={c} fill="#fbe9ea" />)}
+        <path d={h.fish} fill="#6a5a98" />
+        {h.fishCaps.map((c, i) => <path key={i} d={c} fill="#fff4f0" />)}
+        <path d={h.hills} fill="#2f5d58" />
+        <path d={h.lake} fill="#58a6bd" />
+        <path d={h.glint} stroke="#ffd9c2" strokeWidth="5" strokeLinecap="round" fill="none" />
+        <Dhoni transform="translate(640 552)" />
+        <path d={h.bank} fill="#2b3f3b" />
+        <Stupa transform="translate(870 556) scale(0.8)" />
+      </>
+    );
+  }
   if (scene === "valley") {
     const v = valleyShapes(600);
     return (
@@ -138,7 +157,7 @@ function TripBand({ trip, isNew }: { trip: Trip; isNew: boolean }) {
           style={{ background: `linear-gradient(90deg, ${g0} 0%, ${g0} 34%, color-mix(in oklab, ${g0} 55%, transparent) 62%, transparent 85%)` }}
           aria-hidden="true"
         />
-        <span className="relative flex w-full flex-col justify-between gap-4 p-5 pb-9 sm:p-7 sm:pb-10">
+        <span className="relative flex w-full flex-col justify-between gap-4 p-5 sm:p-7">
           <span className="block max-w-[min(30rem,82%)]">
             <Ml className="font-poster-ml block text-[clamp(1.9rem,8.4vw,3rem)] leading-[1.15]">{trip.titleMl.split(",")[0]}</Ml>
             <span className="font-poster mt-1 block text-[clamp(1.05rem,4.4vw,1.5rem)] opacity-90">
@@ -166,7 +185,7 @@ function TripBand({ trip, isNew }: { trip: Trip; isNew: boolean }) {
             )}
           </span>
         </span>
-        <span className="band-go absolute right-4 bottom-8 grid size-12 place-items-center rounded-full bg-paper text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.55)] sm:right-6 sm:bottom-9">
+        <span className="band-go absolute right-4 bottom-5 grid size-12 place-items-center rounded-full bg-paper text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.55)] sm:right-6 sm:bottom-6">
           <Icon name="arrow" size={20} />
           <span className="sr-only">Open the plan</span>
         </span>

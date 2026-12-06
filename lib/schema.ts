@@ -112,8 +112,9 @@ export const Trip = z.object({
   /** Prefilled WhatsApp message; the page URL is added after it. */
   shareText: z.string(),
   /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi).
-   *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol). */
-  scene: z.enum(["tea", "snow", "pine", "valley"]),
+   *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol).
+   *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal). */
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

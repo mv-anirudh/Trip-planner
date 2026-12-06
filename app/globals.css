@@ -310,13 +310,13 @@
   .peer:not(:checked) + .check-box .tick { opacity: 0; }
 }
 
-/* ---------- home: the pile of trip postcards ----------
-   Each strip tucks under the one above it; hover or focus lifts it clear and straightens it. */
-.band-stack { display: flex; flex-direction: column; }
-.band-stack > .band-item:not([hidden]) ~ .band-item:not([hidden]) { margin-top: -1.25rem; }
+/* ---------- home: the stack of trip postcards ----------
+   Each strip is its own card: a gap between them, a pale mat round the edge and an inner highlight,
+   so two dark strips never melt into one. Hover or focus lifts a card and straightens it. */
+.band-stack { display: flex; flex-direction: column; gap: 1.1rem; }
 .band-item { position: relative; }
 .band {
-  box-shadow: 0 -10px 28px -18px rgb(29 27 24 / 0.55), 0 18px 34px -26px rgb(29 27 24 / 0.6);
+  box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 4px rgb(29 27 24 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 16px 28px -16px rgb(29 27 24 / 0.55);
   rotate: var(--tilt, 0deg);
   transition: translate 0.4s var(--ease-out-expo), rotate 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
 }
@@ -326,7 +326,7 @@
 .band-go { transition: translate 0.3s var(--ease-out-expo); }
 .band:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; z-index: 2; }
 @media (hover: hover) {
-  .band:hover { translate: 0 -10px; rotate: 0deg; box-shadow: 0 -10px 28px -18px rgb(29 27 24 / 0.55), 0 30px 46px -26px rgb(29 27 24 / 0.7); z-index: 2; }
+  .band:hover { translate: 0 -6px; rotate: 0deg; box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 4px rgb(29 27 24 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 26px 40px -18px rgb(29 27 24 / 0.65); z-index: 2; }
   .band:hover .band-scene { scale: 1.05; }
   .band:hover .band-go { translate: 4px 0; }
 }

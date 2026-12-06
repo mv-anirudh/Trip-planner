@@ -1,0 +1,673 @@
+{
+  "slug": "nepal-from-kerala",
+  "shortSlugs": [
+    "nepal"
+  ],
+  "status": "published",
+  "order": 5,
+  "title": "Nepal from Kerala by Train",
+  "titleMl": "നേപ്പാൾ, കേരളത്തിൽ നിന്ന്",
+  "places": [
+    {
+      "name": "Nepal",
+      "nameMl": "നേപ്പാൾ"
+    }
+  ],
+  "titleSuffix": "from Kerala",
+  "hook": "No flight and no visa: a train to Gorakhpur, a walk across the Sunauli border, then Kathmandu's temples, Pokhara's lake and a village face to face with Machhapuchhre.",
+  "tagline": "15 days · from Kerala",
+  "shareText": "നേപ്പാൾ പോയാലോ? കേരളത്തിൽ നിന്ന് train-ൽ, flight ഇല്ലാതെ, visa വേണ്ട: കാഠ്മണ്ഡു, പൊഖാറ, ഘാൻഡ്രുക്. Full plan + budget.",
+  "scene": "himal",
+  "heroGradient": [
+    "#24336b",
+    "#e8836b"
+  ],
+  "accent": "#c9304a",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "15 days · 5 in Nepal"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹20,200–35,100 / person"
+    },
+    {
+      "icon": "transport",
+      "text": "Train · bus · on foot"
+    },
+    {
+      "icon": "altitude",
+      "text": "Ghandruk ~1,940 m"
+    },
+    {
+      "icon": "cold",
+      "text": "Warm jacket, Dec–Feb"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Route",
+      "value": "Kerala → Gorakhpur → Sunauli border → Kathmandu → Pokhara → Ghandruk → and back the same way"
+    },
+    {
+      "icon": "trick",
+      "label": "The ID rule",
+      "value": "Carry a passport or an original Voter ID (EPIC card). Aadhaar, PAN, a driving licence and a printed or downloaded e-Voter ID are not accepted. Indians need no visa.",
+      "highlight": true
+    },
+    {
+      "icon": "season",
+      "label": "Total time",
+      "value": "About 15 days door to door: 2½ days of train each way, 1 border day each way, 5 sightseeing days in Nepal and 2 bus days inside Nepal."
+    },
+    {
+      "icon": "transport",
+      "label": "Trains",
+      "value": "Out: 12512 Raptisagar Express (Sun, Tue, Wed). Back: 12511 (Thu, Fri, Sun). This plan goes out on Sunday and returns on Friday."
+    },
+    {
+      "icon": "border",
+      "label": "Border",
+      "value": "Sunauli (India) to Belahiya–Bhairahawa (Nepal). You walk across."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Kerala",
+        "nameMl": "കേരളം",
+        "lat": 9.9688,
+        "lon": 76.2896
+      },
+      {
+        "name": "Gorakhpur",
+        "nameMl": "ഗോരഖ്പൂർ",
+        "lat": 26.7606,
+        "lon": 83.3732
+      },
+      {
+        "name": "Sunauli",
+        "nameMl": "സോനൗലി",
+        "lat": 27.3487,
+        "lon": 83.4582
+      },
+      {
+        "name": "Kathmandu",
+        "nameMl": "കാഠ്മണ്ഡു",
+        "lat": 27.7172,
+        "lon": 85.324
+      },
+      {
+        "name": "Pokhara",
+        "nameMl": "പൊഖാറ",
+        "lat": 28.2096,
+        "lon": 83.9856
+      },
+      {
+        "name": "Ghandruk",
+        "nameMl": "ഘാൻഡ്രുക്",
+        "lat": 28.375,
+        "lon": 83.813
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2896,
+                9.9688
+              ],
+              [
+                76.9558,
+                11.0168
+              ],
+              [
+                78.0,
+                11.7
+              ],
+              [
+                79.1,
+                12.5
+              ],
+              [
+                80.2707,
+                13.0827
+              ],
+              [
+                80.62,
+                16.5193
+              ],
+              [
+                79.0882,
+                21.1458
+              ],
+              [
+                77.4126,
+                23.2599
+              ],
+              [
+                78.57,
+                25.45
+              ],
+              [
+                80.35,
+                26.4499
+              ],
+              [
+                80.92,
+                26.85
+              ],
+              [
+                83.3732,
+                26.7606
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                83.3732,
+                26.7606
+              ],
+              [
+                83.4,
+                27.1
+              ],
+              [
+                83.4582,
+                27.3487
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                83.4582,
+                27.3487
+              ],
+              [
+                83.45,
+                27.5047
+              ],
+              [
+                83.45,
+                27.7
+              ],
+              [
+                84.42,
+                27.7
+              ],
+              [
+                84.56,
+                27.855
+              ],
+              [
+                85.16,
+                27.73
+              ],
+              [
+                85.324,
+                27.7172
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                85.324,
+                27.7172
+              ],
+              [
+                85.16,
+                27.73
+              ],
+              [
+                84.56,
+                27.855
+              ],
+              [
+                84.28,
+                27.98
+              ],
+              [
+                83.9856,
+                28.2096
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "jeep",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                83.9856,
+                28.2096
+              ],
+              [
+                83.87,
+                28.3
+              ],
+              [
+                83.813,
+                28.375
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                83.87,
+                28.3
+              ],
+              [
+                83.84,
+                28.34
+              ],
+              [
+                83.813,
+                28.375
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "Dec 2026",
+  "days": [
+    {
+      "day": "0–4",
+      "title": "Kerala → Gorakhpur → the border → Kathmandu",
+      "steps": [
+        {
+          "time": "Sun",
+          "text": "12512 Raptisagar Express from Ernakulam Jn at 10:35 AM (it leaves Kochuveli at 6:35 AM). Check IRCTC for the stop nearest you."
+        },
+        {
+          "time": "Tue afternoon",
+          "text": "Reach Gorakhpur Jn at 3:15 PM on day 3. UPSRTC buses to Sonauli leave from the bus stand near the station all day, about 2½–3 hours."
+        },
+        {
+          "text": "Cross the border on foot at Sunauli. Show your passport or Voter ID at the Indian and Nepal posts, and cross before dark. Change a little money to NPR here."
+        },
+        {
+          "text": "Sleep in Bhairahawa (Siddharthanagar), 4 km inside Nepal."
+        },
+        {
+          "time": "Wed, early morning",
+          "text": "Day bus to Kathmandu, about 8–9 hours."
+        }
+      ],
+      "tips": [],
+      "warnings": [
+        "Reaching Gorakhpur at 3 PM leaves little daylight. If the train is late, sleep in Gorakhpur and cross the next morning."
+      ],
+      "night": {
+        "name": "Kathmandu (Thamel)",
+        "nameMl": "കാഠ്മണ്ഡു (താമെൽ)"
+      }
+    },
+    {
+      "day": 1,
+      "title": "Kathmandu: Pashupatinath, Boudha, Bhaktapur",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Pashupatinath first. It's free for Indians. Then the Boudhanath stupa next door (SAARC rate NPR 100)."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Bhaktapur Durbar Square (SAARC NPR 500). Try juju dhau, the \"king curd\", here."
+        }
+      ],
+      "tips": [
+        "Pashupatinath has cremation ghats. Don't photograph the rituals up close."
+      ],
+      "warnings": [],
+      "night": {
+        "name": "Kathmandu (Thamel)",
+        "nameMl": "കാഠ്മണ്ഡു (താമെൽ)"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Swayambhu (monkey temple) and Patan",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Swayambhunath (SAARC NPR 50)."
+        },
+        {
+          "time": "Evening",
+          "text": "Kathmandu Durbar Square on the way (SAARC NPR 150), then Patan Durbar Square (SAARC NPR 250)."
+        }
+      ],
+      "tips": [
+        "Doctor Strange was shot around Thamel, Swayambhu, Patan and Pashupatinath."
+      ],
+      "warnings": [
+        "The monkeys at Swayambhu snatch food, bags and glasses. Keep them in your bag."
+      ],
+      "night": {
+        "name": "Kathmandu",
+        "nameMl": "കാഠ്മണ്ഡു"
+      }
+    },
+    {
+      "day": "Travel",
+      "title": "Kathmandu → Pokhara by tourist bus",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Tourist buses leave around 7 AM. 7–9 hours, NPR 700–2,000 depending on the bus type."
+        },
+        {
+          "time": "Evening",
+          "text": "Walk by Phewa Lake."
+        }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": {
+        "name": "Pokhara Lakeside",
+        "nameMl": "പൊഖാറ ലേക്ക്സൈഡ്"
+      }
+    },
+    {
+      "day": 3,
+      "title": "Phewa Lake and the cable car to Sarangkot",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Annapurna Cable Car from the lakeside up to Sarangkot, SAARC return about NPR 800. Go in the morning for a clear Himalaya view."
+        },
+        {
+          "time": "Evening",
+          "text": "Boat on Phewa Lake."
+        }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": {
+        "name": "Pokhara",
+        "nameMl": "പൊഖാറ"
+      }
+    },
+    {
+      "day": 4,
+      "title": "Bungee, Gupteshwor cave and Devi's Falls",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "HighGround tower bungee at Hemja, about 20 minutes from Lakeside. From NPR 5,000 on the official site; photos and video cost extra. Book a morning slot for the mountain view."
+        },
+        {
+          "text": "Gupteshwor Mahadev Cave (about NPR 100). Steps go down into a cave temple, and at the bottom Devi's Falls pours in from the inside. The Devi's Falls viewpoint is right across the road."
+        }
+      ],
+      "tips": [
+        "Wear shoes with grip. The cave is wet and slippery."
+      ],
+      "warnings": [
+        "The inner cave section can close in the monsoon. Take only registered operators for bungee and adventure sports."
+      ],
+      "night": {
+        "name": "Pokhara",
+        "nameMl": "പൊഖാറ"
+      }
+    },
+    {
+      "day": 5,
+      "title": "Ghandruk, face to face with Machhapuchhre",
+      "steps": [
+        {
+          "text": "Local bus or shared jeep from Baglung Bus Park or Hari Chowk in Pokhara. About 2½–5 hours; the bus costs NPR 450–500. The last 30–45 minutes is a walk up into the village."
+        },
+        {
+          "text": "ACAP permit, SAARC NPR 1,000. Carry your original ID; checkpoints on the way ask for it."
+        },
+        {
+          "text": "Machhapuchhre (6,993 m, \"Fishtail\") has no official summit. The 1957 team stopped just short, and climbing has been banned since."
+        }
+      ],
+      "tips": [
+        "Ghandruk lodges are simple. Book a room with a mountain view."
+      ],
+      "warnings": [],
+      "night": {
+        "name": "Ghandruk lodge",
+        "nameMl": "ഘാൻഡ്രുക് ലോഡ്ജ്"
+      }
+    },
+    {
+      "day": "Back",
+      "title": "Ghandruk → Pokhara → the border → Kerala",
+      "steps": [
+        {
+          "time": "Wed",
+          "text": "Sunrise in Ghandruk, then back to Pokhara."
+        },
+        {
+          "time": "Thu",
+          "text": "Early bus Pokhara → Bhairahawa, about 8 hours. Cross at Sunauli, then UPSRTC bus to Gorakhpur. Sleep near the station."
+        },
+        {
+          "time": "Fri",
+          "text": "12511 leaves Gorakhpur at 6:33 AM and reaches Ernakulam Jn on Sunday around 10:55 AM."
+        }
+      ],
+      "tips": [],
+      "warnings": [
+        "The return train leaves at 6:33 AM. Don't plan to arrive at Gorakhpur the same morning."
+      ],
+      "night": {
+        "name": "Near Gorakhpur station",
+        "nameMl": "ഗോരഖ്പൂർ സ്റ്റേഷനു സമീപം"
+      }
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "groupMax": 8,
+    "basisNote": "Sleeper class both ways, local buses, and two people to a room in budget stays",
+    "items": [
+      {
+        "label": "Train, Ernakulam ⇄ Gorakhpur",
+        "detail": "12512 out, 12511 back. Sleeper ₹1,070 each way",
+        "basis": "perPerson",
+        "min": 2140,
+        "max": 2140
+      },
+      {
+        "label": "Bus, Gorakhpur ⇄ Sonauli",
+        "detail": "UPSRTC, about 3 hours each way",
+        "basis": "perPerson",
+        "min": 310,
+        "max": 500
+      },
+      {
+        "label": "Bus, Bhairahawa → Kathmandu",
+        "detail": "Day bus, 8–9 hours (about $8–14)",
+        "basis": "perPerson",
+        "min": 700,
+        "max": 1250
+      },
+      {
+        "label": "Bus, Kathmandu → Pokhara",
+        "detail": "Tourist bus, NPR 700–2,000 by bus type",
+        "basis": "perPerson",
+        "min": 450,
+        "max": 1250
+      },
+      {
+        "label": "Bus, Pokhara ⇄ Ghandruk",
+        "detail": "Local bus. A shared jeep costs more",
+        "basis": "perPerson",
+        "min": 600,
+        "max": 1500
+      },
+      {
+        "label": "Bus, Pokhara → Bhairahawa",
+        "detail": "About 8 hours ($7–9)",
+        "basis": "perPerson",
+        "min": 600,
+        "max": 800
+      },
+      {
+        "label": "Local taxi / Pathao",
+        "detail": "Kathmandu and Pokhara, estimate",
+        "basis": "perPerson",
+        "min": 1000,
+        "max": 2000
+      },
+      {
+        "label": "Stay, 10 nights",
+        "detail": "Budget rooms, about $15–25 a room",
+        "basis": "perVehicle",
+        "min": 12000,
+        "max": 22000,
+        "unit": "room",
+        "capacity": 2
+      },
+      {
+        "label": "Food, in Nepal + at the border",
+        "detail": "Dal bhat is NPR 250–450 a plate",
+        "basis": "perPerson",
+        "min": 5000,
+        "max": 9500
+      },
+      {
+        "label": "Food, 5 days on the train",
+        "detail": "Pantry and station food",
+        "basis": "perPerson",
+        "min": 1200,
+        "max": 2000
+      },
+      {
+        "label": "Entry fees (SAARC rates)",
+        "detail": "Boudha, Bhaktapur, Kathmandu and Patan Durbar, Swayambhu, Gupteshwor",
+        "basis": "perPerson",
+        "min": 720,
+        "max": 720
+      },
+      {
+        "label": "Annapurna Cable Car",
+        "detail": "Return, SAARC rate NPR 800",
+        "basis": "perPerson",
+        "min": 500,
+        "max": 500
+      },
+      {
+        "label": "ACAP permit, Ghandruk",
+        "detail": "SAARC NPR 1,000",
+        "basis": "perPerson",
+        "min": 625,
+        "max": 625
+      },
+      {
+        "label": "SIM card + data",
+        "detail": "Ncell tourist SIM and a data pack",
+        "basis": "perPerson",
+        "min": 400,
+        "max": 1300
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "3AC both ways instead of sleeper: about ₹2,635 each way, so add roughly ₹3,125 per person.",
+      "Bungee is extra: from NPR 5,000 (about ₹3,125) at HighGround, Hemja.",
+      "Approximate, December 2026. NPR converted at ₹1 = NPR 1.6. Entry fees are SAARC rates. Fares change with the season and bus type, so confirm before you book."
+    ],
+    "lastChecked": "Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Book both trains the day the 60-day window opens. 12512 runs Sun, Tue and Wed, and 12511 runs Thu, Fri and Sun.",
+      "Thamel (Kathmandu) and Lakeside (Pokhara) have the cheapest guesthouses and hostels.",
+      "Budget rooms are about $15–25 a room. Dorm beds start at about $5–11.",
+      "Book a Ghandruk room with a mountain view."
+    ],
+    "money": [
+      "₹1 = NPR 1.6 (fixed). ₹100 notes are fine; ₹200 and ₹500 notes are allowed up to ₹25,000 per person.",
+      "Carry NPR cash for buses, permits and temples.",
+      "Ncell tourist SIM: about NPR 100 plus a data pack. Indians may be asked for a passport or Voter ID.",
+      "Pathao and InDrive work in Kathmandu and Pokhara."
+    ],
+    "packing": [
+      "Passport / original Voter ID",
+      "2 photocopies of the ID",
+      "Passport-size photos",
+      "Warm jacket (Dec–Feb)",
+      "Shoes with grip",
+      "Power bank",
+      "Personal medicines",
+      "Some NPR cash"
+    ],
+    "safety": [
+      "Keep your original ID on you at all times. Checkpoints ask for it on the way to Ghandruk.",
+      "Nepal's highways can be slow because of landslides and roadwork. Keep a buffer day if you can.",
+      "Take only registered operators for bungee and adventure sports.",
+      "Pashupatinath has cremation ghats. Don't photograph the rituals up close.",
+      "Monkeys at Swayambhu snatch food, bags and glasses."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/nepal-from-kerala.pdf",
+  "sources": []
+}
