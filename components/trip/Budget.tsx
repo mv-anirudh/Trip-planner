@@ -1,10 +1,13 @@
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { pdfInfo } from "@/lib/pdf";
 import type { Trip } from "@/lib/schema";
 import { BudgetCalculator } from "./BudgetCalculator";
+import { PdfCard } from "./PdfLink";
 
 export function Budget({ trip }: { trip: Trip }) {
   const b = trip.budget;
+  const pdf = pdfInfo(trip.pdf);
   return (
     <section aria-labelledby="budget">
       <SectionHeading id="budget" en="Budget planner" ml="ചെലവ് എത്ര?" />
@@ -27,6 +30,7 @@ export function Budget({ trip }: { trip: Trip }) {
               ))}
             </ul>
           )}
+          {pdf && <PdfCard pdf={pdf} from="budget" trip={trip.slug} />}
         </>
       ) : (
         <div className="rounded-[28px] bg-paper p-6">

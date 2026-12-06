@@ -3,7 +3,9 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { whatsappHref } from "@/lib/share";
+import type { PdfInfo } from "@/lib/pdf";
 import { ev } from "@/lib/track";
+import { PDF_LABEL, pdfAttrs } from "./PdfLink";
 
 type ShareProps = { title: string; text: string; path: string; fallbackUrl: string };
 
@@ -53,7 +55,7 @@ export function ShareButton({ title, text, path, fallbackUrl, className, childre
 }
 
 /** End-card row: native share (when the browser has it), WhatsApp, copy link, and the trip's PDF (or print). */
-export function ShareRow({ title, text, path, fallbackUrl, pdf }: ShareProps & { pdf?: string }) {
+export function ShareRow({ title, text, path, fallbackUrl, pdf, trip }: ShareProps & { pdf: PdfInfo | null; trip: string }) {
   const url = usePageUrl(path, fallbackUrl);
   const native = useSyncExternalStore(noSubscribe, canNativeShare, () => false);
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -96,12 +98,12 @@ export function ShareRow({ title, text, path, fallbackUrl, pdf }: ShareProps & {
         <a href={whatsappHref(text, url)} {...ev("WhatsApp share", { from: "end card" })} className={`${btn} ${native ? "bg-paper text-ink hover:bg-white" : "bg-sun text-ink hover:bg-[#ffdf6b]"}`}>
           <Icon name="whatsapp" /> WhatsApp
         </a>
-        <button type="button" className={`${btn} bg-paper text-ink hover:bg-white`} onClick={copy} {...ev("Copy link")}>
+        <button type="button" className={`${btn} ${pdf ? "border-2 border-paper/70 text-paper hover:bg-paper/10" : "bg-paper text-ink hover:bg-white"}`} onClick={copy} {...ev("Copy link")}>
           <Icon name={copied === "done" ? "check" : "link"} /> {copied === "done" ? "Copied" : "Copy link"}
         </button>
         {pdf ? (
-          <a href={pdf} target="_blank" rel="noopener" {...ev("Download PDF")} className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`}>
-            <Icon name="download" /> Download the PDF
+          <a {...pdfAttrs(pdf, "end card", trip)} className={`${btn} no-print bg-paper text-ink hover:bg-white`}>
+            <Icon name="download" /> {PDF_LABEL}
           </a>
         ) : (
           <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()} {...ev("Save as PDF")}>

@@ -1,8 +1,11 @@
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { pdfInfo } from "@/lib/pdf";
 import type { Trip } from "@/lib/schema";
+import { PdfLine } from "./PdfLink";
 
 export function AtAGlance({ trip }: { trip: Trip }) {
+  const pdf = pdfInfo(trip.pdf);
   return (
     <section aria-labelledby="glance">
       <SectionHeading id="glance" en="At a glance" ml="ഒറ്റനോട്ടത്തിൽ" />
@@ -28,6 +31,7 @@ export function AtAGlance({ trip }: { trip: Trip }) {
           ),
         )}
       </dl>
+      {pdf && <PdfLine pdf={pdf} from="at a glance" trip={trip.slug} />}
     </section>
   );
 }

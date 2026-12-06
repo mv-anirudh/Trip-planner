@@ -1,6 +1,7 @@
 import { Kuttan } from "@/components/brand/Kuttan";
 import { Ml } from "@/components/ui/Ml";
 import { teaRows } from "@/components/scenery/shapes";
+import { pdfInfo } from "@/lib/pdf";
 import type { Trip } from "@/lib/schema";
 import { ShareRow } from "./Share";
 
@@ -20,7 +21,7 @@ export function EndCard({ trip, shareUrl }: { trip: Trip; shareUrl: string }) {
           Planning this with your friends?
         </h2>
         <p className="mt-3 mb-6 max-w-[30ch] text-lg leading-snug font-semibold">Send it to the friend who&apos;ll actually come.</p>
-        <ShareRow title={trip.title} text={trip.shareText} path={`/${trip.slug}`} fallbackUrl={shareUrl} pdf={trip.pdf} />
+        <ShareRow title={trip.title} text={trip.shareText} path={`/${trip.slug}`} fallbackUrl={shareUrl} pdf={pdfInfo(trip.pdf)} trip={trip.slug} />
       </div>
     </section>
   );
