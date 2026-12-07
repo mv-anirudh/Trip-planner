@@ -5,8 +5,8 @@
   ],
   "status": "published",
   "order": 6,
-  "title": "Offbeat Ooty via Attappadi",
-  "titleMl": "ഓഫ്ബീറ്റ് ഊട്ടി, അട്ടപ്പാടി വഴി",
+  "title": "Offbeat Ooty",
+  "titleMl": "ഓഫ്ബീറ്റ് ഊട്ടി",
   "places": [
     {
       "name": "Ooty",
@@ -17,9 +17,9 @@
       "nameMl": "കിണ്ണക്കൊരൈ"
     }
   ],
-  "hook": "Skip the Coimbatore traffic. Go up Attappadi's 43 hairpins to Kinnakorai, where the road ends at a viewpoint over the forest.",
+  "hook": "Up the Mettupalayam ghat to Ooty, then the quiet side: Emerald Lake, Avalanche and Kinnakorai, where the road ends at a viewpoint over the forest.",
   "tagline": "2 days · from Palakkad",
-  "shareText": "ഈ weekend ഊട്ടി പോയാലോ? Coimbatore traffic ഇല്ല: അട്ടപ്പാടി വഴി 43 hairpins, കിണ്ണക്കൊരൈ, Emerald Lake, Avalanche. 2 ദിവസത്തെ full plan.",
+  "shareText": "ഈ weekend ഊട്ടി പോയാലോ? Mettupalayam ghat വഴി ഊട്ടി, Emerald Lake, Avalanche, കിണ്ണക്കൊരൈ. 2 ദിവസത്തെ full plan + budget.",
   "scene": "tea",
   "heroGradient": [
     "#8fbfa8",
@@ -41,14 +41,14 @@
     },
     {
       "icon": "difficulty",
-      "text": "43 hairpins · daylight only"
+      "text": "Mulli road closed to tourists"
     }
   ],
   "atAGlance": [
     {
       "icon": "route",
       "label": "Route up",
-      "value": "Palakkad → Mannarkkad → Attappadi (Agali) → Mulli checkpost → 43 hairpins → Manjoor. About 150–160 km, 5–6 hours with stops."
+      "value": "Palakkad → Coimbatore → Mettupalayam → Coonoor (or Kotagiri) → Ooty. About 145 km, roughly 4.5–5.5 hours with stops."
     },
     {
       "icon": "trick",
@@ -59,7 +59,12 @@
     {
       "icon": "route",
       "label": "Route down",
-      "value": "Ooty → Coonoor → Mettupalayam → Coimbatore → Palakkad. About 3.5–4\u00a0hours."
+      "value": "The same way back: Ooty → Coonoor or Kotagiri → Mettupalayam → Coimbatore → Palakkad."
+    },
+    {
+      "icon": "border",
+      "label": "Don't use",
+      "value": "Attappadi → Mulli → Manjoor. Tamil Nadu has closed this forest road to tourist vehicles from Kerala, and the check posts turn tourists back."
     },
     {
       "icon": "transport",
@@ -74,44 +79,215 @@
   ],
   "route": {
     "stops": [
-      { "name": "Palakkad", "nameMl": "പാലക്കാട്", "lat": 10.7867, "lon": 76.6548 },
-      { "name": "Mannarkkad", "nameMl": "മണ്ണാർക്കാട്", "lat": 10.9925, "lon": 76.4612 },
-      { "name": "Agali (Attappadi)", "nameMl": "അഗളി (അട്ടപ്പാടി)", "lat": 11.0897, "lon": 76.6386 },
-      { "name": "Mulli", "nameMl": "മുള്ളി", "lat": 11.1553, "lon": 76.6667 },
-      { "name": "Manjoor", "nameMl": "മഞ്ചൂർ", "lat": 11.315, "lon": 76.745 },
-      { "name": "Kinnakorai", "nameMl": "കിണ്ണക്കൊരൈ", "lat": 11.276, "lon": 76.706 },
-      { "name": "Emerald Lake", "nameMl": "എമറാൾഡ് തടാകം", "lat": 11.33, "lon": 76.625 },
-      { "name": "Avalanche", "nameMl": "അവലാഞ്ചി", "lat": 11.293, "lon": 76.59 },
-      { "name": "Ooty", "nameMl": "ഊട്ടി", "lat": 11.4102, "lon": 76.695 },
-      { "name": "Coonoor", "nameMl": "കൂനൂർ", "lat": 11.353, "lon": 76.7959 },
-      { "name": "Mettupalayam", "nameMl": "മേട്ടുപ്പാളയം", "lat": 11.299, "lon": 76.935 },
-      { "name": "Coimbatore", "nameMl": "കോയമ്പത്തൂർ", "lat": 11.0168, "lon": 76.9558 }
+      {
+        "name": "Palakkad",
+        "nameMl": "പാലക്കാട്",
+        "lat": 10.7867,
+        "lon": 76.6548
+      },
+      {
+        "name": "Coimbatore",
+        "nameMl": "കോയമ്പത്തൂർ",
+        "lat": 11.0168,
+        "lon": 76.9558
+      },
+      {
+        "name": "Mettupalayam",
+        "nameMl": "മേട്ടുപ്പാളയം",
+        "lat": 11.299,
+        "lon": 76.935
+      },
+      {
+        "name": "Coonoor",
+        "nameMl": "കൂനൂർ",
+        "lat": 11.353,
+        "lon": 76.7959
+      },
+      {
+        "name": "Ooty",
+        "nameMl": "ഊട്ടി",
+        "lat": 11.4102,
+        "lon": 76.695
+      },
+      {
+        "name": "Emerald Lake",
+        "nameMl": "എമറാൾഡ് തടാകം",
+        "lat": 11.33,
+        "lon": 76.625
+      },
+      {
+        "name": "Avalanche",
+        "nameMl": "അവലാഞ്ചി",
+        "lat": 11.293,
+        "lon": 76.59
+      },
+      {
+        "name": "Manjoor",
+        "nameMl": "മഞ്ചൂർ",
+        "lat": 11.315,
+        "lon": 76.745
+      },
+      {
+        "name": "Kinnakorai",
+        "nameMl": "കിണ്ണക്കൊരൈ",
+        "lat": 11.276,
+        "lon": 76.706
+      }
     ],
     "lineGeoJSON": {
       "type": "FeatureCollection",
       "features": [
         {
           "type": "Feature",
-          "properties": { "mode": "car", "approx": true },
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
-            "coordinates": [[76.6548, 10.7867], [76.58, 10.86], [76.52, 10.93], [76.4612, 10.9925], [76.52, 11.04], [76.58, 11.07], [76.6386, 11.0897], [76.655, 11.125], [76.6667, 11.1553], [76.69, 11.2], [76.705, 11.24], [76.725, 11.28], [76.745, 11.315]]
+            "coordinates": [
+              [
+                76.6548,
+                10.7867
+              ],
+              [
+                76.82,
+                10.88
+              ],
+              [
+                76.9558,
+                11.0168
+              ],
+              [
+                76.95,
+                11.16
+              ],
+              [
+                76.935,
+                11.299
+              ],
+              [
+                76.86,
+                11.32
+              ],
+              [
+                76.7959,
+                11.353
+              ],
+              [
+                76.745,
+                11.38
+              ],
+              [
+                76.695,
+                11.4102
+              ]
+            ]
           }
         },
         {
           "type": "Feature",
-          "properties": { "mode": "car", "approx": true },
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
-            "coordinates": [[76.745, 11.315], [76.728, 11.298], [76.706, 11.276]]
+            "coordinates": [
+              [
+                76.695,
+                11.4102
+              ],
+              [
+                76.66,
+                11.38
+              ],
+              [
+                76.625,
+                11.33
+              ],
+              [
+                76.6,
+                11.31
+              ],
+              [
+                76.59,
+                11.293
+              ]
+            ]
           }
         },
         {
           "type": "Feature",
-          "properties": { "mode": "car", "approx": true },
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
-            "coordinates": [[76.745, 11.315], [76.69, 11.33], [76.625, 11.33], [76.6, 11.31], [76.59, 11.293], [76.62, 11.34], [76.66, 11.38], [76.695, 11.4102], [76.745, 11.38], [76.7959, 11.353], [76.86, 11.32], [76.935, 11.299], [76.95, 11.16], [76.9558, 11.0168], [76.82, 10.88], [76.6548, 10.7867]]
+            "coordinates": [
+              [
+                76.695,
+                11.4102
+              ],
+              [
+                76.72,
+                11.36
+              ],
+              [
+                76.745,
+                11.315
+              ],
+              [
+                76.728,
+                11.298
+              ],
+              [
+                76.706,
+                11.276
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "closed",
+            "approx": true,
+            "note": "Mulli road: closed to Kerala tourist vehicles"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.6386,
+                11.0897
+              ],
+              [
+                76.655,
+                11.125
+              ],
+              [
+                76.6667,
+                11.1553
+              ],
+              [
+                76.69,
+                11.2
+              ],
+              [
+                76.705,
+                11.24
+              ],
+              [
+                76.725,
+                11.28
+              ],
+              [
+                76.745,
+                11.315
+              ]
+            ]
           }
         }
       ]
@@ -122,36 +298,53 @@
   "days": [
     {
       "day": 1,
-      "title": "Palakkad → Attappadi → 43 hairpins → Manjoor → Kinnakorai",
+      "title": "Palakkad → Coimbatore → Ooty → Emerald Lake → Avalanche",
       "steps": [
-        { "time": "6:00 AM", "text": "Leave Palakkad. Mannarkkad, then up the Attappadi ghat to Agali and on to the Mulli checkpost on the Kerala–Tamil Nadu border." },
-        { "text": "Mulli → Manjoor: about 9.8 km of 43 continuous hairpin bends. Narrow road, misty even at noon, very little mobile signal." },
-        { "time": "By 11 AM", "text": "Be past Mulli, so you reach Kinnakorai well before its 3 PM cut-off." },
-        { "time": "9 AM – 3 PM", "text": "Kinnakorai: tea estates on both sides, and the road ends at a viewpoint over the forest. Cars only, no bikes. Come back out within 2 hours." }
+        {
+          "time": "6:00 AM",
+          "text": "Leave Palakkad. Coimbatore, Mettupalayam, then up the ghat via Coonoor (or Kotagiri) to Ooty."
+        },
+        {
+          "text": "Check the ghat first: the Mettupalayam–Coonoor road was closed after the 23 Oct landslide and was announced to reopen for light vehicles from 3 Dec, one-way in time slots. If it isn't open, use the Kotagiri road."
+        },
+        {
+          "text": "Emerald Lake on the way: green water in the middle of tea estates. Free to see."
+        },
+        {
+          "time": "9 AM – 3 PM",
+          "text": "Avalanche: park at the eco-tourism checkpost. Private vehicles are not allowed inside, so take the Forest Department bus or jeep. Trips run roughly in these hours, so be there by early afternoon."
+        }
       ],
-      "tips": [
-        "Use 2nd gear on the hairpins, and honk on blind bends."
-      ],
+      "tips": [],
       "warnings": [
-        "Elephants use the Mulli–Manjoor road at night. Do this stretch in daylight only."
+        "Don't take Attappadi → Mulli → Manjoor to save time. It is closed to tourist vehicles from Kerala, and you will be turned back at the check post."
       ],
       "night": {
-        "name": "Manjoor / Ooty-side homestay",
-        "nameMl": "മഞ്ചൂർ / ഊട്ടി"
+        "name": "Ooty",
+        "nameMl": "ഊട്ടി"
       }
     },
     {
       "day": 2,
-      "title": "Emerald Lake → Avalanche → Ooty → back home",
+      "title": "Ooty → Manjoor → Kinnakorai → back home",
       "steps": [
-        { "time": "Early morning", "text": "Emerald Lake: green water in the middle of tea estates. Free to see." },
-        { "text": "Avalanche, about 5 km on: park at the eco-tourism checkpost. Private vehicles are not allowed inside, so take the Forest Department bus or jeep. The name comes from a huge landslide in the early 1800s." },
-        { "time": "9 AM – 3 PM", "text": "Avalanche trips run roughly in these hours, and there is often a long wait. Be there for the first slots." },
-        { "text": "Lunch in Ooty town, then drive down via Coonoor and Mettupalayam to Coimbatore and Palakkad." }
+        {
+          "time": "7:00 AM",
+          "text": "Leave Ooty. Kinnakorai is roughly 55 km and about 2 hours away via Manjoor. The road is narrow, so go slowly."
+        },
+        {
+          "time": "9 AM – 3 PM",
+          "text": "Kinnakorai: tea estates on both sides, and the road ends at a viewpoint over the forest. Cars only, no bikes. Plan to come back out within 2 hours."
+        },
+        {
+          "text": "Back to Ooty by early afternoon, then drive down via Coonoor or Kotagiri to Palakkad. It is a long day, so start early."
+        }
       ],
-      "tips": [],
+      "tips": [
+        "Use low gear on the ghat bends, and honk on blind turns."
+      ],
       "warnings": [
-        "Don't come down via Kalhatti: the Nilgiris district has closed the Kalhatti ghat road to tourist vehicles."
+        "Kinnakorai is reached from the Ooty side only. Keep to daylight, and don't come back via Mulli. Don't use Kalhatti either: the Nilgiris district has closed that ghat road to tourist vehicles."
       ],
       "night": null
     }
@@ -159,16 +352,59 @@
   "budget": {
     "status": "ready",
     "groupDefault": 4,
-    "groupOptions": [2, 4, 5],
+    "groupOptions": [
+      2,
+      4,
+      5
+    ],
     "groupMax": 5,
     "basisNote": "4 people in one car, 2 per room",
     "items": [
-      { "label": "Fuel", "detail": "About 430 km at ~14 km/l, up to 5 people a car", "basis": "perVehicle", "capacity": 5, "min": 2800, "max": 3600 },
-      { "label": "Green tax + parking", "detail": "Nilgiris checkpost and spots", "basis": "perPerson", "min": 30, "max": 80 },
-      { "label": "Stay", "detail": "1 night, budget homestay, 2 per room", "basis": "perVehicle", "capacity": 2, "unit": "room", "min": 1500, "max": 3500 },
-      { "label": "Food", "detail": "2 days, local hotels or homestay meals", "basis": "perPerson", "min": 600, "max": 1200 },
-      { "label": "Avalanche forest bus", "detail": "Eco-tourism trip", "basis": "perPerson", "min": 150, "max": 200 },
-      { "label": "Snacks, tea, extras", "detail": "Tea stalls, chocolates", "basis": "perPerson", "min": 200, "max": 400 }
+      {
+        "label": "Fuel",
+        "detail": "About 480 km at ~14 km/l, up to 5 people a car",
+        "basis": "perVehicle",
+        "capacity": 5,
+        "min": 2800,
+        "max": 3600
+      },
+      {
+        "label": "Green tax + parking",
+        "detail": "Nilgiris checkpost and spots",
+        "basis": "perPerson",
+        "min": 30,
+        "max": 80
+      },
+      {
+        "label": "Stay",
+        "detail": "1 night, budget homestay, 2 per room",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 1500,
+        "max": 3500
+      },
+      {
+        "label": "Food",
+        "detail": "2 days, local hotels or homestay meals",
+        "basis": "perPerson",
+        "min": 600,
+        "max": 1200
+      },
+      {
+        "label": "Avalanche forest bus",
+        "detail": "Eco-tourism trip",
+        "basis": "perPerson",
+        "min": 150,
+        "max": 200
+      },
+      {
+        "label": "Snacks, tea, extras",
+        "detail": "Tea stalls, chocolates",
+        "basis": "perPerson",
+        "min": 200,
+        "max": 400
+      }
     ],
     "midRange": null,
     "notes": [
@@ -185,25 +421,28 @@
     "money": [
       "Green tax at the Nilgiris checkpost: about ₹20–50.",
       "Network is weak up there, so carry some cash.",
-      "Start with a full tank from Palakkad or Mannarkkad."
+      "Start with a full tank from Palakkad or Coimbatore."
     ],
     "packing": [
       "Nilgiris e-pass",
       "Original driving licence, RC and PUC (non-TN cars get checked)",
       "Hotel booking proof",
       "Cash",
-      "Offline maps downloaded"
+      "Offline maps downloaded (network is weak near Kinnakorai)"
     ],
     "safety": [
-      "No night driving between Mulli and Manjoor: elephants and gaur are common.",
+      "No night driving on forest roads: elephants and gaur are common.",
       "Kinnakorai gets heavy rain (8 cm in a day on 29 Nov 2026). Check the forecast before you go.",
-      "Kinnakorai is not a shortcut to Kerala. Don't follow social-media \"shortcut\" claims.",
+      "Kinnakorai is not a shortcut to Kerala, and Mulli is closed to tourists. Ignore social-media \"shortcut\" claims.",
       "No plastic or littering on forest roads: the Forest Department is strict."
     ]
   },
   "reels": [],
   "pdf": "/pdf/offbeat-ooty.pdf",
   "sources": [
-    { "title": "Nilgiris e-pass", "url": "https://epass.tnega.org/" }
+    {
+      "title": "Nilgiris e-pass",
+      "url": "https://epass.tnega.org/"
+    }
   ]
 }
