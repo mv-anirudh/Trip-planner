@@ -2,6 +2,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Trip } from "@/lib/schema";
 import { BudgetCalculator } from "./BudgetCalculator";
+import { Callout } from "./Callout";
 
 export function Budget({ trip }: { trip: Trip }) {
   const b = trip.budget;
@@ -17,6 +18,13 @@ export function Budget({ trip }: { trip: Trip }) {
       {b.status === "ready" ? (
         <>
           {b.basisNote && <p className="mb-4 leading-snug">Plan it with your friends: set how many are going and switch off what you don&apos;t need. Shared costs like the jeep split again. Based on {b.basisNote.charAt(0).toLowerCase() + b.basisNote.slice(1)}.</p>}
+          {b.items.some((it) => it.estimate) && (
+            <div className="mb-4">
+              <Callout kind="warning">
+                We couldn&apos;t find a proper source for the lines marked Rough estimate, so this total is approximate. Get quotes before you book.
+              </Callout>
+            </div>
+          )}
           <BudgetCalculator budget={b} title={trip.title} path={`/${trip.slug}`} />
           {b.notes.length > 0 && (
             <ul className="mt-4 flex flex-col gap-1.5 text-sm">

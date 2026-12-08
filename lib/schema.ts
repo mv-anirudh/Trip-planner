@@ -70,6 +70,8 @@ export const BudgetItem = z.object({
   unit: z.enum(["vehicle", "room"]).optional(),
   min: z.number().nonnegative(),
   max: z.number().nonnegative(),
+  /** No proper source was found (only blogs, operators or a guess): the line is tagged "Rough estimate". */
+  estimate: z.boolean().optional(),
 });
 
 export const Budget = z.object({

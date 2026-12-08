@@ -1,26 +1,50 @@
 {
   "slug": "kashmir-winter",
-  "shortSlugs": ["kashmir", "gulmarg"],
+  "shortSlugs": [
+    "kashmir",
+    "gulmarg"
+  ],
   "status": "published",
   "order": 7,
   "title": "Kashmir in Winter by Train",
   "titleMl": "കശ്മീർ, മഞ്ഞുകാലത്ത്",
   "places": [
-    { "name": "Kashmir", "nameMl": "കശ്മീർ" }
+    {
+      "name": "Kashmir",
+      "nameMl": "കശ്മീർ"
+    }
   ],
   "titleSuffix": "in winter",
   "hook": "A train from Kerala, the Vande Bharat through the snow into the Valley, a shikara on Dal Lake at sunset and the Gulmarg gondola into the snow.",
   "tagline": "3 days in the Valley · from Kerala",
   "shareText": "കശ്മീർ മഞ്ഞിൽ പോയാലോ? കേരളത്തിൽ നിന്ന് train-ൽ, Vande Bharat-ൽ Valley-ലേക്ക്: ശ്രീനഗർ, ദാൽ തടാകം, ഗുൽമർഗ് gondola. Full plan + gondola tips.",
   "scene": "dal",
-  "heroGradient": ["#0f2a52", "#a9c6e2"],
+  "heroGradient": [
+    "#0f2a52",
+    "#a9c6e2"
+  ],
   "accent": "#c8452e",
   "chips": [
-    { "icon": "days", "text": "3 days in the Valley + the train" },
-    { "icon": "transport", "text": "Train · Vande Bharat · 4x4" },
-    { "icon": "budget", "text": "Gondola + shikara ~₹2,000–2,300 / person" },
-    { "icon": "altitude", "text": "Kongdoori ~3,050 m" },
-    { "icon": "cold", "text": "Thermals, waterproof boots" }
+    {
+      "icon": "days",
+      "text": "3 days in the Valley + the train"
+    },
+    {
+      "icon": "transport",
+      "text": "Train · Vande Bharat · 4x4"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹11,800–19,500 / person"
+    },
+    {
+      "icon": "altitude",
+      "text": "Kongdoori ~3,050 m"
+    },
+    {
+      "icon": "cold",
+      "text": "Thermals, waterproof boots"
+    }
   ],
   "atAGlance": [
     {
@@ -52,54 +76,208 @@
   ],
   "route": {
     "stops": [
-      { "name": "Kerala", "nameMl": "കേരളം", "lat": 9.9688, "lon": 76.2896 },
-      { "name": "New Delhi", "nameMl": "ന്യൂ ഡൽഹി", "lat": 28.6431, "lon": 77.2197 },
-      { "name": "Jammu Tawi", "nameMl": "ജമ്മു താവി", "lat": 32.7059, "lon": 74.878 },
-      { "name": "Katra", "nameMl": "കത്ര", "lat": 32.9916, "lon": 74.9319 },
-      { "name": "Banihal", "nameMl": "ബനിഹാൽ", "lat": 33.4353, "lon": 75.195 },
-      { "name": "Srinagar", "nameMl": "ശ്രീനഗർ", "lat": 34.0837, "lon": 74.7973 },
-      { "name": "Tangmarg", "nameMl": "ടാങ്മർഗ്", "lat": 34.0597, "lon": 74.4255 },
-      { "name": "Gulmarg", "nameMl": "ഗുൽമർഗ്", "lat": 34.0484, "lon": 74.3805 }
+      {
+        "name": "Kerala",
+        "nameMl": "കേരളം",
+        "lat": 9.9688,
+        "lon": 76.2896
+      },
+      {
+        "name": "New Delhi",
+        "nameMl": "ന്യൂ ഡൽഹി",
+        "lat": 28.6431,
+        "lon": 77.2197
+      },
+      {
+        "name": "Jammu Tawi",
+        "nameMl": "ജമ്മു താവി",
+        "lat": 32.7059,
+        "lon": 74.878
+      },
+      {
+        "name": "Katra",
+        "nameMl": "കത്ര",
+        "lat": 32.9916,
+        "lon": 74.9319
+      },
+      {
+        "name": "Banihal",
+        "nameMl": "ബനിഹാൽ",
+        "lat": 33.4353,
+        "lon": 75.195
+      },
+      {
+        "name": "Srinagar",
+        "nameMl": "ശ്രീനഗർ",
+        "lat": 34.0837,
+        "lon": 74.7973
+      },
+      {
+        "name": "Tangmarg",
+        "nameMl": "ടാങ്മർഗ്",
+        "lat": 34.0597,
+        "lon": 74.4255
+      },
+      {
+        "name": "Gulmarg",
+        "nameMl": "ഗുൽമർഗ്",
+        "lat": 34.0484,
+        "lon": 74.3805
+      }
     ],
     "lineGeoJSON": {
       "type": "FeatureCollection",
       "features": [
         {
           "type": "Feature",
-          "properties": { "mode": "train", "approx": true },
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
             "coordinates": [
-              [76.2896, 9.9688], [76.9558, 11.0168], [77.5946, 12.9716], [78.4867, 17.385], [79.0882, 21.1458],
-              [77.4126, 23.2599], [78.1828, 26.2183], [78.0081, 27.1767], [77.2197, 28.6431]
+              [
+                76.2896,
+                9.9688
+              ],
+              [
+                76.9558,
+                11.0168
+              ],
+              [
+                77.5946,
+                12.9716
+              ],
+              [
+                78.4867,
+                17.385
+              ],
+              [
+                79.0882,
+                21.1458
+              ],
+              [
+                77.4126,
+                23.2599
+              ],
+              [
+                78.1828,
+                26.2183
+              ],
+              [
+                78.0081,
+                27.1767
+              ],
+              [
+                77.2197,
+                28.6431
+              ]
             ]
           }
         },
         {
           "type": "Feature",
-          "properties": { "mode": "train", "approx": true },
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
             "coordinates": [
-              [77.2197, 28.6431], [76.7794, 30.7333], [75.8573, 30.901], [75.5762, 31.326], [75.6421, 32.2643],
-              [74.878, 32.7059], [74.9319, 32.9916], [75.195, 33.4353], [75.1, 33.73], [74.7973, 34.0837]
+              [
+                77.2197,
+                28.6431
+              ],
+              [
+                76.7794,
+                30.7333
+              ],
+              [
+                75.8573,
+                30.901
+              ],
+              [
+                75.5762,
+                31.326
+              ],
+              [
+                75.6421,
+                32.2643
+              ],
+              [
+                74.878,
+                32.7059
+              ],
+              [
+                74.9319,
+                32.9916
+              ],
+              [
+                75.195,
+                33.4353
+              ],
+              [
+                75.1,
+                33.73
+              ],
+              [
+                74.7973,
+                34.0837
+              ]
             ]
           }
         },
         {
           "type": "Feature",
-          "properties": { "mode": "car", "approx": true },
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
-            "coordinates": [[74.7973, 34.0837], [74.64, 34.09], [74.52, 34.07], [74.4255, 34.0597]]
+            "coordinates": [
+              [
+                74.7973,
+                34.0837
+              ],
+              [
+                74.64,
+                34.09
+              ],
+              [
+                74.52,
+                34.07
+              ],
+              [
+                74.4255,
+                34.0597
+              ]
+            ]
           }
         },
         {
           "type": "Feature",
-          "properties": { "mode": "jeep", "approx": true },
+          "properties": {
+            "mode": "jeep",
+            "approx": true
+          },
           "geometry": {
             "type": "LineString",
-            "coordinates": [[74.4255, 34.0597], [74.405, 34.052], [74.3805, 34.0484]]
+            "coordinates": [
+              [
+                74.4255,
+                34.0597
+              ],
+              [
+                74.405,
+                34.052
+              ],
+              [
+                74.3805,
+                34.0484
+              ]
+            ]
           }
         }
       ]
@@ -158,7 +336,10 @@
         "Chashme Shahi and Pari Mahal charge their entry fees separately."
       ],
       "warnings": [],
-      "night": { "name": "Srinagar (Dal Lake side)", "nameMl": "ശ്രീനഗർ (ദാൽ തടാകത്തിനരികെ)" }
+      "night": {
+        "name": "Srinagar (Dal Lake side)",
+        "nameMl": "ശ്രീനഗർ (ദാൽ തടാകത്തിനരികെ)"
+      }
     },
     {
       "day": 2,
@@ -185,7 +366,10 @@
       "warnings": [
         "If Gulmarg or the Tangmarg road is shut for snow, don't push. Move the Gulmarg day to the spare day."
       ],
-      "night": { "name": "Gulmarg, or back in Srinagar", "nameMl": "ഗുൽമർഗ്, അല്ലെങ്കിൽ ശ്രീനഗർ" }
+      "night": {
+        "name": "Gulmarg, or back in Srinagar",
+        "nameMl": "ഗുൽമർഗ്, അല്ലെങ്കിൽ ശ്രീനഗർ"
+      }
     },
     {
       "day": "Spare",
@@ -211,12 +395,74 @@
   ],
   "budget": {
     "status": "ready",
-    "partial": true,
     "groupDefault": 4,
-    "groupOptions": [2, 4, 6],
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
     "groupMax": 8,
-    "basisNote": "Only the costs we could source: the gondola, a shikara and the Mughal gardens. Trains, stay, food, taxis and gear are not included",
+    "basisNote": "Four people, sleeper class on the Himsagar Express both ways, chair car on the Vande Bharat and two to a room in Srinagar",
     "items": [
+      {
+        "label": "Train, Kerala ⇄ Jammu",
+        "detail": "16317 out, 16318 back. Sleeper about ₹1,005–1,185 each way; booking sites differ",
+        "basis": "perPerson",
+        "min": 2010,
+        "max": 2400
+      },
+      {
+        "label": "Vande Bharat, Jammu ⇄ Srinagar",
+        "detail": "AC chair car about ₹715–880 each way; reports differ",
+        "basis": "perPerson",
+        "min": 1430,
+        "max": 1760
+      },
+      {
+        "label": "Food on the train",
+        "detail": "About 3 days each way: pantry and station food",
+        "basis": "perPerson",
+        "min": 1500,
+        "max": 2500,
+        "estimate": true
+      },
+      {
+        "label": "Stay in Srinagar, 2 nights",
+        "detail": "Budget hotel or houseboat, ₹1,600–4,000 a room a night. Winter rates not confirmed",
+        "basis": "perVehicle",
+        "min": 3200,
+        "max": 8000,
+        "capacity": 2,
+        "unit": "room",
+        "estimate": true
+      },
+      {
+        "label": "Station transfers and city rides",
+        "detail": "Srinagar station to your stay and back, and the Mughal gardens",
+        "basis": "perVehicle",
+        "min": 1000,
+        "max": 2000,
+        "capacity": 4,
+        "estimate": true
+      },
+      {
+        "label": "Taxi, Srinagar ⇄ Tangmarg",
+        "detail": "Day hire, ₹2,500–4,500 by car type (operator and blog rates)",
+        "basis": "perVehicle",
+        "min": 2500,
+        "max": 4500,
+        "capacity": 4,
+        "estimate": true
+      },
+      {
+        "label": "4x4, Tangmarg ⇄ Gulmarg",
+        "detail": "Return from the Tangmarg taxi stand (blog rates). Counted as 4 to a jeep",
+        "basis": "perVehicle",
+        "min": 1500,
+        "max": 2500,
+        "capacity": 4,
+        "estimate": true
+      },
       {
         "label": "Gondola Phase 1",
         "detail": "Gulmarg to Kongdoori. Sources differ",
@@ -235,9 +481,9 @@
         "label": "Shikara, 1 hour",
         "detail": "Dal Lake, per boat (Deccan Herald). Counted as 4 to a boat",
         "basis": "perVehicle",
-        "capacity": 4,
         "min": 1000,
-        "max": 1500
+        "max": 1500,
+        "capacity": 4
       },
       {
         "label": "Mughal gardens entry",
@@ -245,13 +491,39 @@
         "basis": "perPerson",
         "min": 30,
         "max": 150
+      },
+      {
+        "label": "Snow coat and boots",
+        "detail": "Day rental in Gulmarg. A reported rate list says ₹120 each; shops ask more",
+        "basis": "perPerson",
+        "min": 240,
+        "max": 500,
+        "estimate": true
+      },
+      {
+        "label": "Sledge ride",
+        "detail": "Reported approved rate ₹350 for the first hour; touts ask about ₹1,000",
+        "basis": "perPerson",
+        "min": 350,
+        "max": 1000,
+        "estimate": true
+      },
+      {
+        "label": "Food in Kashmir, 3 days",
+        "detail": "Simple meals, not sourced",
+        "basis": "perPerson",
+        "min": 1500,
+        "max": 2700,
+        "estimate": true
       }
     ],
     "midRange": null,
     "notes": [
-      "Trains: fares depend on class and date, so check IRCTC.",
-      "Stay, food, local taxis and gear weren't verified for Dec 2026. Get a quote from your hotel and compare two or three.",
-      "Children under 11 are reported as not allowed on the gondola. Refund rules are reported differently, so read them before paying."
+      "3AC on the Himsagar instead of sleeper: about ₹2,625 each way, so add roughly ₹3,200 per person.",
+      "Executive chair car on the Vande Bharat is about ₹1,320–1,515 each way.",
+      "A night in Gulmarg costs more than Srinagar in winter, so this plan comes back to Srinagar to sleep.",
+      "Children under 11 are reported as not allowed on the gondola. Refund rules are reported differently, so read them before paying.",
+      "Fares and rates change with the date and the snow. Check IRCTC for trains and get quotes for stay and taxis."
     ],
     "lastChecked": "Dec 2026"
   },
@@ -284,12 +556,69 @@
   "reels": [],
   "pdf": "/pdf/kashmir-winter.pdf",
   "sources": [
-    { "title": "Vande Bharat 26401 timings (etrain.info)", "url": "https://etrain.info/" },
-    { "title": "Himsagar Express (confirmtkt.com)", "url": "https://www.confirmtkt.com/" },
-    { "title": "Kerala–Delhi trains (Onmanorama)", "url": "https://www.onmanorama.com/" },
-    { "title": "Gulmarg gondola (Holidify)", "url": "https://www.holidify.com/" },
-    { "title": "Tangmarg–Gulmarg road order (Greater Kashmir)", "url": "https://www.greaterkashmir.com/" },
-    { "title": "Shikara and garden fees (Deccan Herald)", "url": "https://www.deccanherald.com/" },
-    { "title": "Train bookings (IRCTC)", "url": "https://www.irctc.co.in/" }
+    {
+      "title": "Vande Bharat 26401 timings (etrain.info)",
+      "url": "https://etrain.info/"
+    },
+    {
+      "title": "Himsagar Express (confirmtkt.com)",
+      "url": "https://www.confirmtkt.com/"
+    },
+    {
+      "title": "Kerala–Delhi trains (Onmanorama)",
+      "url": "https://www.onmanorama.com/"
+    },
+    {
+      "title": "Gulmarg gondola (Holidify)",
+      "url": "https://www.holidify.com/"
+    },
+    {
+      "title": "Tangmarg–Gulmarg road order (Greater Kashmir)",
+      "url": "https://www.greaterkashmir.com/"
+    },
+    {
+      "title": "Shikara and garden fees (Deccan Herald)",
+      "url": "https://www.deccanherald.com/"
+    },
+    {
+      "title": "Train bookings (IRCTC)",
+      "url": "https://www.irctc.co.in/"
+    },
+    {
+      "title": "Himsagar Express fares (Native Planet)",
+      "url": "https://www.nativeplanet.com/trains/himsagar-exp-16317"
+    },
+    {
+      "title": "Jammu–Srinagar Vande Bharat fares (India.com)",
+      "url": "https://www.india.com/photos/news/jammu-tawi-srinagar-vande-bharat-express-starts-today-sharing-details-like-timings-fare-and-frequency-kashmir-vaishno-devi-katra-reasi-banihal-indian-railways-492601/amp/"
+    },
+    {
+      "title": "Jammu–Srinagar Vande Bharat guide (StayVista)",
+      "url": "https://www.stayvista.com/blog/vande-bharat-jammu-to-srinagar-2026-route-timings-booking-stops-11-hour-travel-guide/"
+    },
+    {
+      "title": "Srinagar to Gulmarg in winter (Chal Banjare)",
+      "url": "https://chalbanjare.com/blog/jammu-and-kashmir/srinagar-to-gulmarg-in-winter"
+    },
+    {
+      "title": "Srinagar to Gulmarg taxi fare (Cliffhangers India)",
+      "url": "https://cliffhangersindia.com/srinagar-to-gulmarg-taxi-fare/"
+    },
+    {
+      "title": "Sledge ride rates (Holidify)",
+      "url": "https://holidify.com/places/gulmarg/sledge-ride-gulmarg-sightseeing-1268238.html"
+    },
+    {
+      "title": "Gulmarg in winter (Vargis Khan)",
+      "url": "https://vargiskhan.com/log/gulmarg-in-winter/"
+    },
+    {
+      "title": "Houseboat prices (Outlook Traveller)",
+      "url": "https://www.outlooktraveller.com/destinations/india/your-perfect-guide-to-booking-a-houseboat-in-kashmir"
+    },
+    {
+      "title": "Srinagar houseboat listings (Booking.com)",
+      "url": "https://www.booking.com/boats/city/in/srinagar.html"
+    }
   ]
 }

@@ -155,6 +155,11 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
                     </span>
                     <span className={`min-w-0 flex-1 transition-opacity duration-200 ${on ? "" : "opacity-45"}`}>
                       <span className={`block font-bold ${on ? "" : "line-through decoration-2"}`}>{it.label}</span>
+                      {it.estimate && (
+                        <span className="my-1 inline-flex items-center gap-1 rounded-full bg-tip px-2 py-0.5 text-xs font-extrabold tracking-wide whitespace-nowrap text-ink uppercase">
+                          <Icon name="warning" size={13} /> Rough estimate
+                        </span>
+                      )}
                       {it.detail && <span className="block text-sm leading-snug text-ink-soft">{it.detail}</span>}
                       {split && on && <span className="block text-sm font-semibold text-green-deep">{split}</span>}
                     </span>
