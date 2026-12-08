@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Homestay } from "@/components/scenery/Homestay";
 import { Dhoni, Stupa } from "@/components/scenery/Stupa";
-import { cloudPath, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
+import { Gondola, Houseboat, Shikara } from "@/components/scenery/Dal";
+import { cloudPath, dalShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { total } from "@/lib/budget";
@@ -12,6 +13,26 @@ import { TripFilter, type Filter } from "./TripFilter";
 
 /** The trip's scenery, cropped to a wide strip. Drawn in the hero's 1200×600 space, bottom-anchored. */
 function BandScene({ scene }: { scene: Trip["scene"] }) {
+  if (scene === "dal") {
+    const k = dalShapes(600);
+    return (
+      <>
+        <circle cx={330} cy={220} r={26} fill="#f3f6ff" />
+        <path d={k.far.d} fill="#4f6d9e" />
+        {k.far.caps.map((c, i) => <path key={i} d={c} fill="#eef4ff" />)}
+        <path d={k.slope} fill="#e4edf8" />
+        <path d={k.slopeShade} fill="#cddbee" />
+        {k.pines.map((d, i) => <path key={`t${i}`} d={d} fill="#2b4566" />)}
+        {k.stations.map((d, i) => <path key={`s${i}`} d={d} fill="#7a4126" />)}
+        {k.pylons.map((d, i) => <path key={`p${i}`} d={d} fill="#1d2b44" />)}
+        <Gondola cabins={3} animate={false} />
+        <path d={k.hills} fill="#23395c" />
+        <path d={k.lake} fill="#30598a" />
+        <Houseboat transform="translate(470 520) scale(0.72)" smoke={false} windows={6} />
+        <Shikara transform="translate(760 568)" still />
+      </>
+    );
+  }
   if (scene === "himal") {
     const h = himalShapes(600);
     return (
@@ -110,11 +131,11 @@ function BandScene({ scene }: { scene: Trip["scene"] }) {
   );
 }
 
-const SNOW: Trip["scene"][] = ["snow", "pine", "valley"];
+const SNOW: Trip["scene"][] = ["snow", "pine", "valley", "dal"];
 
 /** What the filters read off a trip. "From Kerala" means the plan's first stop is in Kerala (south of ~12.8°N). */
 function facts(trip: Trip) {
-  const budget = trip.budget.status === "ready" && trip.budget.items.length ? total(trip.budget.items, trip.budget.groupDefault) : null;
+  const budget = trip.budget.status === "ready" && !trip.budget.partial && trip.budget.items.length ? total(trip.budget.items, trip.budget.groupDefault) : null;
   const start = trip.route.stops[0];
   return {
     budget,

@@ -75,6 +75,8 @@ export const BudgetItem = z.object({
 export const Budget = z.object({
   /** "todo" shows a "budget coming soon" card instead of the calculator. */
   status: z.enum(["ready", "todo"]),
+  /** The line items cover only part of the trip (no train, stay or food). The home page then shows no total. */
+  partial: z.boolean().default(false),
   groupDefault: z.number().int().positive().default(4),
   groupOptions: z.array(z.number().int().positive()).default([2, 4, 6]),
   /** The "who's going" stepper runs from 1 to this. */
@@ -113,8 +115,9 @@ export const Trip = z.object({
   shareText: z.string(),
   /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi).
    *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol).
-   *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal). */
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal"]),
+   *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal).
+   *  dal: a winter evening on Dal Lake, a shikara and houseboats, the Gulmarg gondola on the snow slopes (Kashmir). */
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

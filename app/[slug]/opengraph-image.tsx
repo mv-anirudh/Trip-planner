@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -55,8 +55,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: h.hills, fill: "#2f5d58" }, { d: h.lake, fill: "#58a6bd" }, { d: h.bank, fill: "#2b3f3b" },
     ];
   };
+  const dal = () => {
+    // drawn in the hero's space; the <g> below lowers it so the peaks sit under the title
+    const k = dalShapes(630);
+    return [
+      { d: k.far.d, fill: "#4f6d9e" }, ...k.far.caps.map((d) => ({ d, fill: "#eef4ff" })),
+      { d: k.slope, fill: "#e4edf8" }, { d: k.slopeShade, fill: "#cddbee" },
+      ...k.pines.map((d) => ({ d, fill: "#2b4566" })),
+      { d: k.hills, fill: "#23395c" }, { d: k.lake, fill: "#30598a" }, { d: k.bank, fill: "#eef4fb" },
+    ];
+  };
   const layers =
-    trip.scene === "himal"
+    trip.scene === "dal"
+      ? dal()
+      : trip.scene === "himal"
       ? himal()
       : trip.scene === "valley"
       ? valley()
@@ -83,7 +95,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" ? "translate(0 110)" : undefined}>
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" ? "translate(0 110)" : undefined}>
             {layers.map((l, i) => (
               <path key={i} d={l.d} fill={l.fill} />
             ))}

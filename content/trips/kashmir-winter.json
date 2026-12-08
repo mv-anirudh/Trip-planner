@@ -1,0 +1,295 @@
+{
+  "slug": "kashmir-winter",
+  "shortSlugs": ["kashmir", "gulmarg"],
+  "status": "published",
+  "order": 7,
+  "title": "Kashmir in Winter by Train",
+  "titleMl": "കശ്മീർ, മഞ്ഞുകാലത്ത്",
+  "places": [
+    { "name": "Kashmir", "nameMl": "കശ്മീർ" }
+  ],
+  "titleSuffix": "in winter",
+  "hook": "A train from Kerala, the Vande Bharat through the snow into the Valley, a shikara on Dal Lake at sunset and the Gulmarg gondola into the snow.",
+  "tagline": "3 days in the Valley · from Kerala",
+  "shareText": "കശ്മീർ മഞ്ഞിൽ പോയാലോ? കേരളത്തിൽ നിന്ന് train-ൽ, Vande Bharat-ൽ Valley-ലേക്ക്: ശ്രീനഗർ, ദാൽ തടാകം, ഗുൽമർഗ് gondola. Full plan + gondola tips.",
+  "scene": "dal",
+  "heroGradient": ["#0f2a52", "#a9c6e2"],
+  "accent": "#c8452e",
+  "chips": [
+    { "icon": "days", "text": "3 days in the Valley + the train" },
+    { "icon": "transport", "text": "Train · Vande Bharat · 4x4" },
+    { "icon": "budget", "text": "Gondola + shikara ~₹2,000–2,300 / person" },
+    { "icon": "altitude", "text": "Kongdoori ~3,050 m" },
+    { "icon": "cold", "text": "Thermals, waterproof boots" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Core trip",
+      "value": "Day 1 Srinagar (Dal Lake, Mughal gardens) · Day 2 Gulmarg (gondola, snow) · Day 3 spare for weather."
+    },
+    {
+      "icon": "transport",
+      "label": "Into the Valley",
+      "value": "Jammu Tawi–Srinagar Vande Bharat (26401 / 26403), about 5 hours (Katra–Srinagar about 3 hours). Reported as winter-proofed for heavy snow."
+    },
+    {
+      "icon": "trick",
+      "label": "Biggest trap",
+      "value": "In snow, only 4x4 or chained vehicles go up from Tangmarg, and Srinagar taxis may only take you as far as Tangmarg. Plan to change vehicle there.",
+      "highlight": true
+    },
+    {
+      "icon": "route",
+      "label": "Srinagar → Gulmarg",
+      "value": "About 51 km, 1.5–2 hours. The road to Tangmarg is all-weather; the last ~12 km up to Gulmarg is the snow stretch."
+    },
+    {
+      "icon": "cold",
+      "label": "Weather buffer",
+      "value": "The gondola and the Tangmarg road close for weather in winter. Keep Day 3 free."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Kerala", "nameMl": "കേരളം", "lat": 9.9688, "lon": 76.2896 },
+      { "name": "New Delhi", "nameMl": "ന്യൂ ഡൽഹി", "lat": 28.6431, "lon": 77.2197 },
+      { "name": "Jammu Tawi", "nameMl": "ജമ്മു താവി", "lat": 32.7059, "lon": 74.878 },
+      { "name": "Katra", "nameMl": "കത്ര", "lat": 32.9916, "lon": 74.9319 },
+      { "name": "Banihal", "nameMl": "ബനിഹാൽ", "lat": 33.4353, "lon": 75.195 },
+      { "name": "Srinagar", "nameMl": "ശ്രീനഗർ", "lat": 34.0837, "lon": 74.7973 },
+      { "name": "Tangmarg", "nameMl": "ടാങ്മർഗ്", "lat": 34.0597, "lon": 74.4255 },
+      { "name": "Gulmarg", "nameMl": "ഗുൽമർഗ്", "lat": 34.0484, "lon": 74.3805 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [76.2896, 9.9688], [76.9558, 11.0168], [77.5946, 12.9716], [78.4867, 17.385], [79.0882, 21.1458],
+              [77.4126, 23.2599], [78.1828, 26.2183], [78.0081, 27.1767], [77.2197, 28.6431]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [77.2197, 28.6431], [76.7794, 30.7333], [75.8573, 30.901], [75.5762, 31.326], [75.6421, 32.2643],
+              [74.878, 32.7059], [74.9319, 32.9916], [75.195, 33.4353], [75.1, 33.73], [74.7973, 34.0837]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[74.7973, 34.0837], [74.64, 34.09], [74.52, 34.07], [74.4255, 34.0597]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "jeep", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[74.4255, 34.0597], [74.405, 34.052], [74.3805, 34.0484]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "Dec 2026",
+  "days": [
+    {
+      "day": "Travel",
+      "title": "Kerala → Jammu → Srinagar by train",
+      "steps": [
+        {
+          "time": "Plan A · via New Delhi",
+          "text": "Kerala Express (via Palakkad) or Mangala Express (via Konkan) to New Delhi. Then a train to Katra or Jammu: a New Delhi–Katra Vande Bharat was announced in July 2026, and night trains also run. Check timings and berths on IRCTC."
+        },
+        {
+          "time": "Plan C · Himsagar Express",
+          "text": "16317 leaves Kanyakumari on Friday at 14:15 and reaches Jammu Tawi at 08:20 on day 4 (about 66 hours). It passes Kayamkulam around 17:45 on Friday; ask IRCTC for your own boarding station. One direct train, once a week."
+        },
+        {
+          "time": "Into the Valley",
+          "text": "Vande Bharat 26401 leaves Jammu at 06:20 (Katra 08:10) and reaches Srinagar about 11:10. 26403 leaves Jammu at 13:20 (Katra 14:55) and reaches Srinagar about 18:00. 26401 does not run on Tuesdays, 26403 not on Wednesdays."
+        }
+      ],
+      "tips": [
+        "Plan B saves 2–3 days: go by train as in Plan A or C, then fly back from Srinagar. Fares change daily, so compare on the airlines' sites a few weeks ahead."
+      ],
+      "warnings": [
+        "Himsagar and Vande Bharat schedules can change. Don't book a tight connection: leave a buffer on the Jammu day, and book the Vande Bharat only after the long train is confirmed."
+      ],
+      "night": null
+    },
+    {
+      "day": 1,
+      "title": "Srinagar: Dal Lake and the Mughal gardens",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Take 26401 (arrives about 11:10) if you can. A day in Srinagar needs light, and winter dusk comes early."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Mughal gardens (Nishat, Shalimar, Chashme Shahi) in daylight. Winter hours are reported as about 10 AM–5 PM at Nishat, so confirm. Entry is roughly ₹10–50 a garden."
+        },
+        {
+          "time": "Sunset",
+          "text": "Shikara ride on Dal Lake, about ₹1,000–1,500 for an hour (Deccan Herald). Agree the price and the stops before you board."
+        },
+        {
+          "time": "Evening",
+          "text": "Walk the Boulevard Road along the lake."
+        }
+      ],
+      "tips": [
+        "Chashme Shahi and Pari Mahal charge their entry fees separately."
+      ],
+      "warnings": [],
+      "night": { "name": "Srinagar (Dal Lake side)", "nameMl": "ശ്രീനഗർ (ദാൽ തടാകത്തിനരികെ)" }
+    },
+    {
+      "day": 2,
+      "title": "Srinagar → Tangmarg → Gulmarg and the gondola",
+      "steps": [
+        {
+          "time": "7–8 AM",
+          "text": "Leave Srinagar. The road to Tangmarg is fast and all-weather, then about 12 km of hairpins climb to Gulmarg."
+        },
+        {
+          "time": "Tangmarg",
+          "text": "In snow, a Srinagar taxi may only go as far as Tangmarg. Hire a local 4x4 or chained cab there."
+        },
+        {
+          "text": "Gondola: book both phases online ahead. In winter Phase 1 closes about 4 PM and Phase 2 about 3 PM, so be at the base early. Kongdoori (Phase 1) already has plenty of snow, so Phase 2 is optional."
+        },
+        {
+          "text": "Snow play: sledging, snowmobiles and ski lessons are all on offer, along with the old golf course and the snow-covered church from 1902. Gear and sledge prices weren't verified, so ask before you pay."
+        }
+      ],
+      "tips": [
+        "Kongdoori is about 3,050 m. Go slow and drink water."
+      ],
+      "warnings": [
+        "If Gulmarg or the Tangmarg road is shut for snow, don't push. Move the Gulmarg day to the spare day."
+      ],
+      "night": { "name": "Gulmarg, or back in Srinagar", "nameMl": "ഗുൽമർഗ്, അല്ലെങ്കിൽ ശ്രീനഗർ" }
+    },
+    {
+      "day": "Spare",
+      "title": "Weather buffer, Srinagar's old city and the way home",
+      "steps": [
+        {
+          "text": "Use it for a missed gondola slot, or for Srinagar's old city: Hari Parbat and Jamia Masjid. Entry fees and hours differ by source, so confirm at the gate."
+        },
+        {
+          "text": "Keep a margin before your Vande Bharat or flight; snow delays are common."
+        },
+        {
+          "time": "Going home on the Himsagar",
+          "text": "16318 leaves Katra about 22:30 on Monday (Jammu around midnight; sources differ) and reaches Kanyakumari about 22:00 on day 4."
+        }
+      ],
+      "tips": [
+        "Pahalgam, Sonamarg and Doodhpathri aren't in this plan. Winter road access changes with the snow, so check the road the same day with your hotel or driver before you commit."
+      ],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": true,
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "Only the costs we could source: the gondola, a shikara and the Mughal gardens. Trains, stay, food, taxis and gear are not included",
+    "items": [
+      {
+        "label": "Gondola Phase 1",
+        "detail": "Gulmarg to Kongdoori. Sources differ",
+        "basis": "perPerson",
+        "min": 740,
+        "max": 810
+      },
+      {
+        "label": "Gondola Phase 2",
+        "detail": "Kongdoori to Apharwat (~3,980 m). Optional; closes more often",
+        "basis": "perPerson",
+        "min": 940,
+        "max": 1010
+      },
+      {
+        "label": "Shikara, 1 hour",
+        "detail": "Dal Lake, per boat (Deccan Herald). Counted as 4 to a boat",
+        "basis": "perVehicle",
+        "capacity": 4,
+        "min": 1000,
+        "max": 1500
+      },
+      {
+        "label": "Mughal gardens entry",
+        "detail": "Nishat, Shalimar and Chashme Shahi, ₹10–50 each",
+        "basis": "perPerson",
+        "min": 30,
+        "max": 150
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Trains: fares depend on class and date, so check IRCTC.",
+      "Stay, food, local taxis and gear weren't verified for Dec 2026. Get a quote from your hotel and compare two or three.",
+      "Children under 11 are reported as not allowed on the gondola. Refund rules are reported differently, so read them before paying."
+    ],
+    "lastChecked": "Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Book the long train early on IRCTC; seats go fast.",
+      "Book the Vande Bharat only after the long train is confirmed.",
+      "Book the gondola online before you reach Gulmarg. Slots are limited."
+    ],
+    "money": [
+      "Carry cash: the network and cards can fail.",
+      "Fix the shikara price and the stops before you board."
+    ],
+    "packing": [
+      "Thermals",
+      "Waterproof boots",
+      "Gloves",
+      "Woollen cap",
+      "Photo ID for the train and hotel",
+      "Cash"
+    ],
+    "safety": [
+      "Keep one buffer day for snow.",
+      "In snow, only 4x4 or chained vehicles are allowed up from Tangmarg.",
+      "Kongdoori is about 3,050 m: go slow and drink water.",
+      "Share your plan with one person at home.",
+      "Winter travel in the mountains carries risk. Check the road status with your hotel or driver on the day."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/kashmir-winter.pdf",
+  "sources": [
+    { "title": "Vande Bharat 26401 timings (etrain.info)", "url": "https://etrain.info/" },
+    { "title": "Himsagar Express (confirmtkt.com)", "url": "https://www.confirmtkt.com/" },
+    { "title": "Kerala–Delhi trains (Onmanorama)", "url": "https://www.onmanorama.com/" },
+    { "title": "Gulmarg gondola (Holidify)", "url": "https://www.holidify.com/" },
+    { "title": "Tangmarg–Gulmarg road order (Greater Kashmir)", "url": "https://www.greaterkashmir.com/" },
+    { "title": "Shikara and garden fees (Deccan Herald)", "url": "https://www.deccanherald.com/" },
+    { "title": "Train bookings (IRCTC)", "url": "https://www.irctc.co.in/" }
+  ]
+}

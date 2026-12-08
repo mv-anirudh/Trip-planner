@@ -212,6 +212,24 @@
 @keyframes kk-sip {
   50% { transform: rotate(-8deg) scale(1.06); }
 }
+/* gondola cabins glide the length of their cable, fading in and out at the stations */
+@keyframes kk-cable {
+  0% { opacity: 0; transform: translate(0, 0); }
+  6%, 94% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+/* the shikara rocks on the water while the boatman strokes */
+@keyframes kk-bob {
+  to { transform: translateY(3px) rotate(0.8deg); }
+}
+@keyframes kk-paddle {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes kk-glint {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.8; }
+}
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -265,7 +283,12 @@
   .js .halo { animation: kk-breathe 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
   /* homestay chimney smoke curls up and fades, one puff after another */
   .js .smoke { animation: kk-smoke 4.8s ease-out infinite both; transform-box: fill-box; transform-origin: center; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke) { animation-play-state: paused; }
+  /* Kashmir: cabins up and down the gondola line, the shikara rocking, light shimmering on Dal Lake */
+  .js .cabin { animation: kk-cable 26s linear infinite; animation-delay: calc(var(--f) * -26s); }
+  .js .bob { animation: kk-bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .js .paddle { animation: kk-paddle 3.2s ease-in-out infinite; }
+  .js .glint { animation: kk-glint 4.5s ease-in-out infinite; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -344,6 +367,8 @@
   .band:hover .band-scene { scale: none; }
 }
 .smoke { opacity: 0.45; }
+/* without motion each gondola cabin rests at its own point on the cable */
+:is(.cabin, .cabin-still) { transform: translate(calc(var(--dx) * var(--f)), calc(var(--dy) * var(--f))); }
 @media (prefers-reduced-motion: reduce) {
   .steam { opacity: 1; }
 }
