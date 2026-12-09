@@ -3,7 +3,8 @@ import type { CSSProperties } from "react";
 import { Homestay } from "@/components/scenery/Homestay";
 import { Dhoni, Stupa } from "@/components/scenery/Stupa";
 import { Gondola, Houseboat, Shikara } from "@/components/scenery/Dal";
-import { cloudPath, dalShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
+import { GhatCar, PedalSwan } from "@/components/scenery/Nilgiri";
+import { cloudPath, dalShapes, nilgiriShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { total } from "@/lib/budget";
@@ -30,6 +31,29 @@ function BandScene({ scene }: { scene: Trip["scene"] }) {
         <path d={k.lake} fill="#30598a" />
         <Houseboat transform="translate(470 520) scale(0.72)" smoke={false} windows={6} />
         <Shikara transform="translate(760 568)" still />
+      </>
+    );
+  }
+  if (scene === "nilgiri") {
+    const k = nilgiriShapes(600);
+    return (
+      <>
+        <circle cx={300} cy={250} r={32} fill="#fff6cf" />
+        <path d={k.far} fill="#8fbfae" />
+        <path d={k.mid} fill="#5fa08a" />
+        <path d={k.hill} fill="#2f7c5e" />
+        {k.terraces.map((d, i) => <path key={i} d={d} fill="none" stroke="#3f9972" strokeWidth="18" strokeLinecap="round" opacity="0.55" />)}
+        <path d={k.road} fill="none" stroke="#17483a" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={k.road} fill="none" stroke="#e9d9ae" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <GhatCar f={0.3} body="#c8512a" animate={false} />
+        <GhatCar f={0.66} body="#2f6fd0" animate={false} />
+        <path d={k.pines.ridge} fill="#1d5a45" />
+        {k.pines.trees.map((t, i) => <path key={i} d={t.d} fill="#1d5a45" />)}
+        <path d={k.lake} fill="#2f9e8c" />
+        <path d={k.glint} stroke="#c7efe2" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.7" />
+        <PedalSwan transform="translate(250 560) scale(1.1)" still />
+        <path d={k.bank} fill="#17603f" />
+        {teaRows({ y: 588, rows: 3, seed: 9, gap: 26, x0: 520 }).map((r, i) => <path key={`t${i}`} d={r.d} fill={r.dark ? "#124c33" : "#1a6b45"} />)}
       </>
     );
   }

@@ -118,8 +118,9 @@ export const Trip = z.object({
   /** tea: Kolukkumalai sunrise. snow: Spiti night. pine: a winter evening in a deodar valley (Jibhi).
    *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol).
    *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal).
-   *  dal: a winter evening on Dal Lake, a shikara and houseboats, the Gulmarg gondola on the snow slopes (Kashmir). */
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal"]),
+   *  dal: a winter evening on Dal Lake, a shikara and houseboats, the Gulmarg gondola on the snow slopes (Kashmir).
+   *  nilgiri: a misty morning in the Nilgiris, cars climbing the Coonoor ghat and Emerald Lake with pedal swans (Ooty). */
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -65,8 +65,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.hills, fill: "#23395c" }, { d: k.lake, fill: "#30598a" }, { d: k.bank, fill: "#eef4fb" },
     ];
   };
-  const layers =
-    trip.scene === "dal"
+  const nilgiri = () => {
+    // drawn in the hero's space; the <g> below lowers it so the hills sit under the title
+    const k = nilgiriShapes(630);
+    return [
+      { d: k.far, fill: "#8fbfae" }, { d: k.mid, fill: "#5fa08a" }, { d: k.hill, fill: "#2f7c5e" },
+      { d: k.road, fill: "none", stroke: "#e9d9ae", width: 8 },
+      { d: k.pines.ridge, fill: "#1d5a45" }, ...k.pines.trees.map((t) => ({ d: t.d, fill: "#1d5a45" })),
+      { d: k.lake, fill: "#2f9e8c" }, { d: k.bank, fill: "#17603f" },
+    ];
+  };
+  const layers: { d: string; fill: string; stroke?: string; width?: number }[] =
+    trip.scene === "nilgiri"
+      ? nilgiri()
+      : trip.scene === "dal"
       ? dal()
       : trip.scene === "himal"
       ? himal()
@@ -95,9 +107,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" ? "translate(0 110)" : undefined}>
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" ? "translate(0 110)" : undefined}>
             {layers.map((l, i) => (
-              <path key={i} d={l.d} fill={l.fill} />
+              <path key={i} d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
             ))}
           </g>
         </svg>

@@ -37,7 +37,7 @@ Node 20.9 or newer.
 | `hook` | One line under the title: the reason to open the plan. |
 | `tagline` | Short line for cards and link previews, such as `3 days · from Kochi`. |
 | `shareText` | The WhatsApp message. The page link is added after it. |
-| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows), `snow` (snow ranges, falling snow) `pine` (deodar forest, a wooden homestay, the river, light snow) `valley` (Parvati valley at dusk: river, hot-spring steam, Tosh on the slope) `himal` (Nepal at dawn: the Machhapuchhre fishtail, Phewa Lake, a stupa with prayer flags) or `dal` (Kashmir on a winter evening: the Gulmarg gondola gliding up a snow slope, lit houseboats on Dal Lake, a shikara being paddled across). Every scene but `tea` uses light text. |
+| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows), `snow` (snow ranges, falling snow) `pine` (deodar forest, a wooden homestay, the river, light snow) `valley` (Parvati valley at dusk: river, hot-spring steam, Tosh on the slope) `himal` (Nepal at dawn: the Machhapuchhre fishtail, Phewa Lake, a stupa with prayer flags) or `dal` (Kashmir on a winter evening: the Gulmarg gondola gliding up a snow slope, lit houseboats on Dal Lake, a shikara being paddled across) or `nilgiri` (Ooty on a misty morning: cars climbing the Coonoor ghat hairpins, Emerald Lake with pedal swans, tea terraces). Every scene but `tea` uses light text. |
 | `heroGradient` | Two colours for the sky, top to bottom, such as `["#f29a5a", "#f9e6c0"]`. |
 | `accent` | The trip's accent colour. |
 | `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget`, `difficulty`, `cold`, `altitude` or `transport`. The `budget` chip is shown dark. |

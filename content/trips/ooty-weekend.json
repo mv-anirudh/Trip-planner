@@ -1,0 +1,545 @@
+{
+  "slug": "ooty-weekend",
+  "shortSlugs": [
+    "ooty"
+  ],
+  "status": "published",
+  "order": 8,
+  "title": "Ooty Weekend",
+  "titleMl": "ഊട്ടി വീക്കെൻഡ്",
+  "places": [
+    {
+      "name": "Ooty",
+      "nameMl": "ഊട്ടി"
+    }
+  ],
+  "titleSuffix": "weekend",
+  "hook": "Up the Coonoor ghat on Saturday for Emerald Lake and Avalanche, pines and Pykara on Sunday, then home down the Kotagiri road.",
+  "tagline": "2 days · from Kochi",
+  "shareText": "ഈ weekend ഊട്ടി പോയാലോ? കൊച്ചിയിൽ നിന്ന് car-ൽ 2 ദിവസം: Coonoor ghat, Emerald Lake, Avalanche, Pykara. ghat timing + e-pass + budget ഉള്ള full plan.",
+  "scene": "nilgiri",
+  "heroGradient": [
+    "#14533f",
+    "#cfe6cf"
+  ],
+  "accent": "#d9582b",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "2 days · 1 night"
+    },
+    {
+      "icon": "transport",
+      "text": "Car · ghat 7 AM–5 PM"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹2,600–4,900 / person"
+    },
+    {
+      "icon": "difficulty",
+      "text": "Ghat: 30 km/h"
+    },
+    {
+      "icon": "cold",
+      "text": "Jacket for cold mornings"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Core trip",
+      "value": "Day 1 Kochi → Coonoor ghat → Ooty, Emerald Lake, Avalanche · Day 2 Pine Forest, Pykara Falls and Lake, then home down the Kotagiri road."
+    },
+    {
+      "icon": "transport",
+      "label": "Vehicle",
+      "value": "Car. The ghat is open to light vehicles only."
+    },
+    {
+      "icon": "trick",
+      "label": "Be off the ghat by 5 PM",
+      "value": "The Coonoor ghat is open 7 AM–5 PM only. It reopened on 3–4 Dec after 40 days: single lane, 30 km/h, no stopping by the roadside. Reach Mettupalayam by about 9:30 AM.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "E-pass",
+      "value": "Free at epass.tnega.org. Get it before you reach the checkpost."
+    },
+    {
+      "icon": "route",
+      "label": "Coming down",
+      "value": "Use Kotagiri: traffic from Ooty to Mettupalayam is being diverted that way. About 33 km, 4 hairpin bends, low gear."
+    },
+    {
+      "icon": "route",
+      "label": "Left out",
+      "value": "Kinnakorai. I could not confirm that tourists are allowed in right now, so it is not in this plan."
+    },
+    {
+      "icon": "route",
+      "label": "Distance",
+      "value": "Kochi to Ooty is about 255–275 km. Allow 6–7 hours with stops (approx.)."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Kochi",
+        "nameMl": "കൊച്ചി",
+        "lat": 9.9312,
+        "lon": 76.2673
+      },
+      {
+        "name": "Coimbatore",
+        "nameMl": "കോയമ്പത്തൂർ",
+        "lat": 11.0168,
+        "lon": 76.9558
+      },
+      {
+        "name": "Mettupalayam",
+        "nameMl": "മേട്ടുപ്പാളയം",
+        "lat": 11.299,
+        "lon": 76.935
+      },
+      {
+        "name": "Coonoor",
+        "nameMl": "കൂനൂർ",
+        "lat": 11.353,
+        "lon": 76.7959
+      },
+      {
+        "name": "Ooty",
+        "nameMl": "ഊട്ടി",
+        "lat": 11.4102,
+        "lon": 76.695
+      },
+      {
+        "name": "Emerald Lake",
+        "nameMl": "എമറാൾഡ് തടാകം",
+        "lat": 11.33,
+        "lon": 76.625
+      },
+      {
+        "name": "Avalanche",
+        "nameMl": "അവലാഞ്ചി",
+        "lat": 11.293,
+        "lon": 76.59
+      },
+      {
+        "name": "Pykara",
+        "nameMl": "പൈക്കര",
+        "lat": 11.465,
+        "lon": 76.595
+      },
+      {
+        "name": "Kotagiri",
+        "nameMl": "കോട്ടഗിരി",
+        "lat": 11.4217,
+        "lon": 76.8626
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2673,
+                9.9312
+              ],
+              [
+                76.4,
+                10.45
+              ],
+              [
+                76.6548,
+                10.7867
+              ],
+              [
+                76.82,
+                10.88
+              ],
+              [
+                76.9558,
+                11.0168
+              ],
+              [
+                76.95,
+                11.16
+              ],
+              [
+                76.935,
+                11.299
+              ],
+              [
+                76.86,
+                11.32
+              ],
+              [
+                76.7959,
+                11.353
+              ],
+              [
+                76.745,
+                11.38
+              ],
+              [
+                76.695,
+                11.4102
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.695,
+                11.4102
+              ],
+              [
+                76.66,
+                11.38
+              ],
+              [
+                76.625,
+                11.33
+              ],
+              [
+                76.6,
+                11.31
+              ],
+              [
+                76.59,
+                11.293
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.695,
+                11.4102
+              ],
+              [
+                76.65,
+                11.44
+              ],
+              [
+                76.62,
+                11.455
+              ],
+              [
+                76.595,
+                11.465
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.695,
+                11.4102
+              ],
+              [
+                76.78,
+                11.4
+              ],
+              [
+                76.8626,
+                11.4217
+              ],
+              [
+                76.9,
+                11.37
+              ],
+              [
+                76.935,
+                11.299
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "closed",
+            "approx": true,
+            "note": "Mulli road: closed to Kerala tourist vehicles"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.6386,
+                11.0897
+              ],
+              [
+                76.655,
+                11.125
+              ],
+              [
+                76.6667,
+                11.1553
+              ],
+              [
+                76.69,
+                11.2
+              ],
+              [
+                76.705,
+                11.24
+              ],
+              [
+                76.725,
+                11.28
+              ],
+              [
+                76.745,
+                11.315
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "9 Dec 2026",
+  "days": [
+    {
+      "day": 1,
+      "title": "Kochi → Coonoor ghat → Ooty → Emerald Lake → Avalanche",
+      "steps": [
+        {
+          "time": "5:00 AM",
+          "text": "Leave Kochi with a full tank. Palakkad, then Coimbatore (about 3.5–4 hr, approx.)."
+        },
+        {
+          "time": "~9:30 AM",
+          "text": "Mettupalayam. The ghat is open to light vehicles from 7 AM, so you are in time. Fill up and have breakfast here."
+        },
+        {
+          "time": "~10:00 AM",
+          "text": "Coonoor ghat up to Ooty. Single lane, 30 km/h, no stopping for photos or reels. Green tax at the checkpost."
+        },
+        {
+          "time": "~12:30 PM",
+          "text": "Ooty. Quick lunch, drop the bags at your stay."
+        },
+        {
+          "time": "~1:30 PM",
+          "text": "Emerald Lake, about 20 km from Ooty: free entry, open about 6 AM–5 PM. Green water inside tea estates."
+        },
+        {
+          "time": "~2:15 PM",
+          "text": "Avalanche, 5 km on. Park at the forest checkpost: private vehicles are not allowed inside. Take the Forest Department bus. Buses run 9 AM–3 PM and the ride is about 2 hours, so reach the checkpost early and confirm the last bus there."
+        },
+        {
+          "time": "Evening",
+          "text": "Back to Ooty before dark. Hot tea, early night."
+        }
+      ],
+      "tips": [
+        "If the Avalanche bus is full, ask about the jeep (about ₹2,000 per trip, per one listing).",
+        "Emerald Lake hours differ a little between listings."
+      ],
+      "warnings": [
+        "Be off the ghat before 5 PM. If the Mettupalayam gate is late, you will be stopped."
+      ],
+      "night": {
+        "name": "Ooty",
+        "nameMl": "ഊട്ടി"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Pine Forest → Pykara → down via Kotagiri → Kochi",
+      "steps": [
+        {
+          "time": "7:30 AM",
+          "text": "Check out. Tea and breakfast. Pykara is on the Ooty–Gudalur side, about 20–23 km out."
+        },
+        {
+          "time": "~8:30 AM",
+          "text": "Pine Forest: tall pines on the slope, small entry ticket, camera fee extra. Go early for soft light."
+        },
+        {
+          "time": "~9:30 AM",
+          "text": "Pykara Falls: open from 8:30 AM, small entry fee. Battery car about ₹20 from the parking."
+        },
+        {
+          "time": "~10:45 AM",
+          "text": "Pykara Lake boat house, about 2.5 km on. Pedal boat or shared motor boat is optional, open about 8:30 AM–5:30 PM."
+        },
+        {
+          "time": "~12:00 PM",
+          "text": "Drive back to Ooty, lunch."
+        },
+        {
+          "time": "~1:30 PM",
+          "text": "Start down via Kotagiri (about 33 km to Mettupalayam, 4 hairpin bends). Low gear, no night driving."
+        },
+        {
+          "time": "~4:30 PM",
+          "text": "Mettupalayam, Coimbatore, then Palakkad and Kochi. Expect to reach Kochi around 9–10 PM (approx.)."
+        }
+      ],
+      "tips": [
+        "Day two is a long day: about 270 km home after the sightseeing. If you do not want to rush, stay a second night in Ooty and start down by 10 AM.",
+        "Fees and timings are from tourism listings and change; confirm at the gate."
+      ],
+      "warnings": [
+        "Going down, use Kotagiri. Skip Mulli: the Attappadi–Mulli road does not take Kerala tourists. Do not follow it."
+      ],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      5
+    ],
+    "groupMax": 5,
+    "basisNote": "4 people sharing one car, 2 per room",
+    "items": [
+      {
+        "label": "Fuel",
+        "detail": "About 640 km, Kochi round trip plus local drives, up to 5 people a car",
+        "basis": "perVehicle",
+        "capacity": 5,
+        "min": 3600,
+        "max": 5000,
+        "estimate": true
+      },
+      {
+        "label": "Green tax + parking",
+        "detail": "Nilgiris checkpost and parking at stops",
+        "basis": "perPerson",
+        "min": 30,
+        "max": 100
+      },
+      {
+        "label": "Stay",
+        "detail": "1 night in Ooty, budget room ₹1,000–2,500, 2 per room",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 1000,
+        "max": 2500
+      },
+      {
+        "label": "Food",
+        "detail": "2 days, local hotels or homestay meals",
+        "basis": "perPerson",
+        "min": 700,
+        "max": 1400,
+        "estimate": true
+      },
+      {
+        "label": "Avalanche forest bus",
+        "detail": "Forest Department safari, per person",
+        "basis": "perPerson",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "label": "Pine Forest + Pykara Falls + Lake",
+        "detail": "Small entry tickets per person",
+        "basis": "perPerson",
+        "min": 30,
+        "max": 100
+      },
+      {
+        "label": "Pykara boating (optional)",
+        "detail": "Pedal boat or shared motor boat",
+        "basis": "perPerson",
+        "min": 0,
+        "max": 120
+      },
+      {
+        "label": "Snacks, tea, extras",
+        "detail": "Tea stalls, chocolates, battery car",
+        "basis": "perPerson",
+        "min": 200,
+        "max": 500
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Approximate, December 2026, for 4 people sharing one car and 2 per room.",
+      "Fuel and food are estimates. Stay is a range from budget hotel and homestay listings.",
+      "Confirm prices before you go."
+    ],
+    "lastChecked": "9 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "E-pass (free) at epass.tnega.org, before the checkpost.",
+      "Keep your stay booking handy."
+    ],
+    "money": [
+      "Green tax at the checkpost: about ₹20–50.",
+      "Carry some cash for the bus and small gates.",
+      "Fill up at Palakkad or Coimbatore."
+    ],
+    "packing": [
+      "Nilgiris e-pass",
+      "Driving licence, RC, PUC and insurance",
+      "Stay booking",
+      "Cash",
+      "Light jacket"
+    ],
+    "safety": [
+      "Check the ghat status on the morning you leave.",
+      "Low gear on the bends. Speed 30 on the Coonoor ghat.",
+      "Do not stop on the Burliar–Kattery stretch for photos, reels or picnics.",
+      "Landslide risk remains: the road is open but reconstruction is still on.",
+      "Do not use the Attappadi–Mulli road. It does not take Kerala tourists.",
+      "No night driving on forest roads. No plastic on forest roads."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/ooty-weekend.pdf",
+  "sources": [
+    {
+      "title": "Nilgiris e-pass",
+      "url": "https://epass.tnega.org/"
+    }
+  ]
+}

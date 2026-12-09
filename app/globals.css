@@ -218,6 +218,28 @@
   6%, 94% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
 }
+/* Ooty: a car climbs the Coonoor ghat, hairpin by hairpin (the corners are GHAT in scenery/shapes.ts) */
+@keyframes kk-ghat {
+  0.00% { transform: translate(1260px, 604px) scaleX(-1); }
+  21.93% { transform: translate(620px, 568px) scaleX(-1); }
+  21.94% { transform: translate(620px, 568px) scaleX(1); }
+  40.12% { transform: translate(1150px, 524px) scaleX(1); }
+  40.13% { transform: translate(1150px, 524px) scaleX(-1); }
+  55.91% { transform: translate(690px, 484px) scaleX(-1); }
+  55.92% { transform: translate(690px, 484px) scaleX(1); }
+  71.03% { transform: translate(1130px, 442px) scaleX(1); }
+  71.04% { transform: translate(1130px, 442px) scaleX(-1); }
+  82.75% { transform: translate(790px, 400px) scaleX(-1); }
+  82.76% { transform: translate(790px, 400px) scaleX(1); }
+  93.78% { transform: translate(1110px, 360px) scaleX(1); }
+  93.79% { transform: translate(1110px, 360px) scaleX(-1); }
+  100.00% { transform: translate(930px, 334px) scaleX(-1); }
+}
+@keyframes kk-ghat-fade {
+  0% { opacity: 0; }
+  4%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
 /* the shikara rocks on the water while the boatman strokes */
 @keyframes kk-bob {
   to { transform: translateY(3px) rotate(0.8deg); }
@@ -285,10 +307,11 @@
   .js .smoke { animation: kk-smoke 4.8s ease-out infinite both; transform-box: fill-box; transform-origin: center; }
   /* Kashmir: cabins up and down the gondola line, the shikara rocking, light shimmering on Dal Lake */
   .js .cabin { animation: kk-cable 26s linear infinite; animation-delay: calc(var(--f) * -26s); }
+  .js .ghat-car { animation: kk-ghat 36s linear infinite, kk-ghat-fade 36s linear infinite; animation-delay: calc(var(--f) * -36s); }
   .js .bob { animation: kk-bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
   .js .paddle { animation: kk-paddle 3.2s ease-in-out infinite; }
   .js .glint { animation: kk-glint 4.5s ease-in-out infinite; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint) { animation-play-state: paused; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -369,6 +392,8 @@
 .smoke { opacity: 0.45; }
 /* without motion each gondola cabin rests at its own point on the cable */
 :is(.cabin, .cabin-still) { transform: translate(calc(var(--dx) * var(--f)), calc(var(--dy) * var(--f))); }
+/* a car with no motion rests on the road, facing the way the road runs there */
+:is(.ghat-car, .ghat-car-still) { transform: translate(var(--rx), var(--ry)) scaleX(var(--rs)); }
 @media (prefers-reduced-motion: reduce) {
   .steam { opacity: 1; }
 }
