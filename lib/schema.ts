@@ -16,7 +16,7 @@ const LineFeature = z.object({
   type: z.literal("Feature"),
   properties: z.object({
     /** "closed" draws a greyed, crossed-out road (e.g. a pass that shuts in winter). */
-    mode: z.enum(["car", "jeep", "walk", "train", "toytrain", "bus", "closed"]),
+    mode: z.enum(["car", "jeep", "walk", "train", "toytrain", "bus", "boat", "flight", "closed"]),
     /** Short note for a closed road, e.g. "Closed in winter". */
     note: z.string().optional(),
     approx: z.boolean().default(false),
@@ -28,12 +28,12 @@ const LineFeature = z.object({
 });
 
 export const Chip = z.object({
-  icon: z.enum(["season", "days", "budget", "difficulty", "cold", "altitude", "transport"]),
+  icon: z.enum(["season", "days", "budget", "difficulty", "cold", "altitude", "transport", "flight"]),
   text: z.string(),
 });
 
 export const Fact = z.object({
-  icon: z.enum(["route", "season", "trick", "transport", "border", "altitude", "cold"]),
+  icon: z.enum(["route", "season", "trick", "transport", "border", "altitude", "cold", "flight"]),
   label: z.string(),
   value: z.string(),
   /** Shown as the yellow "trick" row. */
@@ -119,8 +119,9 @@ export const Trip = z.object({
    *  valley: dusk in the Parvati valley, the river, hot-spring steam and Tosh on the slope (Manali–Kasol).
    *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal).
    *  dal: a winter evening on Dal Lake, a shikara and houseboats, the Gulmarg gondola on the snow slopes (Kashmir).
-   *  nilgiri: a misty morning in the Nilgiris, cars climbing the Coonoor ghat and Emerald Lake with pedal swans (Ooty). */
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri"]),
+   *  nilgiri: a misty morning in the Nilgiris, cars climbing the Coonoor ghat and Emerald Lake with pedal swans (Ooty).
+   *  andaman: sunset in Thailand, Wat Arun lit across the river, Krabi's karsts and a longtail boat (Thailand). */
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),
@@ -133,6 +134,8 @@ export const Trip = z.object({
   /** When timings, closures and road info were last checked, e.g. "Dec 2026". */
   infoChecked: z.string(),
   days: z.array(Day).min(1),
+  /** Places to add if there are more days than the plan needs. */
+  moreDays: z.array(z.object({ name: z.string(), from: z.string(), text: z.string() })).default([]),
   budget: Budget,
   beforeYouGo: z.object({
     book: z.array(z.string()).default([]),

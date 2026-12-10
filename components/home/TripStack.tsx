@@ -4,7 +4,8 @@ import { Homestay } from "@/components/scenery/Homestay";
 import { Dhoni, Stupa } from "@/components/scenery/Stupa";
 import { Gondola, Houseboat, Shikara } from "@/components/scenery/Dal";
 import { GhatCar, PedalSwan } from "@/components/scenery/Nilgiri";
-import { cloudPath, dalShapes, nilgiriShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
+import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
+import { andamanShapes, cloudPath, dalShapes, nilgiriShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "@/components/scenery/shapes";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { total } from "@/lib/budget";
@@ -14,6 +15,22 @@ import { TripFilter, type Filter } from "./TripFilter";
 
 /** The trip's scenery, cropped to a wide strip. Drawn in the hero's 1200×600 space, bottom-anchored. */
 function BandScene({ scene }: { scene: Trip["scene"] }) {
+  if (scene === "andaman") {
+    const k = andamanShapes(600);
+    return (
+      <>
+        <SunsetSun cx={645} cy={398} r={104} animate={false} />
+        <path d={k.karstFar} fill="#7d3566" />
+        <path d={k.karstNear} fill="#55235a" />
+        <path d={k.shore} fill="#35164a" />
+        <WatArun transform="translate(420 442) scale(0.8)" animate={false} />
+        <path d={k.sea} fill="#1f8a92" />
+        <path d={k.reflection} stroke="#ffdc85" strokeWidth="6" strokeLinecap="round" fill="none" opacity="0.7" />
+        <path d={k.swell} fill="#146a78" />
+        <Longtail transform="translate(800 548) scale(1.05)" still />
+      </>
+    );
+  }
   if (scene === "dal") {
     const k = dalShapes(600);
     return (

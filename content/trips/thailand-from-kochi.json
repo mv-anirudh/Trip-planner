@@ -1,0 +1,559 @@
+{
+  "slug": "thailand-from-kochi",
+  "shortSlugs": [
+    "thailand"
+  ],
+  "status": "published",
+  "order": 9,
+  "title": "Thailand from Kochi",
+  "titleMl": "തായ്‌ലൻഡ്, കൊച്ചിയിൽ നിന്ന്",
+  "places": [
+    {
+      "name": "Thailand",
+      "nameMl": "തായ്‌ലൻഡ്"
+    }
+  ],
+  "titleSuffix": "from Kochi",
+  "hook": "A 4-hour direct flight, Bangkok's temples, a longtail boat to Railay's cliffs and a speedboat day at Phi Phi and Maya Bay.",
+  "tagline": "5 days · from Kochi",
+  "shareText": "Thailand പോയാലോ? കൊച്ചിയിൽ നിന്ന് 5 ദിവസം: Bangkok temples, Krabi, Phi Phi, Maya Bay. visa free entry rules + budget ഉള്ള full plan.",
+  "scene": "andaman",
+  "heroGradient": [
+    "#241d4f",
+    "#d4586a"
+  ],
+  "accent": "#c8426e",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "5 days · 4 nights"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹43,900–70,400 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Visa-free · 30 days"
+    },
+    {
+      "icon": "flight",
+      "text": "~4 hr direct flight"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Carry THB 20,000 cash",
+      "value": "The Indian Embassy in Bangkok advises visa-free travellers to carry at least THB 20,000 each (about ₹55,000), plus a return ticket, hotel bookings, a travel plan and a completed TDAC. It is your spending money for the trip, not an extra cost.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "Visa",
+      "value": "Indian passport holders on a tourist trip can enter visa-free for up to 30 days (rule in force from 15 Sep 2026). The passport needs at least 6 months' validity from arrival."
+    },
+    {
+      "icon": "route",
+      "label": "Arrival card (TDAC)",
+      "value": "Thailand Digital Arrival Card. Fill it online, free, within 72 hours before arrival. Keep the QR code on your phone."
+    },
+    {
+      "icon": "flight",
+      "label": "Flights from Kochi",
+      "value": "Direct, about 4 hours. Thai AirAsia and Thai Lion Air fly to Don Mueang (DMK); Air India Express flies to Suvarnabhumi (BKK). Check which airport your ticket uses."
+    },
+    {
+      "icon": "season",
+      "label": "December weather",
+      "value": "Dry and warm: Bangkok up to about 32°C, Krabi about 23–30°C with calm seas. It is also high season, so book hotels and the island tour early."
+    },
+    {
+      "icon": "route",
+      "label": "Money",
+      "value": "About ₹2.75 per baht (early Dec 2026). Temple tickets, longtail boats and street food are cash."
+    },
+    {
+      "icon": "border",
+      "label": "Don't pack, don't buy",
+      "value": "Vapes are illegal, for tourists too: a fine or arrest. Cannabis needs a prescription from a licensed Thai practitioner (since 23 June 2025). Street shops don't make it legal."
+    },
+    {
+      "icon": "route",
+      "label": "Help in Thailand",
+      "value": "Tourist Police 1155 (24 hours). Ambulance 1669. Indian Embassy, Bangkok: 02-258 0300 in office hours; +66 61 881 9218 after hours and on holidays, for Indians in distress."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Kochi",
+        "nameMl": "കൊച്ചി",
+        "lat": 9.9312,
+        "lon": 76.2673
+      },
+      {
+        "name": "Bangkok",
+        "nameMl": "ബാങ്കോക്ക്",
+        "lat": 13.7563,
+        "lon": 100.5018
+      },
+      {
+        "name": "Ao Nang",
+        "nameMl": "ആവോ നാങ്",
+        "lat": 8.0322,
+        "lon": 98.8219
+      },
+      {
+        "name": "Railay",
+        "nameMl": "റെയ്‌ലേ",
+        "lat": 8.0105,
+        "lon": 98.8373
+      },
+      {
+        "name": "Phi Phi",
+        "nameMl": "ഫി ഫി",
+        "lat": 7.7407,
+        "lon": 98.7784
+      },
+      {
+        "name": "Maya Bay",
+        "nameMl": "മായാ ബേ",
+        "lat": 7.6781,
+        "lon": 98.7656
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "flight",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2673,
+                9.9312
+              ],
+              [
+                82,
+                13.2
+              ],
+              [
+                88,
+                15.3
+              ],
+              [
+                93,
+                15.9
+              ],
+              [
+                97,
+                15.3
+              ],
+              [
+                100.5018,
+                13.7563
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "flight",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                100.5018,
+                13.7563
+              ],
+              [
+                99.7,
+                12.4
+              ],
+              [
+                99.1,
+                11
+              ],
+              [
+                98.8,
+                9.5
+              ],
+              [
+                98.8219,
+                8.0322
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "boat",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                98.8219,
+                8.0322
+              ],
+              [
+                98.8373,
+                8.0105
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "boat",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                98.8219,
+                8.0322
+              ],
+              [
+                98.8,
+                7.89
+              ],
+              [
+                98.7784,
+                7.7407
+              ],
+              [
+                98.7656,
+                7.6781
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "9 Dec 2026",
+  "days": [
+    {
+      "day": 1,
+      "title": "Kochi → Bangkok",
+      "steps": [
+        {
+          "text": "Fly Kochi to Bangkok (about 4 hours). Have the TDAC QR, return ticket, hotel booking and cash ready at immigration."
+        },
+        {
+          "text": "Check in near the old city or the river, so Day 2's temples are close."
+        },
+        {
+          "time": "Evening",
+          "text": "Walk the riverside, or take the river boat towards Wat Arun for the lit-up view."
+        }
+      ],
+      "night": {
+        "name": "Bangkok",
+        "nameMl": "ബാങ്കോക്ക്"
+      },
+      "tips": [
+        "Vegetarian? Say \"gin jay\" (strict: no meat, egg, dairy, onion or garlic), or ask for \"mai sai nam pla\" (no fish sauce). Yellow signs with red lettering mark jay food."
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Grand Palace → Wat Pho → Wat Arun",
+      "steps": [
+        {
+          "time": "8:30 AM",
+          "text": "Grand Palace and Wat Phra Kaew: open daily 8:30 AM–4:30 PM, last ticket 3:30 PM, 500 baht for foreigners. Go at opening time to beat the heat and crowds."
+        },
+        {
+          "text": "Wat Pho (Reclining Buddha), a short walk from the palace: 300 baht."
+        },
+        {
+          "text": "Wat Arun (Temple of Dawn): 200 baht. Cross the river by ferry from Tha Tien pier."
+        }
+      ],
+      "tips": [
+        "If someone outside says the palace is closed today, ignore them and walk to the gate. It's an old tuk-tuk scam.",
+        "In Bangkok on a Saturday or Sunday? Chatuchak Weekend Market runs roughly 9 AM–6 PM."
+      ],
+      "warnings": [
+        "Cover shoulders and knees. No shorts, sleeveless tops or short skirts at the Grand Palace: you will be turned away at the gate."
+      ],
+      "night": {
+        "name": "Bangkok",
+        "nameMl": "ബാങ്കോക്ക്"
+      }
+    },
+    {
+      "day": 3,
+      "title": "Bangkok → Krabi (Ao Nang) → Railay",
+      "steps": [
+        {
+          "text": "Fly Bangkok to Krabi, about 1 hr 25 min. Thai AirAsia, Thai Lion Air and Nok Air fly from Don Mueang."
+        },
+        {
+          "text": "Stay in Ao Nang, the beach town with the tour pickups and longtail boats."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Shared longtail boat to Railay, 100 baht each way (50 baht extra after 6 PM). Railay is reachable only by boat."
+        }
+      ],
+      "night": {
+        "name": "Ao Nang",
+        "nameMl": "ആവോ നാങ്"
+      },
+      "tips": [
+        "Evening: Ao Nang Landmark Night Market, open daily from about 5 PM to 11 PM, for street food."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Speedboat: Phi Phi islands + Maya Bay",
+      "steps": [
+        {
+          "text": "Full-day speedboat tour from Ao Nang with hotel pickup and lunch: Phi Phi, Maya Bay, Bamboo Island and snorkelling stops."
+        },
+        {
+          "text": "National park fee: 400 baht per adult. Check whether your tour includes it."
+        },
+        {
+          "text": "At Maya Bay you walk on the beach. Swimming in the bay is not allowed."
+        }
+      ],
+      "warnings": [
+        "Maya Bay closes every year from 1 August to 30 September. Tours still run, but you only see the bay from the water."
+      ],
+      "night": {
+        "name": "Ao Nang",
+        "nameMl": "ആവോ നാങ്"
+      }
+    },
+    {
+      "day": 5,
+      "title": "Krabi → Bangkok → Kochi",
+      "steps": [
+        {
+          "text": "Fly Krabi to Bangkok."
+        },
+        {
+          "time": "Evening",
+          "text": "Flight home to Kochi."
+        }
+      ],
+      "warnings": [
+        "Book the Krabi flight into the same Bangkok airport your Kochi flight leaves from (DMK or BKK), with at least 3–4 hours between flights."
+      ]
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Ayutthaya",
+      "from": "From Bangkok · 1–1.5 hr",
+      "text": "The old Thai capital, about 80 km away and a UNESCO World Heritage Site since 1991. Temple ruins and giant chedis. An easy day trip; start early, it gets hot."
+    },
+    {
+      "name": "Pattaya",
+      "from": "From Bangkok · ~2 hr",
+      "text": "The closest beach town to Bangkok. Coral Island day trips, beaches and nightlife. Good if you skip the south. Photograph any jet ski or speedboat before you rent it: the Indian Embassy warns of big charges for small scratches."
+    },
+    {
+      "name": "Kanchanaburi",
+      "from": "From Bangkok · 2.5–3 hr",
+      "text": "River Kwai and the WWII Death Railway. Trains, rafts and waterfalls; better with an overnight stay."
+    },
+    {
+      "name": "Phuket",
+      "from": "From Krabi · ~160 km",
+      "text": "The bigger beach island next door, by road or ferry. Add 2 days and fly home via Phuket instead of Krabi."
+    },
+    {
+      "name": "Chiang Mai",
+      "from": "Fly from Bangkok",
+      "text": "Old-city temples, night markets, mountains and cooler December weather. Needs 2–3 extra days."
+    },
+    {
+      "name": "Chiang Rai",
+      "from": "Near Chiang Mai",
+      "text": "Wat Rong Khun, the all-white temple. 200 baht for foreigners from 1 Jan 2026. Pair it with Chiang Mai."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "groupMax": 8,
+    "basisNote": "Budget to mid-range trip, 2 sharing a room",
+    "items": [
+      {
+        "label": "Flights Kochi ⇄ Bangkok",
+        "detail": "Return, economy. Book early: December is high season",
+        "basis": "perPerson",
+        "min": 15000,
+        "max": 25000
+      },
+      {
+        "label": "Flights Bangkok ⇄ Krabi",
+        "detail": "Two one-way low-cost tickets",
+        "basis": "perPerson",
+        "min": 5000,
+        "max": 9000
+      },
+      {
+        "label": "Stay in Bangkok",
+        "detail": "2 nights, mid-range hotel, 2 per room",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 7000,
+        "max": 13000
+      },
+      {
+        "label": "Stay in Ao Nang",
+        "detail": "2 nights, 3-star hotel, 2 per room",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 7000,
+        "max": 11000
+      },
+      {
+        "label": "Phi Phi speedboat tour",
+        "detail": "Join-in tour plus the 400 baht park fee",
+        "basis": "perPerson",
+        "min": 4500,
+        "max": 6000
+      },
+      {
+        "label": "Temple tickets",
+        "detail": "Grand Palace 500 + Wat Pho 300 + Wat Arun 200 baht",
+        "basis": "perPerson",
+        "min": 2800,
+        "max": 2800
+      },
+      {
+        "label": "Railay longtail",
+        "detail": "200 baht return",
+        "basis": "perPerson",
+        "min": 550,
+        "max": 550
+      },
+      {
+        "label": "Food",
+        "detail": "5 days, street food and local restaurants",
+        "basis": "perPerson",
+        "min": 6000,
+        "max": 10000,
+        "estimate": true
+      },
+      {
+        "label": "Local transport",
+        "detail": "Airport transfers, Grab, river boats",
+        "basis": "perPerson",
+        "min": 3000,
+        "max": 5000,
+        "estimate": true
+      }
+    ],
+    "notes": [
+      "Estimates for December 2026 at about ₹2.75 per baht.",
+      "The THB 20,000 you show at immigration is your spending money: food, tickets and boats come out of it.",
+      "Christmas and New Year fares and hotel rates run higher. Shopping and nightlife are not included."
+    ],
+    "lastChecked": "9 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Return flights Kochi ⇄ Bangkok, and note which Bangkok airport they use.",
+      "Bangkok ⇄ Krabi flights into that same airport.",
+      "Hotels: you show the bookings at immigration.",
+      "TDAC online, free, within 72 hours before arrival."
+    ],
+    "money": [
+      "THB 20,000 cash per person, about ₹55,000.",
+      "Temple tickets, longtail boats and street food are cash.",
+      "Tourist SIM: roughly 300–500 baht for 8 days. Carry your passport to register it; airport counters can cost more.",
+      "Don't count on UPI: only some Thai shops accept it. Carry cash and a backup card.",
+      "Change money only at authorised counters and keep the receipts."
+    ],
+    "packing": [
+      "Passport (6+ months valid)",
+      "TDAC QR (filled within 72 hours before)",
+      "Return ticket printout",
+      "Hotel bookings",
+      "THB 20,000 cash per person",
+      "Long pants and covered shoulders for temples",
+      "Swimwear and sunscreen",
+      "Dry bag for the boat day",
+      "Power bank and travel adapter",
+      "Travel insurance"
+    ],
+    "safety": [
+      "Don't pack a vape. E-cigarettes, pods and e-liquid are illegal, and can mean an on-the-spot fine or arrest.",
+      "No cannabis without a prescription from a licensed Thai practitioner, whatever the street shop says.",
+      "Each person carries their own documents and cash.",
+      "\"The palace is closed today\" is a tuk-tuk scam. Walk to the gate.",
+      "Keep your passport and cash in separate bags, with photocopies of the passport somewhere else.",
+      "Passport lost or stolen? File a police report, then go to the Indian Embassy for an Emergency Certificate.",
+      "Emergency: Tourist Police 1155, ambulance 1669."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/thailand-from-kochi.pdf",
+  "sources": [
+    {
+      "title": "Thailand Digital Arrival Card",
+      "url": "https://tdac.immigration.go.th/"
+    },
+    {
+      "title": "Indian Embassy Bangkok: advice for visitors",
+      "url": "https://embassyofindiabangkok.gov.in/eoibk_pages/MTM0"
+    },
+    {
+      "title": "Indian Embassy Bangkok: emergency contact",
+      "url": "https://embassyofindiabangkok.gov.in/eoibk_pages/MTY1"
+    },
+    {
+      "title": "Krabi weather",
+      "url": "https://www.climatestotravel.com/climate/thailand/krabi"
+    },
+    {
+      "title": "Thailand SIM cards",
+      "url": "https://thethaiger.com/guides/best-of/best-sim-card-thailand"
+    },
+    {
+      "title": "UPI in Thailand",
+      "url": "https://www.stashfin.com/blogs/how-to-use-upi-in-thailand-promptpay-link"
+    },
+    {
+      "title": "Ao Nang night market",
+      "url": "https://www.thaiholidayguide.com/attraction/ao-nang-night-market/"
+    },
+    {
+      "title": "Chatuchak market",
+      "url": "https://timeout.com/bangkok/things-to-do/chatuchak-market"
+    },
+    {
+      "title": "Ordering vegetarian food in Thai",
+      "url": "https://messyvegancook.com/vegetarian-thai-phrases-and-tips-on-ordering-vegan-food-in-thailand/"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { DayTimeline } from "@/components/trip/DayTimeline";
 import { Disclaimer } from "@/components/trip/Disclaimer";
 import { EndCard } from "@/components/trip/EndCard";
 import { Hero } from "@/components/trip/Hero";
+import { MoreDays } from "@/components/trip/MoreDays";
 import { ReelLinks } from "@/components/trip/ReelLinks";
 import { RouteMap } from "@/components/trip/RouteMap";
 import { ScrollCue } from "@/components/trip/ScrollCue";
@@ -51,6 +52,7 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
         <AtAGlance trip={trip} />
         <RouteMap trip={trip} />
         <DayTimeline trip={trip} />
+        <MoreDays trip={trip} />
         <Budget trip={trip} />
         <BeforeYouGo trip={trip} />
         <ReelLinks trip={trip} />

@@ -5,7 +5,7 @@ import type { Trip } from "./schema";
 
 /**
  * Build-time route preview: projects the route, clips the real state outlines
- * (DataMeet India boundaries, CC BY 2.5 IN) to the route's box and returns small
+ * (DataMeet India boundaries, CC BY 2.5 IN; Natural Earth countries, public domain) to the route's box and returns small
  * SVG paths. Nothing here ships to the browser except the resulting markup.
  */
 
@@ -15,8 +15,10 @@ type Feature = { properties: { ST_NM: string }; geometry: { type: "Polygon" | "M
 let states: Feature[] | null = null;
 function loadStates(): Feature[] {
   if (!states) {
-    const file = path.join(process.cwd(), "data", "india-states.geojson");
-    states = (JSON.parse(readFileSync(file, "utf8")) as { features: Feature[] }).features;
+    // India's states, plus whole countries for the trips abroad (scripts/neighbour-countries.mjs)
+    states = ["india-states.geojson", "countries.geojson"].flatMap(
+      (name) => (JSON.parse(readFileSync(path.join(process.cwd(), "data", name), "utf8")) as { features: Feature[] }).features,
+    );
   }
   return states;
 }
@@ -140,7 +142,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   let minY = Math.min(...focus.map((p) => p[1])), maxY = Math.max(...focus.map((p) => p[1]));
   // let route bends near the focus widen the frame a little (jeep loops, hairpins)
   const gx = (maxX - minX) * 0.25, gy = (maxY - minY) * 0.25;
-  for (const f of trailFeatures.filter((f) => f.properties.mode !== "train"))
+  for (const f of trailFeatures.filter((f) => f.properties.mode !== "train" && f.properties.mode !== "flight"))
     for (const [x, y] of f.geometry.coordinates as LonLat[])
       if (x >= minX - gx && x <= maxX + gx && y >= minY - gy && y <= maxY + gy) {
         minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);

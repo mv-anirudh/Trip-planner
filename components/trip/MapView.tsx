@@ -43,7 +43,7 @@ export default function MapView({ stops, lines, fit }: { stops: StopT[]; lines: 
         id: "route-line",
         type: "line",
         source: "route",
-        filter: ["!=", ["get", "mode"], "walk"],
+        filter: ["!", ["in", ["get", "mode"], ["literal", ["walk", "boat", "flight"]]]],
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": "#e2452f", "line-width": 4.5 },
       });
@@ -51,7 +51,7 @@ export default function MapView({ stops, lines, fit }: { stops: StopT[]; lines: 
         id: "route-walk",
         type: "line",
         source: "route",
-        filter: ["==", ["get", "mode"], "walk"],
+        filter: ["in", ["get", "mode"], ["literal", ["walk", "boat", "flight"]]],
         layout: { "line-cap": "round" },
         paint: { "line-color": "#e2452f", "line-width": 4.5, "line-dasharray": [0.2, 2] },
       });

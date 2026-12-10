@@ -7,8 +7,10 @@ import type { Trip } from "@/lib/schema";
 import { RouteMapLive } from "./RouteMapLive";
 import { RoutePlayer } from "./RoutePlayer";
 
-const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4" };
-const VEHICLE: Record<string, IconName> = { car: "car", jeep: "transport", walk: "walk", train: "train", toytrain: "train", bus: "bus" };
+const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", Thailand: "#e7f0d2" };
+const VEHICLE: Record<string, IconName> = { car: "car", jeep: "transport", walk: "walk", train: "train", toytrain: "train", bus: "bus", boat: "boat", flight: "flight" };
+/** Legs that aren't on a road are dashed: footsteps and boat wakes dotted, flights in long dashes. */
+const DASH: Record<string, string> = { walk: "0.1 16", boat: "0.1 16", flight: "20 18" };
 
 const ms = (v: number) => `${v}ms`;
 
@@ -42,8 +44,8 @@ export function RouteMap({ trip }: { trip: Trip }) {
               <path key={`c${i}`} className="route-line" pathLength={1} d={l.d} fill="none" stroke="#fff" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" style={{ "--t0": ms(l.t0), "--dur": ms(l.dur) } as CSSProperties} />
             ))}
             {pv.legs.map((l, i) =>
-              l.mode === "walk" ? (
-                <path key={`r${i}`} className="route-late" d={l.d} fill="none" stroke="#e2452f" strokeWidth={8} strokeLinecap="round" strokeDasharray="0.1 16" style={{ "--at": ms(l.t0) } as CSSProperties} />
+              DASH[l.mode] ? (
+                <path key={`r${i}`} className="route-late" d={l.d} fill="none" stroke="#e2452f" strokeWidth={8} strokeLinecap="round" strokeDasharray={DASH[l.mode]} style={{ "--at": ms(l.t0) } as CSSProperties} />
               ) : (
                 <path key={`r${i}`} className="route-line" pathLength={1} d={l.d} fill="none" stroke="#e2452f" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" style={{ "--t0": ms(l.t0), "--dur": ms(l.dur) } as CSSProperties} />
               ),
@@ -151,7 +153,7 @@ export function RouteMap({ trip }: { trip: Trip }) {
             <strong className="text-ink">Approx. route.</strong> Lines are drawn between the real stops, not turn by turn.{" "}
           </>
         )}
-        Boundaries: DataMeet (CC BY 2.5 IN).
+        Boundaries: {pv.states.some((s) => s.name === "Thailand") ? "Natural Earth" : "DataMeet (CC BY 2.5 IN)"}.
       </p>
     </section>
   );

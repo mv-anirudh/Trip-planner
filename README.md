@@ -37,16 +37,17 @@ Node 20.9 or newer.
 | `hook` | One line under the title: the reason to open the plan. |
 | `tagline` | Short line for cards and link previews, such as `3 days · from Kochi`. |
 | `shareText` | The WhatsApp message. The page link is added after it. |
-| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows), `snow` (snow ranges, falling snow) `pine` (deodar forest, a wooden homestay, the river, light snow) `valley` (Parvati valley at dusk: river, hot-spring steam, Tosh on the slope) `himal` (Nepal at dawn: the Machhapuchhre fishtail, Phewa Lake, a stupa with prayer flags) or `dal` (Kashmir on a winter evening: the Gulmarg gondola gliding up a snow slope, lit houseboats on Dal Lake, a shikara being paddled across) or `nilgiri` (Ooty on a misty morning: cars climbing the Coonoor ghat hairpins, Emerald Lake with pedal swans, tea terraces). Every scene but `tea` uses light text. |
+| `scene` | Hero illustration: `tea` (hills, sunrise, tea rows), `snow` (snow ranges, falling snow) `pine` (deodar forest, a wooden homestay, the river, light snow) `valley` (Parvati valley at dusk: river, hot-spring steam, Tosh on the slope) `himal` (Nepal at dawn: the Machhapuchhre fishtail, Phewa Lake, a stupa with prayer flags) or `dal` (Kashmir on a winter evening: the Gulmarg gondola gliding up a snow slope, lit houseboats on Dal Lake, a shikara being paddled across) or `nilgiri` (Ooty on a misty morning: cars climbing the Coonoor ghat hairpins, Emerald Lake with pedal swans, tea terraces) or `andaman` (Thailand at sunset: Wat Arun lighting up across the river, Krabi's limestone karsts, a longtail boat motoring in, the flight from Kochi overhead). Every scene but `tea` uses light text. |
 | `heroGradient` | Two colours for the sky, top to bottom, such as `["#f29a5a", "#f9e6c0"]`. |
 | `accent` | The trip's accent colour. |
-| `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget`, `difficulty`, `cold`, `altitude` or `transport`. The `budget` chip is shown dark. |
-| `atAGlance` | Key facts. `icon` is `route`, `season`, `trick`, `transport`, `border`, `altitude` or `cold`. Set `"highlight": true` on "the trick" to show it in yellow. |
+| `chips` | Up to 5 hero badges. `icon` is `season`, `days`, `budget`, `difficulty`, `cold`, `altitude`, `transport` or `flight`. The `budget` chip is shown dark. |
+| `atAGlance` | Key facts. `icon` is `route`, `season`, `trick`, `transport`, `border`, `altitude`, `cold` or `flight`. Set `"highlight": true` on "the trick" to show it in yellow. |
 | `route.stops` | Stops in order, with `name`, `nameMl`, `lat`, `lon`. |
-| `route.lineGeoJSON` | A GeoJSON FeatureCollection of LineStrings. Each has `properties.mode` (`car`, `jeep`, `walk`, `train`, `toytrain`, `bus`) and `properties.approx`. Use mode `closed` with a `note` (such as `"Closed in winter (Kunzum Pass)"`) for a road that is shut: it is drawn grey and dashed. |
+| `route.lineGeoJSON` | A GeoJSON FeatureCollection of LineStrings. Each has `properties.mode` (`car`, `jeep`, `walk`, `train`, `toytrain`, `bus`, `boat`, `flight`) and `properties.approx`. Use mode `closed` with a `note` (such as `"Closed in winter (Kunzum Pass)"`) for a road that is shut: it is drawn grey and dashed. |
 | `route.approx` | `true` shows the "approx. route" note. |
 | `infoChecked` | When timings and closures were last checked, such as `Dec 2026`. |
 | `days` | `day` (number, a range like `"12–13"`, or a word like `"Buffer"`), `title`, `steps` (`time` is optional), `tips`, `warnings` and `night` (a place, or `null`). |
+| `moreDays` | Optional places to add with extra days: `name`, `from` (distance or how to get there) and `text`. |
 | `budget` | See below. |
 | `beforeYouGo` | Lists for `book`, `money`, `packing` (becomes the tickable checklist) and `safety`. |
 | `reels` | `{ "platform": "instagram" \| "youtube", "url", "title" }`. While this is empty, "Watch the reel" opens the Instagram profile. |
@@ -100,7 +101,7 @@ After deploying, paste a trip link into WhatsApp to check the preview image. The
 
 - `content/trips/*.json` holds one file per trip, checked against `lib/schema.ts` at build time.
 - `app/[slug]/page.tsx` is the trip page. `opengraph-image.tsx` makes its link preview. Previews use the English title, because the image renderer can't shape Malayalam.
-- The route map's preview is an SVG drawn at build time (`lib/geo.ts`), using real state boundaries in `data/india-states.geojson`. The live MapLibre map and its tiles (OpenFreeMap) load only after someone taps "Open live map".
+- The route map's preview is an SVG drawn at build time (`lib/geo.ts`), using real state boundaries in `data/india-states.geojson`, and country outlines in `data/countries.geojson` for trips abroad (made with `scripts/neighbour-countries.mjs`). The live MapLibre map and its tiles (OpenFreeMap) load only after someone taps "Open live map".
 - Sharing uses the phone's share sheet where the browser has one. Otherwise it is a WhatsApp link, so it works in Instagram's in-app browser. Packing ticks are saved in localStorage when the browser allows it.
 - The theme is light only. The page tells in-app browsers not to auto-darken it.
 - Visitor stats come from Umami Cloud (no cookies). The script loads only on the production deployment (`SITE.umamiWebsiteId` in `lib/site.ts`, or `UMAMI_WEBSITE_ID` on Vercel). Clicks are tagged with `ev()` from `lib/track.ts`; the dashboard lists them under Events.
@@ -111,6 +112,7 @@ After deploying, paste a trip link into WhatsApp to check the preview image. The
 ## Credits
 
 - State boundaries: [DataMeet](https://github.com/datameet/maps), CC BY 2.5 IN.
+- Country outlines: [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - Live map: © OpenStreetMap contributors, tiles by OpenFreeMap.
 - Fonts: Noto Sans and Noto Sans Malayalam, SIL Open Font License.
 - Illustrations: drawn in code from the Kuttante Koode reels' flat kit.

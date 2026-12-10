@@ -248,6 +248,21 @@
   0%, 100% { transform: rotate(-14deg); }
   50% { transform: rotate(12deg); }
 }
+/* Thailand: the sun sinks into place, then the longtail motors in; its ribbons flutter and a plane crosses */
+@keyframes kk-sunset {
+  from { transform: translateY(-110px); }
+}
+@keyframes kk-sail-in {
+  from { transform: translateX(-520px); }
+}
+@keyframes kk-ribbon {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(14deg) scaleX(0.86); }
+}
+@keyframes kk-flight {
+  from { transform: translate(120px, 250px) rotate(-8deg); }
+  to { transform: translate(1400px, 70px) rotate(-8deg); }
+}
 @keyframes kk-glint {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.8; }
@@ -311,7 +326,12 @@
   .js .bob { animation: kk-bob 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
   .js .paddle { animation: kk-paddle 3.2s ease-in-out infinite; }
   .js .glint { animation: kk-glint 4.5s ease-in-out infinite; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car) { animation-play-state: paused; }
+  .js .sunset { animation: kk-sunset 2.6s var(--ease-out-expo) both; }
+  .js .lamp { animation: kk-appear 0.45s ease-out both; animation-delay: calc(900ms + var(--i) * 220ms); }
+  .js .sail-in { animation: kk-sail-in 3.2s var(--ease-out-expo) 0.3s both; }
+  .js .ribbon { animation: kk-ribbon 0.7s ease-in-out infinite alternate; }
+  .js .flight { animation: kk-flight 24s linear -9s infinite; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -390,6 +410,12 @@
   .band:hover .band-scene { scale: none; }
 }
 .smoke { opacity: 0.45; }
+/* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
+@media (max-width: 47.99rem) {
+  .andaman-lift { transform: translateY(-72px); }
+}
+/* without motion the plane rests in the sky, part way across */
+:is(.flight, .flight-still) { transform: translate(800px, 154px) rotate(-8deg); }
 /* without motion each gondola cabin rests at its own point on the cable */
 :is(.cabin, .cabin-still) { transform: translate(calc(var(--dx) * var(--f)), calc(var(--dy) * var(--f))); }
 /* a car with no motion rests on the road, facing the way the road runs there */

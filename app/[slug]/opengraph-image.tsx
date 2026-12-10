@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -75,8 +75,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.lake, fill: "#2f9e8c" }, { d: k.bank, fill: "#17603f" },
     ];
   };
+  const andaman = () => {
+    // drawn in the hero's space; the <g> below lowers it so the karsts sit under the title
+    const k = andamanShapes(630);
+    return [
+      { d: "M533,398a112,112 0 1,0 224,0a112,112 0 1,0 -224,0Z", fill: "#ffdc85" },
+      ...sunBands(645, 398, 112).map((d) => ({ d, fill: "#f08a52" })),
+      { d: k.karstFar, fill: "#7d3566" }, { d: k.karstNear, fill: "#55235a" }, { d: k.shore, fill: "#35164a" },
+      // Wat Arun's central prang
+      { d: "M268,442 L286,412 H298 L310,370 H317 L326,322 H331 L338,268 H343 L347,216 H349 V192 H351 V216 H353 L357,268 H362 L369,322 H374 L383,370 H390 L402,412 H414 L432,442Z", fill: "#35164a" },
+      { d: k.sea, fill: "#1f8a92" }, { d: k.reflection, fill: "none", stroke: "#ffdc85", width: 6 }, { d: k.swell, fill: "#146a78" },
+    ];
+  };
   const layers: { d: string; fill: string; stroke?: string; width?: number }[] =
-    trip.scene === "nilgiri"
+    trip.scene === "andaman"
+      ? andaman()
+      : trip.scene === "nilgiri"
       ? nilgiri()
       : trip.scene === "dal"
       ? dal()
@@ -106,8 +120,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" ? "translate(0 110)" : undefined}>
+          {/* Thailand draws its own setting sun */}
+          {trip.scene !== "andaman" && <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" ? "translate(0 110)" : undefined}>
             {layers.map((l, i) => (
               <path key={i} d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
             ))}

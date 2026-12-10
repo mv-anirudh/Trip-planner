@@ -3,7 +3,8 @@ import { Homestay } from "./Homestay";
 import { Dhoni, Stupa } from "./Stupa";
 import { Gondola, Houseboat, Shikara } from "./Dal";
 import { GhatCar, PedalSwan } from "./Nilgiri";
-import { cloudPath, dalShapes, nilgiriShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "./shapes";
+import { Longtail, Plane, SunsetSun, WatArun } from "./Andaman";
+import { andamanShapes, cloudPath, dalShapes, nilgiriShapes, forestRidge, ridgePath, rnd, snowRange, teaRows, valleyShapes, himalShapes } from "./shapes";
 
 /**
  * Layered flat scenery behind a hero. Each layer is its own SVG so it can
@@ -22,7 +23,8 @@ function Layer({ depth, d = 0, children, className = "" }: { depth: number; d?: 
   );
 }
 
-export function HeroScene({ scene }: { scene: "tea" | "snow" | "pine" | "valley" | "himal" | "dal" | "nilgiri" | "home" }) {
+export function HeroScene({ scene }: { scene: "tea" | "snow" | "pine" | "valley" | "himal" | "dal" | "nilgiri" | "andaman" | "home" }) {
+  if (scene === "andaman") return <AndamanScene />;
   if (scene === "nilgiri") return <NilgiriScene />;
   if (scene === "dal") return <DalScene />;
   if (scene === "himal") return <HimalScene />;
@@ -396,6 +398,66 @@ function NilgiriScene() {
         <path d={k.bank} fill="#17603f" />
         {teaRows({ y: 588, rows: 3, seed: 9, gap: 26, x0: 520 }).map((r, i) => <path key={i} d={r.d} fill={r.dark ? "#124c33" : "#1a6b45"} />)}
         <path d={k.left} fill="#124c33" />
+      </Layer>
+    </>
+  );
+}
+
+/**
+ * Thailand: sunset over the water. Wat Arun's lamps come on across the river, Krabi's limestone karsts
+ * stand out of the Andaman, a longtail boat motors in with its ribbons flying, and the flight from Kochi
+ * crosses the sky.
+ */
+function AndamanScene() {
+  const k = andamanShapes();
+  return (
+    <>
+      <div className="absolute inset-0" aria-hidden="true">
+        <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
+          {Array.from({ length: 22 }, (_, i) => (
+            <circle key={i} cx={rnd(229, i) * 1200} cy={rnd(233, i) * 190} r={0.9 + rnd(239, i) * 1.4} fill="#fff" opacity={0.25 + rnd(241, i) * 0.45} />
+          ))}
+          <Plane />
+        </svg>
+      </div>
+      <Layer depth={0.1} d={0} className="overflow-visible">
+        <g className="andaman-lift">
+          <SunsetSun cx={645} cy={398} r={112} />
+        </g>
+      </Layer>
+      <Layer depth={0.3} d={1}>
+        <g className="andaman-lift">
+          <path d={k.karstFar} fill="#7d3566" />
+          <path d={k.karstNear} fill="#55235a" />
+        </g>
+      </Layer>
+      <Layer depth={0.45} d={2}>
+        <g className="andaman-lift">
+          <path d={k.shore} fill="#35164a" />
+          <WatArun transform="translate(350 442) scale(0.88)" />
+        </g>
+      </Layer>
+      <Layer depth={0.65} d={3}>
+        <g className="andaman-lift">
+          <path d={k.sea} fill="#1f8a92" />
+          <g className="glint" stroke="#ffdc85" strokeWidth="6" strokeLinecap="round" fill="none">
+            <path d={k.reflection} />
+          </g>
+          <path d={k.ripples} stroke="#8fd6d0" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity="0.6" />
+        </g>
+      </Layer>
+      <Layer depth={0.85} d={4} className="overflow-visible">
+        <g className="andaman-lift">
+          <path d={k.swell} fill="#146a78" />
+          <g className="sail-in">
+            <g className="drift">
+              <Longtail transform="translate(455 540) scale(1.05)" />
+            </g>
+          </g>
+          <g className="drift drift-slow">
+            <Longtail transform="translate(870 482) scale(0.42)" />
+          </g>
+        </g>
       </Layer>
     </>
   );
