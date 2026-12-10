@@ -1,0 +1,274 @@
+import type { ReactNode } from "react";
+import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
+import { Houseboat, Shikara } from "@/components/scenery/Dal";
+import { Homestay } from "@/components/scenery/Homestay";
+import { PedalSwan } from "@/components/scenery/Nilgiri";
+import { cloudPath, rnd } from "@/components/scenery/shapes";
+import { Stupa } from "@/components/scenery/Stupa";
+import type { Trip } from "@/lib/schema";
+
+/**
+ * One drawing per place, composed for a tall card: 360 × 450, with the top third left to the sky
+ * (that is where the name goes) and one landmark large enough to recognise at thumb size.
+ * The sky itself is the card's own gradient.
+ */
+export function PosterArt({ scene, viewBox = "0 0 360 450", className }: { scene: Trip["scene"]; viewBox?: string; className?: string }) {
+  return (
+    <svg viewBox={viewBox} preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
+      {ART[scene]}
+    </svg>
+  );
+}
+
+function Stars({ seed, n = 22 }: { seed: number; n?: number }) {
+  return (
+    <g fill="#fff">
+      {Array.from({ length: n }, (_, i) => (
+        <circle key={i} cx={Math.round(rnd(seed, i) * 360)} cy={Math.round(rnd(seed + 6, i) * 210)} r={i % 4 ? 1.1 : 1.8} opacity={0.35 + (i % 5) * 0.11} />
+      ))}
+    </g>
+  );
+}
+
+function Orb({ cx, cy, r, core, halo }: { cx: number; cy: number; r: number; core: string; halo: string }) {
+  return (
+    <g className="poster-sun">
+      <circle cx={cx} cy={cy} r={r * 1.9} fill={halo} opacity="0.2" />
+      <circle cx={cx} cy={cy} r={r * 1.4} fill={halo} opacity="0.35" />
+      <circle cx={cx} cy={cy} r={r} fill={core} />
+    </g>
+  );
+}
+
+/** A deodar: three skirts of branches, with snow on them if `snow` is set. */
+function Deodar({ x, y, h, fill, snow }: { x: number; y: number; h: number; fill: string; snow?: boolean }) {
+  const w = h * 0.3;
+  const tier = (top: number, half: number, foot: number) => `M${x},${y - h * top} L${x + w * half},${y - h * foot} H${x - w * half}Z`;
+  return (
+    <g>
+      <path d={`${tier(1, 0.6, 0.62)} ${tier(0.78, 0.82, 0.34)} ${tier(0.52, 1.05, 0.04)}`} fill={fill} />
+      {snow && <path d={`M${x},${y - h} l${w * 0.26},${h * 0.17} h${-w * 0.52}Z`} fill="#eef5f6" />}
+    </g>
+  );
+}
+
+const FLAG = ["#2f6fd0", "#fffaee", "#e2452f", "#2f9e63", "#ffd43b"];
+
+/** A sagging string of prayer flags from one point to another. */
+function Flags({ from: [x0, y0], to: [x1, y1], sag = 16, n = 11 }: { from: [number, number]; to: [number, number]; sag?: number; n?: number }) {
+  return (
+    <g>
+      <path d={`M${x0},${y0} Q${(x0 + x1) / 2},${(y0 + y1) / 2 + sag * 2} ${x1},${y1}`} stroke="#3b2216" strokeWidth="1.5" fill="none" />
+      {Array.from({ length: n }, (_, i) => {
+        const t = (i + 0.5) / n;
+        const x = x0 + (x1 - x0) * t;
+        const y = y0 + (y1 - y0) * t + 4 * sag * t * (1 - t);
+        return <path key={i} d={`M${x - 6},${y} h12 l-6,14Z`} fill={FLAG[i % 5]} />;
+      })}
+    </g>
+  );
+}
+
+/* Kolukkumalai: the sun coming up behind Meesapulimala, a sea of cloud, tea rows falling away. */
+const tea: ReactNode = (
+  <>
+    <Orb cx={236} cy={238} r={54} core="#ffd43b" halo="#ff9f3f" />
+    <path d="M-10,330 L58,262 L92,286 L136,236 L172,270 L214,330Z" fill="#a8645d" />
+    <path d="M136,236 l17,18 l-11,-3 l-8,9 l-9,-10Z" fill="#f6d9c4" />
+    <path d="M180,330 L292,282 L370,318 V330Z" fill="#c98879" />
+    <g fill="#fffaee">
+      {[-30, 45, 120, 200, 280, 345].map((x, i) => (
+        <path key={x} d={cloudPath(x, 318 + (i % 3) * 8, 0.75 + (i % 2) * 0.2)} />
+      ))}
+      <rect x="-10" y="332" width="380" height="40" />
+    </g>
+    <path d="M-10,362 C60,326 130,344 190,366 S300,340 370,348 V460 H-10Z" fill="#2f6b55" />
+    <path d="M-10,396 C90,360 210,372 370,408 V460 H-10Z" fill="#1e7a52" />
+    {[0, 1, 2, 3].map((i) => (
+      <path key={i} d={`M-10,${408 + i * 15} C90,${376 + i * 17} 220,${384 + i * 17} 370,${420 + i * 15}`} stroke="#124c33" strokeWidth="6" strokeLinecap="round" fill="none" />
+    ))}
+  </>
+);
+
+/* Spiti: Key Monastery stacked up its crag under the winter peaks, a moon and a line of prayer flags. */
+const snow: ReactNode = (
+  <>
+    <Stars seed={7} />
+    <Orb cx={292} cy={176} r={24} core="#f3f6ff" halo="#9db8e6" />
+    <path d="M-10,318 L62,206 L122,284 L196,196 L270,296 L322,236 L370,292 V460 H-10Z" fill="#5b6f93" />
+    <path d="M62,206 l24,36 l-14,-6 l-10,12 l-12,-14 l-12,8Z M196,196 l28,38 l-16,-7 l-11,13 l-13,-15 l-13,9Z M322,236 l19,23 l-12,-4 l-7,9 l-9,-10 l-8,5Z" fill="#eaf2ff" />
+    <path d="M30,420 C70,372 112,296 172,276 C232,284 286,358 338,420Z" fill="#9a7458" />
+    <path d="M172,276 C232,284 286,358 338,420 H206Z" fill="#7d5b45" />
+    {[
+      [152, 262, 44], [128, 290, 36], [172, 288, 52], [104, 318, 48], [158, 316, 38], [204, 318, 46],
+      [82, 348, 40], [128, 346, 56], [192, 346, 34], [232, 350, 44], [102, 376, 44], [154, 376, 52], [214, 378, 38],
+    ].map(([x, y, w]) => (
+      <g key={`${x}-${y}`}>
+        <rect x={x} y={y} width={w} height="26" fill="#fdf6e6" />
+        <rect x={x - 2} y={y - 5} width={w + 4} height="7" fill="#9c3d2b" />
+        {Array.from({ length: Math.floor(w / 13) }, (_, i) => (
+          <rect key={i} x={x + 6 + i * 13} y={y + 9} width="5" height="9" fill="#3b2216" />
+        ))}
+      </g>
+    ))}
+    <rect x="160" y="240" width="28" height="22" fill="#9c3d2b" />
+    <path d="M156,240 H192 L174,224Z" fill="#ffd43b" />
+    <Flags from={[174, 226]} to={[352, 318]} sag={14} />
+    <path d="M-10,404 C70,386 130,420 210,408 S320,392 370,404 V460 H-10Z" fill="#eef4fb" />
+    <path d="M-10,430 C90,416 220,446 370,426 V460 H-10Z" fill="#d9e5f3" />
+  </>
+);
+
+/* Jibhi: the waterfall coming down through the deodars, a wooden homestay beside the river. */
+const pine: ReactNode = (
+  <>
+    <Stars seed={19} n={16} />
+    <path d="M-10,290 L74,198 L146,272 L238,190 L370,296 V460 H-10Z" fill="#5f8790" />
+    <path d="M74,198 l25,28 l-15,-5 l-10,11 l-12,-13 l-12,8Z M238,190 l30,28 l-17,-4 l-12,10 l-13,-13 l-12,7Z" fill="#eef5f6" />
+    <path d="M-10,278 C50,250 96,266 130,262 L140,420 H-10Z M370,262 C300,244 250,270 216,264 L206,420 H370Z" fill="#2c5a50" />
+    {[16, 52, 90, 120, 236, 268, 304, 342].map((x, i) => (
+      <Deodar key={x} x={x} y={300 + (i % 3) * 10} h={58 + (i % 4) * 9} fill="#2c5a50" snow />
+    ))}
+    {/* the falls */}
+    <path d="M142,262 C150,300 132,340 140,400 H212 C200,340 218,300 204,264Z" fill="#cfe9f2" />
+    <path d="M160,272 C164,312 152,350 158,396 M186,276 C182,320 194,356 188,398" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
+    <path d="M-10,330 C40,318 108,350 134,396 H-10Z M370,326 C300,318 240,352 214,396 H370Z" fill="#173d34" />
+    {[26, 70, 112].map((x, i) => (
+      <Deodar key={x} x={x} y={396 - (i % 2) * 8} h={92 - i * 10} fill="#173d34" snow />
+    ))}
+    <Deodar x={340} y={388} h={118} fill="#173d34" snow />
+    <Homestay transform="translate(272 402) scale(0.45)" smoke={false} />
+    <path d="M-10,398 C70,384 150,408 230,396 S330,388 370,398 V460 H-10Z" fill="#4f93ad" />
+    <g fill="#fff" opacity="0.85">
+      <ellipse cx="156" cy="399" rx="22" ry="7" />
+      <ellipse cx="188" cy="401" rx="26" ry="8" />
+    </g>
+    <path d="M-10,430 C80,418 200,444 370,424 V460 H-10Z" fill="#f4f8fa" />
+  </>
+);
+
+/* Manali, Kasol, Tosh: the Parvati valley, a suspension bridge over the green river, houses lit on the slope. */
+const valley: ReactNode = (
+  <>
+    <Stars seed={79} n={18} />
+    <Orb cx={286} cy={180} r={22} core="#ffe3cf" halo="#f2a0a6" />
+    <path d="M20,330 L112,214 L150,252 L204,188 L300,330Z" fill="#86689a" />
+    <path d="M112,214 l20,22 l-13,-4 l-8,9 l-10,-12 l-9,6Z M204,188 l26,38 l-15,-6 l-11,12 l-13,-15 l-12,8Z" fill="#f6eaf1" />
+    <path d="M-10,224 C60,262 120,330 176,372 L-10,420Z" fill="#4c3564" />
+    <path d="M370,214 C300,262 240,330 186,372 L370,420Z" fill="#4c3564" />
+    {[14, 46, 80].map((x, i) => (
+      <Deodar key={x} x={x} y={274 + i * 30} h={52} fill="#35234a" />
+    ))}
+    {[346, 312].map((x, i) => (
+      <Deodar key={x} x={x} y={262 + i * 28} h={52} fill="#35234a" />
+    ))}
+    <Homestay transform="translate(282 342) scale(0.22)" smoke={false} />
+    <Homestay transform="translate(236 366) scale(0.18)" smoke={false} />
+    <path d="M168,370 H194 C214,396 262,420 280,460 H66 C100,422 156,398 168,370Z" fill="#5cc0bd" />
+    <path d="M172,392 c10,12 28,16 36,28 M132,436 c18,6 30,2 44,10" stroke="#c3f0ea" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <path d="M-10,368 C36,372 76,396 96,414 L66,460 H-10Z M370,364 C324,372 286,396 262,414 L286,460 H370Z" fill="#2b1d3d" />
+    {/* the bridge */}
+    <path d="M44,348 V398 M316,344 V396" stroke="#3b2216" strokeWidth="8" strokeLinecap="round" />
+    <path d="M44,352 Q180,420 316,348" stroke="#e0a82e" strokeWidth="3" fill="none" />
+    <path d="M40,394 Q180,426 320,392" stroke="#8c4f2c" strokeWidth="9" fill="none" />
+    {[80, 116, 152, 188, 224, 260, 292].map((x) => {
+      const t = (x - 44) / 272;
+      return <path key={x} d={`M${x},${352 - 4 * t + 134 * t * (1 - t)} V${396 - 2 * t + 62 * t * (1 - t)}`} stroke="#e0a82e" strokeWidth="1.6" />;
+    })}
+    <Flags from={[44, 348]} to={[316, 344]} sag={18} n={13} />
+  </>
+);
+
+/* Nepal: Machhapuchhre's fishtail in the first light, a stupa and its flags beside Phewa Lake. */
+const himal: ReactNode = (
+  <>
+    <Stars seed={109} n={14} />
+    <Orb cx={62} cy={266} r={28} core="#fff0c9" halo="#ffb98a" />
+    <path d="M-10,340 L56,282 L104,312 L150,296 L370,340Z" fill="#8f7fb4" />
+    <path d="M64,356 L196,188 L216,214 L236,178 L370,356Z" fill="#6a5a98" />
+    <path d="M196,188 L216,214 L236,178 L282,239 L262,232 L250,252 L232,226 L214,248 L196,230 L176,246 L158,236Z" fill="#fff4f0" />
+    <path d="M236,178 L282,239 L262,232 L240,214Z" fill="#ffc9b8" />
+    <path d="M-10,326 C60,306 110,344 180,336 S300,312 370,330 V460 H-10Z" fill="#2f5d58" />
+    <path d="M-10,358 H370 V460 H-10Z" fill="#58a6bd" />
+    <path d="M36,372 h54 M52,384 h30 M122,370 h40" stroke="#ffd9c2" strokeWidth="4" strokeLinecap="round" />
+    <path d="M70,460 C110,410 190,398 262,402 S340,404 370,394 V460Z" fill="#2b3f3b" />
+    <Stupa transform="translate(228 428) scale(1.12)" />
+  </>
+);
+
+/* Kashmir: a houseboat with every window lit on Dal Lake, a shikara crossing in front, snow peaks behind. */
+const dal: ReactNode = (
+  <>
+    <Stars seed={179} />
+    <Orb cx={70} cy={184} r={22} core="#f3f6ff" halo="#b9cff0" />
+    <path d="M-10,320 L66,226 L116,278 L206,184 L286,286 L322,248 L370,300 V340 H-10Z" fill="#4f6d9e" />
+    <path d="M66,226 l22,23 l-13,-4 l-9,9 l-10,-11 l-11,7Z M206,184 l34,43 l-19,-8 l-14,14 l-16,-18 l-16,10Z M322,248 l18,20 l-11,-3 l-7,7 l-8,-9 l-7,4Z" fill="#eef4ff" />
+    <path d="M-10,306 C60,284 130,316 200,306 S320,286 370,304 V340 H-10Z" fill="#23395c" />
+    {[24, 48, 300, 322, 346].map((x, i) => (
+      <Deodar key={x} x={x} y={322} h={36 + (i % 2) * 10} fill="#23395c" />
+    ))}
+    <path d="M-10,322 H370 V460 H-10Z" fill="#30598a" />
+    <Houseboat transform="translate(166 352) scale(1.15)" smoke={false} />
+    <path d="M30,382 h50 M270,374 h56 M96,444 h70 M250,438 h44" stroke="#9cc0e6" strokeWidth="4" strokeLinecap="round" opacity="0.75" />
+    <Shikara transform="translate(204 418) scale(1.12)" still />
+  </>
+);
+
+/* Ooty: the blue toy train crossing its stone viaduct through the tea, a pedal swan on the lake below. */
+const nilgiri: ReactNode = (
+  <>
+    <Orb cx={284} cy={188} r={28} core="#fff6cf" halo="#fde9a0" />
+    <path d="M-10,276 C50,222 110,262 168,236 S290,214 370,266 V460 H-10Z" fill="#8fbfae" />
+    <path d="M-10,288 C60,258 130,306 200,278 S310,262 370,290 V460 H-10Z" fill="#4f9380" />
+    {[22, 44, 70, 292, 318, 344].map((x, i) => (
+      <Deodar key={x} x={x} y={302 + (i % 3) * 6} h={44} fill="#1d5a45" />
+    ))}
+    {/* viaduct */}
+    <path d="M-10,320 H370 V384 H344 V362 a22,22 0 0 0 -44,0 V384 H276 V362 a22,22 0 0 0 -44,0 V384 H208 V362 a22,22 0 0 0 -44,0 V384 H140 V362 a22,22 0 0 0 -44,0 V384 H72 V362 a22,22 0 0 0 -44,0 V384 H-10Z" fill="#c9a46d" />
+    <path d="M-10,320 H370" stroke="#5a3b22" strokeWidth="6" />
+    {/* the train, climbing to the right */}
+    {[34, 112, 190].map((x) => (
+      <g key={x}>
+        <rect x={x} y="282" width="72" height="32" rx="6" fill="#1f5fa8" />
+        <rect x={x} y="282" width="72" height="8" rx="4" fill="#fff3d0" />
+        {[8, 29, 50].map((dx) => (
+          <rect key={dx} x={x + dx} y="294" width="14" height="11" rx="2" fill="#fff3d0" />
+        ))}
+        <circle cx={x + 16} cy="316" r="5" fill="#1d1b18" />
+        <circle cx={x + 56} cy="316" r="5" fill="#1d1b18" />
+      </g>
+    ))}
+    <path d="M270,314 V290 H296 V278 H312 V290 H318 Q328,292 328,314Z" fill="#17365c" />
+    <rect x="274" y="294" width="14" height="10" rx="2" fill="#ffd43b" />
+    <circle cx="284" cy="316" r="5" fill="#1d1b18" />
+    <circle cx="314" cy="316" r="5" fill="#1d1b18" />
+    <g fill="#f4faf3" opacity="0.9">
+      <circle cx="304" cy="266" r="8" />
+      <circle cx="290" cy="254" r="11" />
+      <circle cx="270" cy="244" r="14" />
+    </g>
+    <path d="M-10,380 C80,368 190,392 370,376 V460 H-10Z" fill="#2f9e8c" />
+    <path d="M40,398 h46 M232,394 h58 M270,414 h36" stroke="#c7efe2" strokeWidth="4" strokeLinecap="round" opacity="0.75" />
+    <PedalSwan transform="translate(134 418) scale(1.5)" still />
+    <path d="M-10,440 C90,420 220,452 370,424 V460 H-10Z" fill="#17603f" />
+  </>
+);
+
+/* Thailand: Wat Arun and the limestone karsts against the sunset, a longtail coming across the water. */
+const andaman: ReactNode = (
+  <>
+    <Stars seed={229} n={12} />
+    <g className="poster-sun">
+      <SunsetSun cx={214} cy={290} r={74} animate={false} />
+    </g>
+    <path d="M250,332 C262,310 266,276 282,270 C296,266 300,292 308,332Z M290,332 C308,300 312,224 332,206 C348,214 352,270 362,292 L370,300 V332Z" fill="#7d3566" />
+    <path d="M-10,322 C40,312 130,330 200,332 H-10Z" fill="#35164a" />
+    <WatArun transform="translate(92 328) scale(0.55)" animate={false} />
+    <path d="M-10,330 H370 V460 H-10Z" fill="#1f8a92" />
+    <path d="M168,344 H262 M184,358 H246 M198,374 H232" stroke="#ffdc85" strokeWidth="5" strokeLinecap="round" />
+    <path d="M-10,424 C60,410 130,438 220,426 S320,412 370,420 V460 H-10Z" fill="#146a78" />
+    <Longtail transform="translate(196 408) scale(1.05)" still />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman };

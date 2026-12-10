@@ -376,38 +376,97 @@
   .peer:not(:checked) + .check-box .tick { opacity: 0; }
 }
 
-/* ---------- home: the stack of trip postcards ----------
-   Each strip is its own card: a gap between them, a pale mat round the edge and an inner highlight,
-   so two dark strips never melt into one. Hover or focus lifts a card and straightens it. */
-.band-stack { display: flex; flex-direction: column; gap: 1.1rem; }
-.band-item { position: relative; }
-.band {
-  box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 4px rgb(29 27 24 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 16px 28px -16px rgb(29 27 24 / 0.55);
-  rotate: var(--tilt, 0deg);
-  transition: translate 0.4s var(--ease-out-expo), rotate 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+/* the mood deck: two blank cards peeking out from under the one on top */
+.deck::before, .deck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--color-tip);
+  rotate: -5deg;
+  box-shadow: 0 14px 24px -16px rgb(0 0 0 / 0.7);
 }
-.band-item:nth-child(odd) .band { --tilt: -0.5deg; }
-.band-item:nth-child(even) .band { --tilt: 0.45deg; }
-.band-scene { transition: scale 0.7s var(--ease-out-expo); transform-origin: 100% 100%; }
-.band-go { transition: translate 0.3s var(--ease-out-expo); }
-.band:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; z-index: 2; }
-@media (hover: hover) {
-  .band:hover { translate: 0 -6px; rotate: 0deg; box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 4px rgb(29 27 24 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 26px 40px -18px rgb(29 27 24 / 0.65); z-index: 2; }
-  .band:hover .band-scene { scale: 1.05; }
-  .band:hover .band-go { translate: 4px 0; }
+.deck::after { background: var(--color-orange); rotate: 4deg; }
+@keyframes kk-deal {
+  from { translate: 60px -24px; rotate: 11deg; scale: 0.94; }
 }
-.band-item:has(.band:hover, .band:focus-visible) { z-index: 2; }
+@keyframes kk-flick {
+  from { translate: 0 -16px; rotate: -3deg; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal="rise"]:not([data-inview]) .band-item { opacity: 0; }
-  .js [data-reveal="rise"][data-inview] .band-item { animation: kk-fade-up 0.7s var(--ease-out-expo) both; }
-  .js [data-reveal="rise"][data-inview] .band-item:nth-child(2) { animation-delay: 90ms; }
-  .js [data-reveal="rise"][data-inview] .band-item:nth-child(3) { animation-delay: 180ms; }
-  .js [data-reveal="rise"][data-inview] .band-item:nth-child(n + 4) { animation-delay: 270ms; }
+  .deal { animation: kk-deal 0.55s var(--ease-pop) both; }
+  .flick { animation: kk-flick 0.11s ease-out both; }
+}
+
+/* the home hero's tour: each place arrives with its sky washing in and its name rising */
+@keyframes kk-clock {
+  from { transform: scaleX(0); }
+}
+@keyframes kk-name {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .tour-sky { animation: kk-appear 0.7s ease-out both; }
+  .js .tour-name { animation: kk-name 0.7s var(--ease-out-expo) both; }
+  .js .tour-clock { animation: kk-clock 5.5s linear both; }
+  .tour:has([data-offscreen]) .tour-clock { animation-play-state: paused !important; }
+}
+/* without motion nothing advances on its own, so there is nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .tour-pause { display: none; }
+}
+
+@keyframes kk-poster-sun {
+  from { transform: translateY(80px); }
+}
+
+/* ---------- trip posters: the home page and /trips ----------
+   Each card has a pale mat round its edge so two dark skies never melt into one.
+   Hover or focus lifts the card and brings its scenery a little closer. */
+.poster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; }
+@media (min-width: 48rem) {
+  .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}
+.poster {
+  box-shadow: 0 0 0 1px rgb(29 27 24 / 0.16), 0 14px 24px -16px rgb(29 27 24 / 0.55);
+  transition: translate 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+.poster:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+.poster:active { scale: 0.98; }
+.poster-art { container-type: inline-size; }
+/* the stub under each poster tears off along a dotted line, with a bite out of either side */
+.ticket { position: relative; border-top: 2px dashed rgb(29 27 24 / 0.22); }
+.ticket::before, .ticket::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  box-shadow: inset 0 0 0 1px rgb(29 27 24 / 0.14);
+  z-index: 2;
+}
+.ticket::before { left: -7px; }
+.ticket::after { right: -7px; }
+.poster-scene { transition: scale 0.7s var(--ease-out-expo); transform-origin: 50% 100%; }
+@media (hover: hover) {
+  .poster:hover { translate: 0 -5px; box-shadow: 0 0 0 1px rgb(29 27 24 / 0.16), 0 24px 36px -18px rgb(29 27 24 / 0.65); }
+  .poster:hover .poster-scene { scale: 1.05; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* each card's sun comes up as it arrives */
+  .js [data-reveal="rise"][data-inview] .poster-sun { animation: kk-poster-sun 2.2s var(--ease-out-expo) 0.2s both; }
+  .js [data-reveal="rise"]:not([data-inview]) .poster-grid > li { opacity: 0; }
+  .js [data-reveal="rise"][data-inview] .poster-grid > li { animation: kk-fade-up 0.7s var(--ease-out-expo) both; }
+  .js [data-reveal="rise"][data-inview] .poster-grid > li:nth-child(2) { animation-delay: 70ms; }
+  .js [data-reveal="rise"][data-inview] .poster-grid > li:nth-child(3) { animation-delay: 140ms; }
+  .js [data-reveal="rise"][data-inview] .poster-grid > li:nth-child(n + 4) { animation-delay: 210ms; }
   ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--ease-out-expo); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .band, .band:hover { translate: none; rotate: 0deg; }
-  .band:hover .band-scene { scale: none; }
+  .poster, .poster:hover { translate: none; }
+  .poster:hover .poster-scene { scale: none; }
 }
 .smoke { opacity: 0.45; }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */

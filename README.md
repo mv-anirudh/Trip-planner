@@ -30,7 +30,8 @@ Node 20.9 or newer.
 | --- | --- |
 | `slug` | The URL: `kuttantekoode.in/<slug>`. Lowercase words joined by hyphens. |
 | `shortSlugs` | Extra short links that redirect to the page, such as `["kolu"]`. UTM tags carry over (`/kolu?utm_source=ig`). |
-| `order` | Position on the home page. |
+| `order` | Newest is highest. The home page hero tours the newest eight, starting with the highest, and lists the newest six; `/trips` lists them all with search and filters. |
+| `abroad` | `true` for a trip outside India, so it shows under the "Abroad" filter. |
 | `title`, `titleMl` | Full trip name in English and Malayalam. Used for the browser tab and link previews. |
 | `places` | The big hero lines. The first place is shown largest. Each has `name` and `nameMl`. |
 | `titleSuffix` | Optional smaller line under the places, such as `in winter`. |

@@ -471,10 +471,10 @@ function HomeScene() {
       <Layer depth={0.2} d={0}>
         <path d={ridgePath({ y: 380, amp: 70, seed: 3, bumps: 3 })} fill="#7fb08f" />
       </Layer>
-      <Layer depth={0.45} d={1}>
+      <Layer depth={0.45} d={1} className="overflow-visible">
         <path d={ridgePath({ y: 450, amp: 70, seed: 9, bumps: 3 })} fill="#2a8a5f" />
         {/* palm */}
-        <g transform="translate(440 452) scale(0.62)">
+        <g transform="translate(765 458) scale(0.62)">
           <path d="M-8 0 Q-2 -120 18 -260 L30 -258 Q10 -120 8 0Z" fill="#165e3f" />
           <g transform="translate(24,-262)">
             {[-150, -110, -60, -20, 20, 60].map((a, i) => (
