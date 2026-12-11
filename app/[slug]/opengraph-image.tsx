@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -87,8 +87,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.sea, fill: "#1f8a92" }, { d: k.reflection, fill: "none", stroke: "#ffdc85", width: 6 }, { d: k.swell, fill: "#146a78" },
     ];
   };
+  const summit = () => {
+    // drawn in the hero's space; the <g> below lowers it so the peak sits under the title
+    const k = summitShapes(630);
+    return [
+      { d: k.far.d, fill: "#4a5c9e" }, ...k.far.caps.map((d) => ({ d, fill: "#dbe4fb" })),
+      { d: k.peak, fill: "#eef3fc" }, { d: k.shade, fill: "#c3d0ec" },
+      { d: k.trail, fill: "none", stroke: "#f2a33a", width: 6 },
+      { d: "M598,215 V176 L632,185 L602,194 V215Z", fill: "#e2452f" },
+      ...[k.left, k.right].flatMap((f) => [{ d: f.ridge, fill: "#1b2a5c" }, ...f.trees.map((t) => ({ d: t.d, fill: "#1b2a5c" }))]),
+      { d: k.ground, fill: "#dfe8f8" },
+    ];
+  };
   const layers: { d: string; fill: string; stroke?: string; width?: number }[] =
-    trip.scene === "andaman"
+    trip.scene === "summit"
+      ? summit()
+      : trip.scene === "andaman"
       ? andaman()
       : trip.scene === "nilgiri"
       ? nilgiri()
@@ -121,8 +135,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           {/* Thailand draws its own setting sun */}
-          {trip.scene !== "andaman" && <circle cx="930" cy={light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" ? "translate(0 110)" : undefined}>
+          {trip.scene !== "andaman" && <circle cx={trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "summit" ? 120 : light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" ? "translate(0 110)" : undefined}>
             {layers.map((l, i) => (
               <path key={i} d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
             ))}

@@ -1,0 +1,315 @@
+{
+  "slug": "kedarkantha-trek",
+  "shortSlugs": ["kedarkantha"],
+  "status": "published",
+  "order": 10,
+  "title": "Kedarkantha Trek",
+  "titleMl": "കേദാർകണ്ഠ, മഞ്ഞിലെ ട്രെക്ക്",
+  "places": [{ "name": "Kedarkantha", "nameMl": "കേദാർകണ്ഠ" }],
+  "titleSuffix": "snow trek",
+  "hook": "Train from Kochi, pine forest camps in the snow, and a pre-dawn climb with headlamps to a 3,800 m summit. Beginners can do it.",
+  "tagline": "14 days · from Kochi",
+  "shareText": "മഞ്ഞ് കണ്ടിട്ടില്ലേ? കൊച്ചിയിൽ നിന്ന് train-ൽ കേദാർകണ്ഠ: 3,800 m summit, snow camps, beginners-നും പറ്റും. Full plan + budget.",
+  "scene": "summit",
+  "heroGradient": ["#0c1440", "#6478bd"],
+  "accent": "#e2452f",
+  "chips": [
+    { "icon": "days", "text": "14 days by train · 4 on the trek" },
+    { "icon": "altitude", "text": "Summit 3,800 m" },
+    { "icon": "budget", "text": "~₹15,500–31,700 / person" },
+    { "icon": "cold", "text": "−10°C nights" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "The trek",
+      "value": "Summit climb in Uttarkashi district, Uttarakhand. About 20 km round trip from Sankri to 3,800 m, rated easy to moderate. December to March is snow season."
+    },
+    {
+      "icon": "trick",
+      "label": "No ATM in Sankri",
+      "value": "Withdraw cash in Dehradun for the whole trek, tips and extras. The ATMs reported at Mori and Purola on the way are not something to count on.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "Permit",
+      "value": "The trail is inside Govind Pashu Vihar (Govind National Park). A forest entry permit is required, reported as ₹150 for Indians, and you camp only at designated sites. Operators usually arrange it. Carry a photo ID."
+    },
+    {
+      "icon": "transport",
+      "label": "By train",
+      "value": "Daily: Mangala Lakshadweep Express (12617) from Ernakulam Jn to Delhi Hazrat Nizamuddin, about 2 days, then a night train to Dehradun. Weekly on Fridays: 22659 runs from Ernakulam Jn to Yog Nagari Rishikesh, near Dehradun."
+    },
+    {
+      "icon": "route",
+      "label": "Dehradun → Sankri",
+      "value": "About 200 km by road, 8–10 hours, via Mussoorie, Purola and Mori. Shared jeeps and buses leave early in the morning."
+    },
+    {
+      "icon": "cold",
+      "label": "Cold",
+      "value": "December nights at Juda Ka Talab and the base camp have been reported around −10°C; the summit can go to −15°C or lower. Proper winter gear is not optional."
+    },
+    {
+      "icon": "route",
+      "label": "Phone signal",
+      "value": "Patchy in Sankri, with BSNL and Jio reported to do best. Tell home before you leave Purola that you may be out of touch."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Ernakulam", "nameMl": "എറണാകുളം", "lat": 9.9691, "lon": 76.2905 },
+      { "name": "Delhi", "nameMl": "ഡൽഹി", "lat": 28.5883, "lon": 77.2534 },
+      { "name": "Dehradun", "nameMl": "ഡെറാഡൂൺ", "lat": 30.3165, "lon": 78.0322 },
+      { "name": "Sankri", "nameMl": "സാങ്ക്രി", "lat": 31.0778, "lon": 78.1858 },
+      { "name": "Kedarkantha", "nameMl": "കേദാർകണ്ഠ", "lat": 31.023, "lon": 78.172 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.29, 9.97], [76.27, 10.76], [75.78, 11.25], [74.84, 12.87], [73.96, 15.27], [73.11, 18.99], [72.84, 21.2], [73.18, 22.31], [75.86, 25.18], [77.67, 27.49], [77.2534, 28.5883]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[77.2534, 28.5883], [77.45, 28.67], [77.7, 28.98], [77.55, 29.96], [78.16, 29.95], [78.0322, 30.3165]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "bus", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[78.0322, 30.3165], [78.07, 30.455], [78.02, 30.6], [78.09, 30.75], [78.08, 30.87], [78.04, 31.02], [78.11, 31.065], [78.1858, 31.0778]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "walk", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[78.1858, 31.0778], [78.178, 31.05], [78.174, 31.036], [78.172, 31.023]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "11 Dec 2026",
+  "days": [
+    {
+      "day": "1–3",
+      "title": "Ernakulam → Delhi → night train to Dehradun",
+      "steps": [
+        { "time": "Day 1, ~1:25 PM", "text": "Board the Mangala Lakshadweep Express (12617) at Ernakulam Jn." },
+        { "time": "Day 3, ~1:35 PM", "text": "Reach Delhi Hazrat Nizamuddin." },
+        { "time": "Day 3, ~10:25 PM", "text": "Overnight Mussoorie Express (14041) from Old Delhi to Dehradun, about 10 hours." }
+      ],
+      "tips": [
+        "Carry food, a power bank and your warm layers in the cabin bag. Delhi will already be cold.",
+        "Train times change: check each one on IRCTC or the NTES app, including which Delhi station the night train starts from."
+      ],
+      "warnings": [],
+      "night": { "name": "On the train", "nameMl": "ട്രെയിനിൽ" }
+    },
+    {
+      "day": 4,
+      "title": "Arrive Dehradun · rest and prep",
+      "steps": [
+        { "time": "Morning", "text": "Reach Dehradun and check in. Rest after three days on trains." },
+        { "text": "Withdraw cash for the whole trek and rent any gear you are missing." },
+        { "time": "Evening", "text": "Confirm your pickup time for tomorrow and sleep early." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Dehradun", "nameMl": "ഡെറാഡൂൺ" }
+    },
+    {
+      "day": 5,
+      "title": "Dehradun → Sankri (≈ 200 km)",
+      "steps": [
+        { "time": "5:30–7:30 AM", "text": "Leave by operator vehicle, shared jeep or bus. Shared jeeps are reported to leave from near the railway station in this window." },
+        { "text": "8–10 hours on the hill road via Mussoorie, Purola and Mori." },
+        { "time": "Evening", "text": "Sankri (about 1,950 m), the base village. Trek briefing and forest permit." }
+      ],
+      "tips": ["Going on your own? Reported fares are about ₹300–550 by bus and ₹600–1,200 for a shared jeep seat."],
+      "warnings": ["Check the weather and road status the day before: snow can close the last stretch into Sankri."],
+      "night": { "name": "Sankri homestay", "nameMl": "സാങ്ക്രി" }
+    },
+    {
+      "day": 6,
+      "title": "Sankri → Juda Ka Talab",
+      "steps": [
+        { "time": "Morning", "text": "Start walking through pine and oak forest." },
+        { "text": "Reach the Juda Ka Talab camp, beside a small lake that is often frozen in winter." }
+      ],
+      "tips": ["Walk slow and drink water often, even when it is too cold to feel thirsty."],
+      "warnings": [],
+      "night": { "name": "Juda Ka Talab camp", "nameMl": "ജൂഡാ കാ താലാബ്" }
+    },
+    {
+      "day": 7,
+      "title": "Juda Ka Talab → Kedarkantha base camp",
+      "steps": [
+        { "text": "About 4 km, roughly 3 hours at a moderate pace." },
+        { "time": "Afternoon", "text": "Base camp, around 11,200 ft." },
+        { "time": "Evening", "text": "Early dinner and early sleep: the summit push starts before dawn." }
+      ],
+      "tips": ["Keep your phone, power bank and spare batteries inside your sleeping bag so the cold does not drain them."],
+      "warnings": [],
+      "night": { "name": "Base camp", "nameMl": "ബേസ് ക്യാമ്പ്" }
+    },
+    {
+      "day": 8,
+      "title": "Summit day → Hargaon camp",
+      "steps": [
+        { "time": "Before dawn", "text": "Start with headlamps on. The climb is about 6 km and the day can take up to 7 hours." },
+        { "text": "Summit at 3,800 m." },
+        { "time": "Afternoon", "text": "Come down to the Hargaon camp." }
+      ],
+      "tips": [],
+      "warnings": ["Turn back if the guide says so. Weather on the summit ridge changes fast, and in January 2026 heavy snow and wind made operators hold groups at camp. Waiting it out is the safe call."],
+      "night": { "name": "Hargaon camp", "nameMl": "ഹർഗാവ്" }
+    },
+    {
+      "day": 9,
+      "title": "Hargaon → Sankri",
+      "steps": [{ "text": "Easy descent back to the village. Hot food and a real bed." }],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Sankri", "nameMl": "സാങ്ക്രി" }
+    },
+    {
+      "day": 10,
+      "title": "Sankri → Dehradun",
+      "steps": [
+        { "time": "Early", "text": "Leave Sankri. The drive takes most of the day." },
+        { "time": "Evening", "text": "Check in at Dehradun." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Dehradun", "nameMl": "ഡെറാഡൂൺ" }
+    },
+    {
+      "day": 11,
+      "title": "Buffer morning → evening train to Delhi",
+      "steps": [
+        { "time": "Morning", "text": "Spare time in case snow held you up in Sankri." },
+        { "time": "4:55 PM", "text": "Dehradun Shatabdi (12018) to New Delhi." },
+        { "time": "~10:50 PM", "text": "Reach Delhi. Sleep in a room near Hazrat Nizamuddin station." }
+      ],
+      "tips": ["Book a room that allows a 4:30 AM check-out."],
+      "warnings": ["Don't take the night train from Dehradun today. The Mussoorie Express reaches Delhi around 7:20 AM or later, after your 5:35 AM train to Kerala has left."],
+      "night": { "name": "Delhi, near Nizamuddin", "nameMl": "ഡൽഹി" }
+    },
+    {
+      "day": "12–14",
+      "title": "Delhi → Ernakulam",
+      "steps": [
+        { "time": "Day 12, ~5:35 AM", "text": "Board the Mangala Lakshadweep Express (12618) at Hazrat Nizamuddin." },
+        { "time": "Day 14, ~7:30 AM", "text": "Reach Ernakulam Jn." }
+      ],
+      "tips": ["Short on days? Take the train to Delhi and fly on to Dehradun, or take the Friday 22659 straight to Rishikesh and skip the Delhi change."],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Rishikesh",
+      "from": "About 45 km from Dehradun",
+      "text": "A warm-down day by the Ganga after the cold, and the end point of the Friday train from Kerala."
+    },
+    {
+      "name": "Mussoorie",
+      "from": "About 35 km from Dehradun, on the Sankri road",
+      "text": "The hill town you pass on Day 5. Worth a night on the way back if your train allows it."
+    },
+    {
+      "name": "Har Ki Dun",
+      "from": "A second trek from the Sankri side",
+      "text": "A longer valley walk that needs several more days. Ask your operator about it before you book, not after."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "4 people by train from Kochi with a trek operator, 2 per room",
+    "items": [
+      { "label": "Train Ernakulam ⇄ Delhi", "detail": "Mangala Lakshadweep, return. Sleeper ₹1,078 or 3AC ₹2,660 each way", "basis": "perPerson", "min": 2200, "max": 5400 },
+      { "label": "Train Delhi ⇄ Dehradun", "detail": "Night train going, Shatabdi coming back", "basis": "perPerson", "min": 600, "max": 1600, "estimate": true },
+      { "label": "Food on the trains", "detail": "About 5 days of train travel", "basis": "perPerson", "min": 2000, "max": 3000, "estimate": true },
+      { "label": "Trek package", "detail": "Dehradun to Dehradun: transport, camps, meals, guide, permit", "basis": "perPerson", "min": 6000, "max": 12000, "estimate": true },
+      { "label": "Dehradun hotel, 2 nights", "detail": "Day 4 and Day 10, 2 sharing", "basis": "perPerson", "min": 1600, "max": 3000, "estimate": true },
+      { "label": "Delhi room, 1 night", "detail": "Day 11, near Nizamuddin, for the early train", "basis": "perVehicle", "capacity": 2, "unit": "room", "min": 800, "max": 1600, "estimate": true },
+      { "label": "Gear rental", "detail": "Jacket, poles, microspikes, as needed", "basis": "perPerson", "min": 700, "max": 1500, "estimate": true },
+      { "label": "Backpack offload (optional)", "detail": "A mule carries your bag", "basis": "perPerson", "min": 0, "max": 1400, "estimate": true },
+      { "label": "Meals on drive days + extras", "detail": "Roadside meals, station autos, tips, snacks", "basis": "perPerson", "min": 2000, "max": 3000, "estimate": true }
+    ],
+    "midRange": null,
+    "notes": [
+      "Approximate, December 2026. Train fares to Delhi are base fares; Tatkal costs more.",
+      "Operators list packages from Dehradun from about ₹5,500 plus GST. Compare what is included, not just the price.",
+      "Christmas and New Year batches book out fast."
+    ],
+    "lastChecked": "11 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "An operator that handles the permit and sends a registered local guide.",
+      "Ask whether they need a medical certificate: some do.",
+      "Trains, the day the 60-day window opens. December trains run waitlisted.",
+      "The Delhi room for Day 11."
+    ],
+    "money": [
+      "Cash for the whole trek, withdrawn in Dehradun.",
+      "Extra for tips, gear you decide to rent, and a day stuck by snow.",
+      "Mule offload is optional: reported at about ₹350 a bag per day."
+    ],
+    "packing": [
+      "Down or heavy padded jacket",
+      "Thermals (top and bottom), 2 sets",
+      "Fleece layer",
+      "Waterproof trek shoes",
+      "Microspikes and gaiters",
+      "Woollen cap, gloves, socks",
+      "Headlamp and spare batteries",
+      "Sunglasses (snow glare)",
+      "Trekking pole",
+      "Insulated water bottle",
+      "Sunscreen and lip balm",
+      "Cash from Dehradun",
+      "ID proof",
+      "Personal medicines"
+    ],
+    "safety": [
+      "Tell the guide at once about headache, nausea or breathlessness that doesn't ease. Going down is the fix.",
+      "Never walk off the trail alone, especially after dark or in fresh snow.",
+      "A hospital is far: the health centre at Purola is reported to be about 3 hours by road from Sankri. Ambulance: 108.",
+      "Get travel insurance that covers trekking at this height.",
+      "Camp only at the designated sites. Carry all waste back."
+    ]
+  },
+  "reels": [],
+  "sources": [
+    { "title": "12617 timetable (IndiaRailInfo)", "url": "https://indiarailinfo.com/train/timetable/mangala-lakshadweep-sf-express-12617/1054/52/748" },
+    { "title": "12618 timetable (IndiaRailInfo)", "url": "https://indiarailinfo.com/train/timetable/mangala-lakshadweep-express-12618/1055/748/52" },
+    { "title": "Mussoorie Express (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mussoorie_Express" },
+    { "title": "Dehradun Shatabdi 12018", "url": "https://www.ixigo.com/trains/12018" },
+    { "title": "Permit and forest fee", "url": "https://kedarkanthatrek.in/kedarkantha-trek-permit-forest-fee/" },
+    { "title": "Dehradun to Sankri transport", "url": "https://thenorthindiaplanner.com/blog/dehradun-to-sankri-taxi-fares-shared-cab-route-guide" },
+    { "title": "Emergency exits and nearest hospital", "url": "https://kedarkanthatrek.in/emergency-exists-on-kedarkantha-trek/" }
+  ]
+}

@@ -120,10 +120,11 @@ export const Trip = z.object({
    *  himal: dawn over Machhapuchhre's fishtail peak, Phewa Lake and a stupa with prayer flags (Nepal).
    *  dal: a winter evening on Dal Lake, a shikara and houseboats, the Gulmarg gondola on the snow slopes (Kashmir).
    *  nilgiri: a misty morning in the Nilgiris, cars climbing the Coonoor ghat and Emerald Lake with pedal swans (Ooty).
-   *  andaman: sunset in Thailand, Wat Arun lit across the river, Krabi's karsts and a longtail boat (Thailand). */
+   *  andaman: sunset in Thailand, Wat Arun lit across the river, Krabi's karsts and a longtail boat (Thailand).
+   *  summit: before dawn on Kedarkantha, headlamps climbing to the summit flag above lit tents (Kedarkantha). */
   /** Outside India: listed under the "Abroad" filter. */
   abroad: z.boolean().default(false),
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman"]),
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

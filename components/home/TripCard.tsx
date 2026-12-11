@@ -29,7 +29,7 @@ export function PosterCard({ trip }: { trip: Trip }) {
         <span className="absolute inset-x-0 top-0 -z-10 h-[40%]" style={look.fade} aria-hidden="true" />
         {/* sized from the card's own width, so a long name never breaks mid-word */}
         <h3 className="px-[7cqw] pt-[7cqw]">
-          <Ml className={`font-poster-ml block ${s.lead.nameMl.length >= 10 ? "text-[clamp(0.95rem,11cqw,1.9rem)]" : "text-[clamp(1.1rem,13.5cqw,2.3rem)]"}`}>{s.lead.nameMl}</Ml>
+          <Ml className={`font-poster-ml block ${s.lead.nameMl.length >= 9 ? "text-[clamp(0.95rem,11cqw,1.9rem)]" : "text-[clamp(1.1rem,13.5cqw,2.3rem)]"}`}>{s.lead.nameMl}</Ml>
           <span className="font-poster block text-[clamp(0.9rem,8.4cqw,1.4rem)]">
             {s.lead.name}
             {s.lead.more && <span className="opacity-85"> {s.lead.more}</span>}

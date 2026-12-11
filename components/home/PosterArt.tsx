@@ -5,6 +5,7 @@ import { Homestay } from "@/components/scenery/Homestay";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { cloudPath, rnd } from "@/components/scenery/shapes";
 import { Stupa } from "@/components/scenery/Stupa";
+import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
 import type { Trip } from "@/lib/schema";
 
 /**
@@ -271,4 +272,24 @@ const andaman: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman };
+/* Kedarkantha: headlamps zigzagging up to the summit flag before dawn, two tents lit at camp. */
+const summit: ReactNode = (
+  <>
+    <Stars seed={269} />
+    <Orb cx={294} cy={176} r={20} core="#fff6d8" halo="#9fb2ee" />
+    <path d="M-10,318 L48,252 L96,300 L150,268 L262,272 L310,238 L370,296 V460 H-10Z" fill="#4a5c9e" />
+    <path d="M48,252 l18,21 l-11,-4 l-7,8 l-8,-10 l-8,5Z M310,238 l20,20 l-12,-3 l-8,8 l-8,-10 l-8,5Z" fill="#dbe4fb" />
+    <path d="M10,420 L100,318 L124,302 L180,190 L246,288 L268,304 L356,420Z" fill="#eef3fc" />
+    <path d="M180,190 L246,288 L268,304 L356,420 H262 L214,320 L228,304Z" fill="#c3d0ec" />
+    <Headlamps d="M130,414 L228,372 L144,338 L216,298 L160,268 L196,236 L180,196" gap={26} size={5.5} animate={false} />
+    <SummitFlag transform="translate(180 191) scale(0.8)" still />
+    {[16, 44, 74, 292, 320, 348].map((x, i) => (
+      <Deodar key={x} x={x} y={404 + (i % 3) * 6} h={66 + (i % 2) * 20} fill="#1b2a5c" snow />
+    ))}
+    <path d="M-10,402 C80,388 190,420 370,396 V460 H-10Z" fill="#dfe8f8" />
+    <Tent transform="translate(128 426) scale(0.8)" still />
+    <Tent transform="translate(238 432) scale(0.62)" body="#e2452f" shade="#8f2418" still />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit };
