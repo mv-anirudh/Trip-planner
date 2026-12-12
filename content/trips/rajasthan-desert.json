@@ -210,6 +210,22 @@
   ],
   "moreDays": [
     {
+      "name": "Kuldhara",
+      "from": "About 20 km from Jaisalmer, 30–40 minutes by road",
+      "text": "An abandoned village of ruined sandstone houses, usually open about 8 AM–6 PM. Go early or late to miss the crowds. Sources disagree on the ticket price, so check at the gate."
+    },
+    {
+      "name": "Bada Bagh",
+      "from": "About 6–8 km from Jaisalmer",
+      "text": "Royal cenotaphs in golden sandstone, an easy hour on the spare day (Day 8). Sunrise and sunset are the best light. Most sources say 8 AM–6 PM, and the ticket price varies by source, so check at the gate. Take your shoes off before climbing inside a cenotaph."
+    },
+    {
+      "name": "Khuri dunes",
+      "from": "About 47–50 km from Jaisalmer, farther than Sam",
+      "text": "A quieter desert camp option: sources call Khuri less crowded than Sam, though reviews are mixed. Worth asking about if the Sam camps refuse a friends group."
+    },
+
+    {
       "name": "Bikaner",
       "from": "Board 16311 there on Tuesday",
       "text": "The home train also leaves Bikaner at 19:25 on Tuesday. If you want to see Bikaner, skip the rest day in Jodhpur and board there."
@@ -288,6 +304,9 @@
     { "title": "Shri Tanot Mata Temple Trust (border pass)", "url": "https://shritanotmatamandirtrust.com" },
     { "title": "Online pass now mandatory for the border visit (Lokmat Times / IANS)", "url": "https://www.lokmattimes.com/national/online-pass-now-mandatory-for-india-pak-border-visit-near-tanot-mata-temple/" },
     { "title": "16312 timetable (ixigo)", "url": "https://ixigo.com/trains/16312" },
-    { "title": "16312 timetable (ConfirmTkt)", "url": "https://www.confirmtkt.com/train-schedule/16312" }
+    { "title": "16312 timetable (ConfirmTkt)", "url": "https://www.confirmtkt.com/train-schedule/16312" },
+    { "title": "Kuldhara (Holidify)", "url": "https://www.holidify.com/places/jaisalmer/kuldhara-village-sightseeing-2149.html" },
+    { "title": "Bada Bagh (Incredible India)", "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaisalmer/bada-bagh" },
+    { "title": "Khuri Sand Dunes (Trawell)", "url": "https://trawell.in/rajasthan/jaisalmer/khuri-sand-dunes" }
   ]
 }
