@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -99,8 +99,23 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.ground, fill: "#dfe8f8" },
     ];
   };
-  const layers: { d: string; fill: string; stroke?: string; width?: number }[] =
-    trip.scene === "summit"
+  const desert = () => {
+    // the fort and the sun stand to the right, clear of the title
+    const k = desertShapes(630), f = fortShapes();
+    const fort = "translate(950 506) scale(0.8)";
+    return [
+      { d: "M860,350 a90,90 0 1 0 180,0 a90,90 0 1 0 -180,0Z", fill: "#ffdc85" },
+      { d: k.far, fill: "#e0705c" },
+      { d: f.hill, fill: "#6a2330", t: fort }, { d: f.palace, fill: "#8c3338", t: fort }, { d: f.palaceShade, fill: "#6c2530", t: fort },
+      { d: f.domes, fill: "#8c3338", t: fort }, { d: f.wall, fill: "#8c3338", t: fort }, { d: f.towers, fill: "#8c3338", t: fort }, { d: f.towerShade, fill: "#6c2530", t: fort },
+      { d: f.lampDots, fill: "#ffd43b", t: fort },
+      { d: k.mid, fill: "#b8503a" }, { d: k.crest, fill: "#8a3345" }, { d: k.near, fill: "#4a1d3a" },
+    ];
+  };
+  const layers: { d: string; fill: string; stroke?: string; width?: number; t?: string }[] =
+    trip.scene === "desert"
+      ? desert()
+      : trip.scene === "summit"
       ? summit()
       : trip.scene === "andaman"
       ? andaman()
@@ -135,10 +150,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           {/* Thailand draws its own setting sun */}
-          {trip.scene !== "andaman" && <circle cx={trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "summit" ? 120 : light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" ? "translate(0 110)" : undefined}>
+          {trip.scene !== "andaman" && trip.scene !== "desert" && <circle cx={trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "summit" ? 120 : light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
             {layers.map((l, i) => (
-              <path key={i} d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
+              <g key={i} transform={l.t}>
+                <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
+              </g>
             ))}
           </g>
         </svg>

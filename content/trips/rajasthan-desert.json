@@ -1,0 +1,293 @@
+{
+  "slug": "rajasthan-desert",
+  "shortSlugs": ["rajasthan", "jaisalmer"],
+  "status": "published",
+  "order": 11,
+  "title": "Rajasthan Desert",
+  "titleMl": "രാജസ്ഥാൻ, മരുഭൂമിയിലൂടെ",
+  "places": [{ "name": "Rajasthan", "nameMl": "രാജസ്ഥാൻ" }],
+  "titleSuffix": "desert by train",
+  "hook": "One weekly train from Kerala to Jodhpur, a living fort in Jaisalmer, a night in the Sam dunes and a drive to the Tanot border.",
+  "tagline": "13 days · from Kochi",
+  "shareText": "മരുഭൂമി കാണണോ? കൊച്ചിയിൽ നിന്ന് train-ൽ ജോധ്പൂർ, ജയ്സൽമീർ, Sam dunes, Tanot border. Full plan + budget.",
+  "scene": "desert",
+  "heroGradient": ["#2b1a5a", "#f4a259"],
+  "accent": "#ff7a3d",
+  "chips": [
+    { "icon": "days", "text": "13 days · 4 in the desert" },
+    { "icon": "transport", "text": "Weekly train from Kerala" },
+    { "icon": "budget", "text": "~₹12,600–23,100 / person" },
+    { "icon": "season", "text": "Dec: 26°C day, 12°C night" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "The Kerala train runs once a week",
+      "value": "16312 leaves Ernakulam Town on Saturday at 20:20 and reaches Jodhpur on Monday at 15:25, about 43 hours. The way home is weekly too: 16311 from Jodhpur on Tuesday night. Waitlists build up, so book the day the 60-day window opens.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "Tanot border pass",
+      "value": "Since 12 February 2026 an online pass is mandatory for the India–Pakistan border near Tanot. Every adult books their own on the Shri Tanot Mata Temple Trust website (shritanotmatamandirtrust.com, Online Border Pass Booking). Children under 12 can go in with a guardian. The pass is emailed to you: carry two printed copies and the original ID you applied with."
+    },
+    {
+      "icon": "border",
+      "label": "Fee and timings",
+      "value": "The trust page does not show a fee, so it is not in the budget. Check the fee and the viewpoint timings on the booking page. Temple aarti is 5:30–6:30 AM and 7–8 PM."
+    },
+    {
+      "icon": "transport",
+      "label": "Jodhpur ⇄ Jaisalmer",
+      "value": "Daily trains. 14810 leaves Jodhpur at 07:05 and reaches Jaisalmer at 12:40, about 5.5 hours. 14809 leaves Jaisalmer at 15:00 and reaches Jodhpur at 21:10."
+    },
+    {
+      "icon": "cold",
+      "label": "December weather",
+      "value": "Jaisalmer averages about 24–26°C by day and 11–12°C at night. The record December low is 6°C, and nights in the open desert can feel colder. Pack a jacket."
+    },
+    {
+      "icon": "route",
+      "label": "Distances",
+      "value": "Sam dunes are 40–45 km from Jaisalmer town. The Tanot–Longewala loop is about 280–300 km, 5–6 hours of driving, and parts of the Tanot–Longewala stretch have no mobile network."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Ernakulam", "nameMl": "എറണാകുളം", "lat": 9.9691, "lon": 76.2905 },
+      { "name": "Jodhpur", "nameMl": "ജോധ്പൂർ", "lat": 26.2389, "lon": 73.0243 },
+      { "name": "Jaisalmer", "nameMl": "ജയ്സൽമീർ", "lat": 26.9157, "lon": 70.9083 },
+      { "name": "Sam dunes", "nameMl": "സാം", "lat": 26.8318, "lon": 70.5075 },
+      { "name": "Tanot", "nameMl": "തനോട്ട്", "lat": 27.7294, "lon": 70.3842 },
+      { "name": "Longewala", "nameMl": "ലോംഗേവാല", "lat": 27.5208, "lon": 70.2623 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.29, 9.97], [76.27, 10.76], [75.78, 11.25], [74.84, 12.87], [73.96, 15.27], [73.11, 18.99], [72.84, 21.2], [72.58, 23.03], [72.43, 24.17], [72.78, 24.6], [73.28, 25.23], [73.33, 25.77], [73.0243, 26.2389]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[73.0243, 26.2389], [72.6, 26.62], [71.92, 26.92], [70.9083, 26.9157]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[70.9083, 26.9157], [70.7, 26.88], [70.5075, 26.8318]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[70.5075, 26.8318], [70.7, 26.88], [70.9083, 26.9157], [70.7, 27.2], [70.5, 27.5], [70.3842, 27.7294]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[70.3842, 27.7294], [70.3, 27.6], [70.2623, 27.5208]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "10 Dec 2026",
+  "days": [
+    {
+      "day": "1–3",
+      "title": "Kerala → Jodhpur by train",
+      "steps": [
+        { "time": "Day 1, Saturday 20:20", "text": "Board 16312 at Ernakulam Town. It runs via the Konkan line and Ahmedabad." },
+        { "time": "Day 3, Monday 15:25", "text": "Reach Jodhpur, about 43 hours later. Check in, rest, and walk the old blue-city lanes in the evening." }
+      ],
+      "tips": ["Carry food, water and a power bank for two nights on the train."],
+      "warnings": [],
+      "night": { "name": "Jodhpur", "nameMl": "ജോധ്പൂർ" }
+    },
+    {
+      "day": 4,
+      "title": "Jodhpur · Mehrangarh Fort",
+      "steps": [
+        { "time": "9 AM–5 PM", "text": "Mehrangarh Fort is open daily. The ticket is about ₹100 for Indian adults, and the camera is about ₹100 more." },
+        { "time": "Afternoon", "text": "The blue lanes below the fort and the old market." }
+      ],
+      "tips": ["Go in the first hour, before it gets crowded."],
+      "warnings": [],
+      "night": { "name": "Jodhpur", "nameMl": "ജോധ്പൂർ" }
+    },
+    {
+      "day": 5,
+      "title": "Train to Jaisalmer · the living fort",
+      "steps": [
+        { "time": "07:05", "text": "14810 from Jodhpur. It runs daily and takes about 5.5 hours." },
+        { "time": "12:40", "text": "Reach Jaisalmer." },
+        { "time": "Afternoon", "text": "Jaisalmer Fort, built in 1156 and a UNESCO site since 2013. Several thousand people still live inside (estimates range from about 3,000 to 4,000), so the lanes are full of homes, shops and temples." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Jaisalmer", "nameMl": "ജയ്സൽമീർ" }
+    },
+    {
+      "day": 6,
+      "title": "Sam sand dunes · desert camp",
+      "steps": [
+        { "text": "Sam is about 40–45 km from Jaisalmer town. Many camps arrange pickup, so ask when you book." },
+        { "time": "Sunset", "text": "On the dunes, with a camel ride. A one-hour ride is listed at about ₹400 per person." },
+        { "time": "Night", "text": "Stay in a desert camp. Budget camps usually include a Rajasthani dinner." }
+      ],
+      "tips": [],
+      "warnings": ["Friends group? Ask before you pay. A Patrika report last season said about 90% of resorts near the Sam dunes gave tents only to families and couples."],
+      "night": { "name": "Sam desert camp", "nameMl": "സാം ക്യാമ്പ്" }
+    },
+    {
+      "day": 7,
+      "title": "Tanot · border viewpoint · Longewala",
+      "steps": [
+        { "time": "Early", "text": "Hire a car for the day. The loop is Jaisalmer → Tanot Mata Temple (about 120 km) → border viewpoint (with your pass) → Longewala War Memorial (about 40–50 km) → Jaisalmer (about 124 km)." },
+        { "text": "The full loop is about 280–300 km, or 5–6 hours of driving." }
+      ],
+      "tips": ["Carry both pass printouts, your original ID, water and snacks. Download offline maps: parts of the Tanot–Longewala stretch have no mobile network."],
+      "warnings": ["A check-post between Longewala and Tanot asks for ID again. Follow BSF and police instructions, and don't take photos where you're told not to."],
+      "night": { "name": "Jaisalmer", "nameMl": "ജയ്സൽമീർ" }
+    },
+    {
+      "day": 8,
+      "title": "Spare day in Jaisalmer",
+      "steps": [
+        { "text": "The train home leaves only once a week, so the plan carries a free day here. Rest, or go back to the fort lanes." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Jaisalmer", "nameMl": "ജയ്സൽമീർ" }
+    },
+    {
+      "day": 9,
+      "title": "Jaisalmer → Jodhpur",
+      "steps": [
+        { "time": "15:00", "text": "14809 to Jodhpur, reaching it at 21:10." },
+        { "text": "Rest in Jodhpur." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Jodhpur", "nameMl": "ജോധ്പൂർ" }
+    },
+    {
+      "day": 10,
+      "title": "Rest day in Jodhpur",
+      "steps": [{ "text": "Rest before the long ride home." }],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Jodhpur", "nameMl": "ജോധ്പൂർ" }
+    },
+    {
+      "day": "11–13",
+      "title": "Jodhpur → Kerala by the weekly train",
+      "steps": [
+        { "time": "Day 11, Tuesday night", "text": "Board 16311 at Jodhpur. Sites list 23:30 or 23:45, so check IRCTC." },
+        { "time": "Day 13, Thursday", "text": "Reach Ernakulam Town." }
+      ],
+      "tips": ["Want to see Bikaner? 16311 also leaves Bikaner on Tuesday at 19:25. Board it there instead."],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Bikaner",
+      "from": "Board 16311 there on Tuesday",
+      "text": "The home train also leaves Bikaner at 19:25 on Tuesday. If you want to see Bikaner, skip the rest day in Jodhpur and board there."
+    },
+    {
+      "name": "Ahmedabad",
+      "from": "On the Konkan line home",
+      "text": "Several weekly trains run from Ahmedabad to Ernakulam. Match the running day on IRCTC before you plan this."
+    },
+    {
+      "name": "Fly back",
+      "from": "If you are short on leave",
+      "text": "Flying home from Jodhpur or Jaisalmer saves the two-day train ride. Check fares when you book."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "4 friends, sleeper trains, budget rooms (2 per room), 1 night in a Sam desert camp",
+    "items": [
+      { "label": "Train Ernakulam Town → Jodhpur", "detail": "16312, sleeper", "basis": "perPerson", "min": 855, "max": 855 },
+      { "label": "Train Jodhpur → Jaisalmer", "detail": "14810, sleeper", "basis": "perPerson", "min": 205, "max": 205 },
+      { "label": "Train Jaisalmer → Jodhpur", "detail": "14809, sleeper", "basis": "perPerson", "min": 205, "max": 205 },
+      { "label": "Train Jodhpur → Ernakulam Town", "detail": "16311, sleeper", "basis": "perPerson", "min": 930, "max": 930 },
+      { "label": "Rooms, 7 nights", "detail": "Jodhpur and Jaisalmer, budget room ₹800–2,000 a night, 2 sharing", "basis": "perVehicle", "capacity": 2, "unit": "room", "min": 5600, "max": 14000, "estimate": true },
+      { "label": "Sam desert camp, 1 night", "detail": "Budget camp, dinner usually included", "basis": "perPerson", "min": 800, "max": 1500, "estimate": true },
+      { "label": "Camel ride", "detail": "About 1 hour", "basis": "perPerson", "min": 400, "max": 1000, "estimate": true },
+      { "label": "Jaisalmer ⇄ Sam transport", "detail": "Shared car or camp pickup", "basis": "perPerson", "min": 250, "max": 500, "estimate": true },
+      { "label": "Tanot–Longewala day car", "detail": "₹2,700–4,000 per car, 4 seats", "basis": "perVehicle", "capacity": 4, "unit": "vehicle", "min": 2700, "max": 4000, "estimate": true },
+      { "label": "Mehrangarh ticket (+ camera)", "detail": "Indian adult", "basis": "perPerson", "min": 100, "max": 200 },
+      { "label": "Food", "detail": "About 11 days including train days, ₹400–700 a day", "basis": "perPerson", "min": 4400, "max": 7700, "estimate": true },
+      { "label": "Autos, water, small extras", "basis": "perPerson", "min": 1000, "max": 2000, "estimate": true }
+    ],
+    "midRange": null,
+    "notes": [
+      "Train fares are base fares listed on ixigo and ConfirmTkt. Travelling 3AC instead of sleeper adds about ₹3,500 per person (long-distance 3A is about ₹2,250–2,350 each way).",
+      "Room, camp and camel prices come from current listings and change with dates. December and New Year cost more.",
+      "The border pass fee is not shown on the trust site, so it is not included."
+    ],
+    "lastChecked": "10 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "16312 out on Saturday and 16311 back on Tuesday, the day the 60-day window opens. Or try Tatkal the day before (AC from 10 AM, sleeper from 11 AM).",
+      "14810 and 14809 for Jodhpur ⇄ Jaisalmer.",
+      "A Tanot border pass for each adult.",
+      "A desert camp: ask about its group policy first.",
+      "Mehrangarh tickets online."
+    ],
+    "money": [
+      "Cash for the border road.",
+      "Extra for the room prices that jump around New Year."
+    ],
+    "packing": [
+      "Jacket for 12°C nights",
+      "Sunglasses and sunscreen",
+      "2 printouts of each border pass",
+      "Original ID (the same as on the pass)",
+      "Offline maps",
+      "Water and snacks for the border day",
+      "Power bank",
+      "Personal medicines"
+    ],
+    "safety": [
+      "Near the border, follow BSF and police instructions, and don't take photos where you're told not to.",
+      "Dates can shift. Re-check the train timings and the border pass page a few days before you travel.",
+      "Parts of the Tanot–Longewala road have no mobile network. Tell someone your plan and download offline maps."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/rajasthan-desert.pdf",
+  "sources": [
+    { "title": "Shri Tanot Mata Temple Trust (border pass)", "url": "https://shritanotmatamandirtrust.com" },
+    { "title": "Online pass now mandatory for the border visit (Lokmat Times / IANS)", "url": "https://www.lokmattimes.com/national/online-pass-now-mandatory-for-india-pak-border-visit-near-tanot-mata-temple/" },
+    { "title": "16312 timetable (ixigo)", "url": "https://ixigo.com/trains/16312" },
+    { "title": "16312 timetable (ConfirmTkt)", "url": "https://www.confirmtkt.com/train-schedule/16312" }
+  ]
+}

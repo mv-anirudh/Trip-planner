@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
+import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { Homestay } from "@/components/scenery/Homestay";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
@@ -292,4 +293,25 @@ const summit: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit };
+/* Rajasthan: Jaisalmer Fort against the setting sun, a camel caravan on the dune crest, a camp with its fire. */
+const desert: ReactNode = (
+  <>
+    <Stars seed={331} n={14} />
+    <g className="poster-sun">
+      <SunsetSun cx={180} cy={252} r={62} animate={false} />
+    </g>
+    <path d="M-10,332 C60,314 120,328 200,320 S320,308 370,324 V460 H-10Z" fill="#e0705c" />
+    <JaisalmerFort transform="translate(180 372) scale(0.5)" animate={false} />
+    <path d="M-10,360 C80,344 160,364 250,352 S340,346 370,358 V460 H-10Z" fill="#b8503a" />
+    <path d="M-10,398 C90,386 200,402 370,388 V460 H-10Z" fill="#8a3345" />
+    <Camel transform="translate(108 398) scale(0.34)" still />
+    <Camel transform="translate(158 400) scale(0.32)" turban="#ffd43b" still />
+    <Camel transform="translate(204 401) scale(0.3)" still />
+    <path d="M-10,430 C100,416 220,438 370,422 V460 H-10Z" fill="#4a1d3a" />
+    <CampHut transform="translate(78 446) scale(0.5)" />
+    <Campfire transform="translate(190 444) scale(0.5)" still />
+    <Khejri transform="translate(300 440) scale(0.5)" />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert };

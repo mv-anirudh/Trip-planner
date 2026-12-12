@@ -267,6 +267,18 @@
 @keyframes kk-headlamps {
   to { stroke-dashoffset: calc(var(--gap) * -1); }
 }
+/* Rajasthan: a camel caravan crosses the dune crest and fades out at the edge; the fire flickers */
+@keyframes kk-caravan {
+  from { transform: translateX(-900px); }
+  to { transform: translateX(900px); }
+}
+@keyframes kk-plod {
+  to { transform: translateY(-2.5px) rotate(0.8deg); }
+}
+@keyframes kk-flame {
+  0% { transform: scale(1, 0.88); }
+  100% { transform: scale(0.94, 1.14); }
+}
 @keyframes kk-glint {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.8; }
@@ -336,7 +348,10 @@
   .js .ribbon { animation: kk-ribbon 0.7s ease-in-out infinite alternate; }
   .js .flight { animation: kk-flight 24s linear -9s infinite; }
   .js .headlamps { animation: kk-headlamps 3.6s linear infinite; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps) { animation-play-state: paused; }
+  .js .caravan { animation: kk-caravan 70s linear -34s infinite, kk-ghat-fade 70s linear -34s infinite; }
+  .js .plod { animation: kk-plod 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--p, 0) * -0.3s); transform-box: fill-box; transform-origin: center; }
+  .js .flame { animation: kk-flame 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -479,11 +494,15 @@
   .andaman-lift { transform: translateY(-72px); }
   /* the same for Kedarkantha's tents */
   .summit-lift { transform: translateY(-72px); }
+  /* and for Rajasthan's camp */
+  .desert-lift { transform: translateY(-72px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
   .summit-aside { transform: translateX(230px); }
   .summit-moon { translate: 19% 0; }
+  /* Rajasthan: the sun, the fort and the camp stand to the right too */
+  .desert-aside { transform: translateX(230px); }
 }
 /* without motion the plane rests in the sky, part way across */
 :is(.flight, .flight-still) { transform: translate(800px, 154px) rotate(-8deg); }
