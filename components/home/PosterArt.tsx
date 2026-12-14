@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
+import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { Homestay } from "@/components/scenery/Homestay";
@@ -314,4 +315,23 @@ const desert: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert };
+/* Bhutan: the sun behind Tiger's Nest on its cliff, pilgrims on the trail, a rope of prayer flags, pines and mist. */
+const bhutan: ReactNode = (
+  <>
+    <Orb cx={96} cy={222} r={26} core="#fff0c2" halo="#ffc982" />
+    <path d="M-10,322 L40,262 L92,312 L150,258 L214,310 L282,250 L330,300 L370,268 V460 H-10Z" fill="#7b83bb" />
+    <path d="M40,262 l16,19 l-10,-3 l-6,7 l-8,-9 l-8,4Z M150,258 l16,19 l-10,-3 l-6,7 l-8,-9 l-8,4Z M282,250 l16,19 l-10,-3 l-6,7 l-8,-9 l-8,4Z" fill="#fbe3d6" />
+    <path d="M118,460 L118,404 L140,372 L146,330 L204,330 L202,276 L208,238 L224,222 L252,230 L276,262 L304,310 L338,360 L370,408 V460Z" fill="#54486e" />
+    <path d="M252,230 L276,262 L304,310 L338,360 L370,408 V460 H262 L252,372 L238,318 L240,262Z" fill="#3c3355" />
+    <TigersNest transform="translate(204 330) scale(0.5)" still />
+    <Pilgrims d="M130,408 L146,392 L134,378 L152,366 L146,352 L158,342" gap={17} size={4.2} animate={false} />
+    <FlagLine from={[236, 226]} to={[322, 366]} sag={12} n={8} still />
+    <path d="M-10,404 C60,390 130,410 200,402 S320,392 370,404 V460 H-10Z" opacity="0.5" fill="#fff" />
+    {[14, 44, 74, 300, 330, 352].map((x, i) => (
+      <Deodar key={x} x={x} y={420 + (i % 3) * 6} h={58 + (i % 2) * 18} fill="#245f5a" />
+    ))}
+    <path d="M-10,424 C90,410 200,436 370,418 V460 H-10Z" fill="#123c40" />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan };

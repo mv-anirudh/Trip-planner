@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes, bhutanShapes, nestShapes } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -112,8 +112,25 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.mid, fill: "#b8503a" }, { d: k.crest, fill: "#8a3345" }, { d: k.near, fill: "#4a1d3a" },
     ];
   };
+  const bhutan = () => {
+    // drawn in the hero's space; the cliff stands to the right, clear of the title
+    const k = bhutanShapes(630), n = nestShapes();
+    const cliff = "translate(300 0)", nest = "translate(820 334)";
+    return [
+      { d: k.far.d, fill: "#7b83bb" }, ...k.far.caps.map((d) => ({ d, fill: "#fbe3d6" })),
+      { d: k.cliff, fill: "#54486e", t: cliff }, { d: k.cliffShade, fill: "#3c3355", t: cliff },
+      { d: n.ledge, fill: "#5c4a66", t: nest }, { d: n.walls, fill: "#f6eadb", t: nest }, { d: n.bands, fill: "#9c2f2a", t: nest },
+      { d: n.roofs, fill: "#f0b93a", t: nest }, { d: n.roofShade, fill: "#c98a1c", t: nest },
+      { d: n.finials, fill: "none", stroke: "#f0b93a", width: 3, t: nest }, { d: n.windows, fill: "#ffd43b", t: nest },
+      { d: k.trail, fill: "none", stroke: "#e9d3b0", width: 4, t: cliff },
+      { d: k.hills.ridge, fill: "#245f5a" }, ...k.hills.trees.map((t) => ({ d: t.d, fill: "#245f5a" })),
+      { d: k.near, fill: "#123c40" },
+    ];
+  };
   const layers: { d: string; fill: string; stroke?: string; width?: number; t?: string }[] =
-    trip.scene === "desert"
+    trip.scene === "bhutan"
+      ? bhutan()
+      : trip.scene === "desert"
       ? desert()
       : trip.scene === "summit"
       ? summit()
@@ -150,8 +167,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           {/* Thailand draws its own setting sun */}
-          {trip.scene !== "andaman" && trip.scene !== "desert" && <circle cx={trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "summit" ? 120 : light ? 170 : 380} r={light ? 46 : 84} fill={light ? "#f3f6ff" : "#fff3b0"} />}
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
+          {trip.scene !== "andaman" && trip.scene !== "desert" && <circle cx={trip.scene === "bhutan" ? 780 : trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "bhutan" ? 300 : trip.scene === "summit" ? 120 : light ? 170 : 380} r={trip.scene === "bhutan" ? 64 : light ? 46 : 84} fill={trip.scene === "bhutan" ? "#ffe3a3" : light ? "#f3f6ff" : "#fff3b0"} />}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" || trip.scene === "bhutan" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
             {layers.map((l, i) => (
               <g key={i} transform={l.t}>
                 <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />

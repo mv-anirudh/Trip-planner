@@ -1,0 +1,289 @@
+{
+  "slug": "bhutan-by-train",
+  "shortSlugs": ["bhutan", "tigers-nest"],
+  "status": "published",
+  "order": 12,
+  "title": "Bhutan by Train",
+  "titleMl": "ഭൂട്ടാൻ, ട്രെയിനിൽ",
+  "places": [{ "name": "Bhutan", "nameMl": "ഭൂട്ടാൻ" }],
+  "titleSuffix": "by train",
+  "hook": "No passport needed: your Voter ID works. A train from Ernakulam to NJP, a road into Bhutan, and a 4–5 hour climb to Tiger's Nest.",
+  "tagline": "11 days · from Kochi",
+  "shareText": "Passport ഇല്ലേ? Voter ID മതി, Bhutan പോകാം! എറണാകുളത്ത് നിന്ന് train-ൽ Thimphu, Paro, Tiger's Nest. Full plan + budget.",
+  "abroad": true,
+  "scene": "bhutan",
+  "heroGradient": ["#27407a", "#f6b17a"],
+  "accent": "#f0a22e",
+  "chips": [
+    { "icon": "days", "text": "11 days · 5 in Bhutan" },
+    { "icon": "transport", "text": "Vivek Express from Kerala" },
+    { "icon": "budget", "text": "~₹25,600–38,900 / person" },
+    { "icon": "altitude", "text": "Tiger's Nest 3,120 m" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Voter ID is enough",
+      "value": "Indians need no visa, only a free entry permit. Carry a valid Indian passport (at least 6 months' validity) or your original Voter ID. Aadhaar, PAN and a driving licence are not accepted.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "Entry permit",
+      "value": "Get it at the Regional Immigration Office in Phuentsholing, and meet your guide there. Queues can be long: in May 2026 more than 2,000 tourists arrived in one day and permits were delayed. Apply online in advance (immi.gov.bt) or through your operator, and reach the office early."
+    },
+    {
+      "icon": "route",
+      "label": "What the permit covers",
+      "value": "The standard permit covers Thimphu and Paro. Punakha, Haa and places further east need a separate route permit."
+    },
+    {
+      "icon": "border",
+      "label": "A licensed guide is mandatory",
+      "value": "Beyond the border towns you must travel with a licensed Bhutanese guide. Book the guide and the vehicle through a licensed operator before you reach the border, and ask for an itemised quote."
+    },
+    {
+      "icon": "border",
+      "label": "SDF (₹1,200 a night)",
+      "value": "Every adult pays the Sustainable Development Fee: ₹1,200 a night (₹600 for ages 6–11, free under 6), in rupees or ngultrum. Sources disagree on how long the ₹1,200 rate lasts, so check the Department of Tourism before you book. Reports of a waiver for visits of up to 24 hours to Phuentsholing do not fit this plan, which sleeps there, so the budget counts 4 nights."
+    },
+    {
+      "icon": "transport",
+      "label": "The train",
+      "value": "22503 Vivek Express leaves Ernakulam Town (North), not Ernakulam Junction, around 11:40–11:50 PM and reaches NJP about 11:45 PM two days later (about 48 hours, 2,860 km). You land near midnight, so book a room near NJP or Siliguri. The way back is 22504 at 3:45 PM from NJP, about 47 hours to Ernakulam Town. Sources disagree on which days it runs, so check IRCTC."
+    },
+    {
+      "icon": "altitude",
+      "label": "Altitude",
+      "value": "Paro is at about 2,200 m. Tiger's Nest is at about 3,120 m, around 900 m above the valley. The climb is steady and the air is thin: go slow, drink water, and turn back if you feel dizzy or breathless."
+    },
+    {
+      "icon": "season",
+      "label": "Money",
+      "value": "The ngultrum (Nu) is pegged 1:1 to the rupee, and Indian rupees are accepted. Many shops and hotels take RuPay debit cards."
+    },
+    {
+      "icon": "trick",
+      "label": "How long it really is",
+      "value": "Two nights on the train each way plus 5 days in Bhutan: about 10 days door to door by the clock, or 11 calendar days from the evening you leave."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Ernakulam", "nameMl": "എറണാകുളം", "lat": 9.9691, "lon": 76.2905 },
+      { "name": "New Jalpaiguri", "nameMl": "ന്യൂ ജൽപായ്ഗുഡി", "lat": 26.6806, "lon": 88.4358 },
+      { "name": "Phuentsholing", "nameMl": "ഫുന്റ്ഷോലിങ്", "lat": 26.8590, "lon": 89.3840 },
+      { "name": "Thimphu", "nameMl": "തിംപു", "lat": 27.4728, "lon": 89.6393 },
+      { "name": "Paro", "nameMl": "പാരോ", "lat": 27.4305, "lon": 89.4134 },
+      { "name": "Tiger's Nest", "nameMl": "ടൈഗേഴ്സ് നെസ്റ്റ്", "lat": 27.4917, "lon": 89.3636 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.29, 9.97], [76.65, 10.78], [76.97, 11.0], [77.72, 11.34], [79.14, 12.97], [79.51, 13.64], [80.62, 16.52], [83.29, 17.72], [85.84, 20.24], [87.32, 22.34], [88.14, 25.0], [88.4358, 26.6806]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[88.4358, 26.6806], [88.8, 26.62], [89.1, 26.7], [89.35, 26.72], [89.384, 26.859]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[89.384, 26.859], [89.45, 27.1], [89.55, 27.3], [89.6393, 27.4728]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[89.6393, 27.4728], [89.5, 27.45], [89.4134, 27.4305]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "walk", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[89.4134, 27.4305], [89.39, 27.46], [89.3636, 27.4917]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "14 Dec 2026",
+  "days": [
+    {
+      "day": "1–3",
+      "title": "Ernakulam → NJP by Vivek Express",
+      "steps": [
+        { "time": "Day 1, about 11:40 PM", "text": "Board 22503 at Ernakulam Town (North), not Ernakulam Junction. Classes are Sleeper, 3AC and 2AC." },
+        { "time": "Day 3, about 11:45 PM", "text": "Reach NJP, about 48 hours and 2,860 km later. You arrive close to midnight, so sleep in a room near NJP or Siliguri." }
+      ],
+      "tips": ["Book on IRCTC as soon as your dates are fixed. Long-distance trains fill up fast around Christmas and New Year."],
+      "warnings": [],
+      "night": { "name": "NJP / Siliguri", "nameMl": "എൻജെപി / സിലിഗുഡി" }
+    },
+    {
+      "day": 4,
+      "title": "NJP → Jaigaon → Phuentsholing · entry permit",
+      "steps": [
+        { "time": "Morning", "text": "Drive from NJP to the Bhutan Gate at Jaigaon: about 155 km, 4–5 hours. Taxis start from about ₹5,200 per car, and buses also run from Siliguri to Phuentsholing." },
+        { "text": "Walk through the Bhutan Gate: Jaigaon (India) on one side, Phuentsholing (Bhutan) on the other." },
+        { "text": "Get your entry permit at the Regional Immigration Office in Phuentsholing, and meet your guide here." }
+      ],
+      "tips": ["Apply for the permit online in advance (immi.gov.bt), or through your operator, and reach the office early."],
+      "warnings": ["Queues at Phuentsholing can be long. In May 2026 more than 2,000 tourists arrived in one day and permits were delayed."],
+      "night": { "name": "Phuentsholing", "nameMl": "ഫുന്റ്ഷോലിങ്" }
+    },
+    {
+      "day": 5,
+      "title": "Phuentsholing → Thimphu",
+      "steps": [
+        { "text": "Drive up into the hills to the capital, Thimphu." },
+        { "text": "There are no traffic lights in Thimphu: watch the white-gloved police direct traffic by hand from their booths." },
+        { "text": "Buddha Dordenma: the 54 m (177 ft) bronze Buddha on Kuensel Phodrang hill, looking over the city. The ticket is about Nu 300." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Thimphu", "nameMl": "തിംപു" }
+    },
+    {
+      "day": 6,
+      "title": "Thimphu → Paro",
+      "steps": [
+        { "text": "Drive to Paro, about 1.5 hours. Paro is at about 2,200 m." },
+        { "text": "Keep the evening easy around Paro town, and sleep early for the hike." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Paro", "nameMl": "പാരോ" }
+    },
+    {
+      "day": 7,
+      "title": "Tiger's Nest (Paro Taktsang)",
+      "steps": [
+        { "text": "The monastery clings to a cliff about 900 m above the Paro valley, at about 3,120 m. Legend says Guru Rinpoche flew here on the back of a tigress, which gave it the name." },
+        { "time": "Start by 8 AM", "text": "The hike is about 6.4 km round trip and takes 4–5 hours. Carry water." },
+        { "time": "9 AM–12 PM, 2–5 PM", "text": "Listed temple timings." },
+        { "text": "Ticket: sources list Nu 1,000–2,000 for non-Bhutanese visitors. Confirm the current Indian rate at the counter." }
+      ],
+      "tips": ["Ask before taking photos inside, and follow your guide's instructions at the monastery."],
+      "warnings": ["The climb is steady and the air is thin. Go slow, rest often, and turn back if you feel dizzy or breathless."],
+      "night": { "name": "Paro", "nameMl": "പാരോ" }
+    },
+    {
+      "day": 8,
+      "title": "Paro → Phuentsholing → back to India",
+      "steps": [
+        { "text": "A long drive back down to Phuentsholing via Thimphu." },
+        { "text": "Cross back through the gate to Jaigaon. Staying on the Indian side means no SDF for that night." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Jaigaon", "nameMl": "ജയ്ഗാവ്" }
+    },
+    {
+      "day": "9–11",
+      "title": "Jaigaon → NJP → home",
+      "steps": [
+        { "time": "Day 9, morning", "text": "Road trip back to NJP, 4–5 hours." },
+        { "time": "Day 9, 3:45 PM", "text": "22504 Vivek Express leaves NJP." },
+        { "time": "Day 11", "text": "Reach Ernakulam Town after about 47 hours." }
+      ],
+      "tips": ["Train snacks for two days, and a power bank."],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Punakha",
+      "from": "Beyond Thimphu, needs a separate route permit",
+      "text": "The standard permit covers only Thimphu and Paro. If you add days, ask your operator to apply for a route permit for Punakha before you cross the border."
+    },
+    {
+      "name": "Haa",
+      "from": "Beyond Paro, needs a separate route permit",
+      "text": "Haa is also outside the standard permit. Your operator can apply for the route permit, and each extra night adds ₹1,200 of SDF."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "4 friends sharing one vehicle and two rooms, budget hotels, December 2026",
+    "items": [
+      { "label": "Train, both ways", "detail": "Vivek Express, Sleeper (low) to 3AC (high)", "basis": "perPerson", "min": 1900, "max": 5100 },
+      { "label": "NJP ⇄ Phuentsholing taxi", "detail": "From ₹5,200 per car each way, 4 seats", "basis": "perVehicle", "capacity": 4, "unit": "vehicle", "min": 10400, "max": 14000, "estimate": true },
+      { "label": "SDF", "detail": "4 nights in Bhutan × ₹1,200", "basis": "perPerson", "min": 4800, "max": 4800 },
+      { "label": "Stays, 6 nights", "detail": "Budget hotels, ₹2,000–3,000 a room a night, 2 sharing. The 2 India-side nights are assumed similar to Bhutan's budget rates", "basis": "perVehicle", "capacity": 2, "unit": "room", "min": 12000, "max": 18000, "estimate": true },
+      { "label": "Licensed guide, 4 days", "detail": "Rates vary by operator: get an itemised quote", "basis": "perGroup", "min": 8000, "max": 12000, "estimate": true },
+      { "label": "Vehicle in Bhutan, 4 days", "detail": "Taxi hire ₹2,500–4,000 a day, 4 seats", "basis": "perVehicle", "capacity": 4, "unit": "vehicle", "min": 10000, "max": 16000, "estimate": true },
+      { "label": "Food", "detail": "About 9 days including the trains, ₹500–800 a day", "basis": "perPerson", "min": 4500, "max": 7200, "estimate": true },
+      { "label": "Entry tickets", "detail": "Tiger's Nest (Nu 1,000–2,000) and Buddha Dordenma (Nu 300)", "basis": "perPerson", "min": 1300, "max": 2300, "estimate": true }
+    ],
+    "midRange": null,
+    "notes": [
+      "The SDF is fixed by the Government of Bhutan. Guide and vehicle rates vary by operator, so ask for an itemised quote.",
+      "Christmas and New Year rates can be higher.",
+      "Prices change, so confirm before you book."
+    ],
+    "lastChecked": "14 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Train tickets on IRCTC, both ways.",
+      "A licensed Bhutanese operator for the guide and the vehicle.",
+      "The entry permit online in advance, if your operator doesn't.",
+      "Hotels in Thimphu and Paro, and a room near NJP for the first night."
+    ],
+    "money": [
+      "Rupees work, and the ngultrum is pegged 1:1.",
+      "RuPay debit card plus some cash, since many shops and hotels take RuPay."
+    ],
+    "packing": [
+      "Original Voter ID, or a passport valid for 6+ months, plus photocopies",
+      "Warm jacket and layers",
+      "Woollen cap and gloves",
+      "Good walking shoes (Tiger's Nest)",
+      "Water bottle and snacks",
+      "Power bank",
+      "Sunscreen",
+      "Basic medicines",
+      "Train snacks for 2 days",
+      "Printouts of your hotel bookings and this plan"
+    ],
+    "safety": [
+      "Altitude: Paro is about 2,200 m and Tiger's Nest about 3,120 m. Go slow, drink water, and rest if you get a headache.",
+      "Follow your guide's instructions at monasteries and on the trail.",
+      "Monasteries and dzongs are sacred places. Ask before taking photos inside.",
+      "Don't litter. Carry your waste back.",
+      "Travelling with children? Check their documents before you leave."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/bhutan-by-train.pdf",
+  "sources": [
+    { "title": "Bhutan Department of Immigration (entry permit)", "url": "https://www.immi.gov.bt" },
+    { "title": "What is the SDF, and how much is it? (Windhorse Tours)", "url": "https://www.windhorsetours.com/faq/what-is-the-sdf-sustainable-development-fees-and-how-much-is-it/" },
+    { "title": "Bhutan entry permit for Indians (WanderOn)", "url": "https://wanderon.in/international-trips/bhutan/bhutan-visa" },
+    { "title": "22503 Vivek Express timetable (ConfirmTkt)", "url": "https://www.confirmtkt.com/train-schedule/22503-DBRG-VIVEK-EXP" },
+    { "title": "22504 Vivek Express (ixigo)", "url": "https://www.ixigo.com/trains/22504" }
+  ]
+}

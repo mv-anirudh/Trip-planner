@@ -4,8 +4,8 @@
 //   node scripts/neighbour-countries.mjs path/to/ne_10m_admin_0_countries.geojson
 import { readFileSync, writeFileSync } from "node:fs";
 
-const WANT = ["Thailand", "Myanmar", "Laos", "Cambodia", "Malaysia", "Vietnam"];
-const BOX = [92, 1, 110, 23]; // west, south, east, north
+const WANT = ["Bhutan", "Thailand", "Myanmar", "Laos", "Cambodia", "Malaysia", "Vietnam"];
+const BOX = [88, 1, 110, 29]; // west, south, east, north
 const TOL = 0.006; // degrees, about 650 m
 
 function simplify(pts, tol) {

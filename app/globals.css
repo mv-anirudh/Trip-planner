@@ -496,6 +496,8 @@
   .summit-lift { transform: translateY(-72px); }
   /* and for Rajasthan's camp */
   .desert-lift { transform: translateY(-72px); }
+  /* and for Bhutan's pines and pole */
+  .bhutan-lift { transform: translateY(-72px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -503,6 +505,9 @@
   .summit-moon { translate: 19% 0; }
   /* Rajasthan: the sun, the fort and the camp stand to the right too */
   .desert-aside { transform: translateX(230px); }
+  /* Bhutan: the sun, the cliff and its flags stand to the right too */
+  .bhutan-aside { transform: translateX(290px); }
+  .bhutan-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */
 :is(.flight, .flight-still) { transform: translate(800px, 154px) rotate(-8deg); }
