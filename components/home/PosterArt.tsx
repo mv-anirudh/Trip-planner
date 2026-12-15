@@ -3,6 +3,7 @@ import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
 import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
+import { DawkiBoat, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { cloudPath, rnd } from "@/components/scenery/shapes";
@@ -334,4 +335,35 @@ const bhutan: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan };
+/* Meghalaya: a waterfall down the gorge wall behind a double-decker root bridge, with trekkers on it, ferns and a boat on clear water. */
+const meghalaya: ReactNode = (
+  <>
+    <Orb cx={280} cy={120} r={22} core="#fff6d6" halo="#d6f1d0" />
+    <path d="M-10,336 C60,296 110,316 170,302 S300,288 370,312 V470 H-10Z" fill="#7fb8a6" />
+    <path d={cloudPath(70, 330, 0.6)} fill="#fff" opacity="0.6" />
+    <path d={cloudPath(300, 346, 0.55)} fill="#fff" opacity="0.5" />
+    <path d="M70,470 V256 L96,236 L130,228 L168,208 L214,200 L256,210 L300,224 L346,246 V470Z" fill="#1f5a50" />
+    <path d="M214,200 L256,210 L300,224 L346,246 V470 H236 L240,330Z" fill="#17463f" />
+    {[100, 134, 170, 214, 258, 298, 332].map((x, i) => (
+      <circle key={x} cx={x} cy={232 - Math.sin(i * 0.7) * 20} r={13 + (i % 3) * 3} fill={i % 3 ? "#2f8a5f" : "#3aa56a"} />
+    ))}
+    <path d="M198,202 H222 L230,404 H190Z" fill="#f4fbfb" opacity="0.94" />
+    <path d="M205,206 L203,400 M212,206 L214,400" stroke="#c9edf0" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <ellipse cx="210" cy="402" rx="44" ry="9" fill="#fff" opacity="0.6" />
+    <path d="M-10,470 V366 C20,356 60,352 98,358 L132,470Z" fill="#143d33" />
+    <path d="M370,470 V368 C330,356 296,356 270,362 L246,470Z" fill="#143d33" />
+    <path d="M62,368 C66,338 70,318 72,292 L94,292 L98,362Z" fill="#5a4636" />
+    <path d="M268,364 L274,296 L296,296 L302,368Z" fill="#5a4636" />
+    {([[58, 266, 34], [92, 250, 30], [28, 294, 26], [292, 262, 34], [262, 252, 28], [328, 288, 28]] as const).map(([x, y, r], i) => (
+      <circle key={i} cx={x} cy={y} r={r} fill={i % 2 ? "#2a8a52" : "#1f7a4a"} />
+    ))}
+    <RootBridge transform="translate(98 356) scale(0.58)" animate={false} />
+    <path d="M-10,470 V414 C80,406 160,420 250,412 S340,406 370,414 V470Z" fill="#3dbfb4" />
+    <path d="M-10,470 V448 C100,440 240,452 370,444 V470Z" fill="#2a9a95" />
+    <DawkiBoat transform="translate(196 434) scale(0.5)" animate={false} />
+    <Fern x={24} y={478} h={76} animate={false} />
+    <Fern x={338} y={478} h={70} animate={false} flip />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya };

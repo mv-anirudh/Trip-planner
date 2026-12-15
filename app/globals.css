@@ -283,6 +283,19 @@
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.8; }
 }
+/* Meghalaya: the waterfall's streaks slide down, ferns sway, and rain slants through the whole picture */
+@keyframes kk-fall {
+  to { stroke-dashoffset: -64; }
+}
+@keyframes kk-sway {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(2.8deg); }
+}
+@keyframes kk-rain {
+  from { transform: translateY(-600px); }
+  to { transform: translateY(0); }
+}
+.rain { display: none; }
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -350,8 +363,11 @@
   .js .headlamps { animation: kk-headlamps 3.6s linear infinite; }
   .js .caravan { animation: kk-caravan 70s linear -34s infinite, kk-ghat-fade 70s linear -34s infinite; }
   .js .plod { animation: kk-plod 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--p, 0) * -0.3s); transform-box: fill-box; transform-origin: center; }
+  .js .fall { animation: kk-fall 0.9s linear infinite; }
+  .js .sway { animation: kk-sway 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  .js .rain { display: inline; animation: kk-rain 0.85s linear infinite; }
   .js .flame { animation: kk-flame 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame) { animation-play-state: paused; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame, .fall, .sway, .rain) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -489,6 +505,8 @@
   .poster:hover .poster-scene { scale: none; }
 }
 .smoke { opacity: 0.45; }
+/* Meghalaya's bridge and boat sit higher than the fold on a laptop */
+.meghalaya-lift { transform: translateY(-120px); }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -498,6 +516,8 @@
   .desert-lift { transform: translateY(-72px); }
   /* and for Bhutan's pines and pole */
   .bhutan-lift { transform: translateY(-72px); }
+  /* Meghalaya: higher still, so the bridge clears the bottom bar */
+  .meghalaya-lift { transform: translateY(-130px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -508,6 +528,9 @@
   /* Bhutan: the sun, the cliff and its flags stand to the right too */
   .bhutan-aside { transform: translateX(290px); }
   .bhutan-sun { translate: 19% 0; }
+  /* Meghalaya: the gorge, its bridge and the boat stand to the right too */
+  .meghalaya-aside { transform: translateX(250px); }
+  .megh-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */
 :is(.flight, .flight-still) { transform: translate(800px, 154px) rotate(-8deg); }
