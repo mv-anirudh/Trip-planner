@@ -517,7 +517,10 @@
   /* and for Bhutan's pines and pole */
   .bhutan-lift { transform: translateY(-72px); }
   /* Meghalaya: higher still, so the bridge clears the bottom bar */
-  .meghalaya-lift { transform: translateY(-130px); }
+  .meghalaya-lift { transform: translateY(-228px); }
+  /* and smaller, centred on the bridge, so the whole span fits the screen */
+  .meghalaya-aside { transform: translate(600px, 478px) scale(0.82) translate(-722px, -478px); }
+  .megh-sun { translate: 0 0; }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
