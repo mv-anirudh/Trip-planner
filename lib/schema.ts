@@ -124,10 +124,11 @@ export const Trip = z.object({
    *  summit: before dawn on Kedarkantha, headlamps climbing to the summit flag above lit tents (Kedarkantha).
    *  desert: sunset behind Jaisalmer Fort, a camel caravan on the dunes and a camp fire (Rajasthan).
    *  bhutan: dawn over Paro, the sun behind Tiger's Nest on its cliff, pilgrims on the trail and prayer flags (Bhutan).
-   *  meghalaya: rain over Sohra, a waterfall down the gorge wall, trekkers on the Nongriat double-decker root bridge and a Dawki boat on clear water (Meghalaya). */
+   *  meghalaya: rain over Sohra, a waterfall down the gorge wall, trekkers on the Nongriat double-decker root bridge and a Dawki boat on clear water (Meghalaya).
+   *  pahalgam: heavy snowfall over Betaab Valley, the Lidder running between white banks and a union taxi (Pahalgam). */
   /** Outside India: listed under the "Abroad" filter. */
   abroad: z.boolean().default(false),
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya"]),
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

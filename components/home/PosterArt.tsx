@@ -6,6 +6,7 @@ import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
+import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { cloudPath, rnd } from "@/components/scenery/shapes";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
@@ -366,4 +367,28 @@ const meghalaya: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya };
+/* Pahalgam: snow falling on the Betaab peaks, the Lidder between white banks and a union taxi on the road. */
+const pahalgam: ReactNode = (
+  <>
+    <Orb cx={292} cy={178} r={20} core="#fffbe8" halo="#cfe0ff" />
+    <path d="M-10,322 L70,214 L122,276 L212,178 L292,280 L326,240 L370,292 V460 H-10Z" fill="#6d86b5" />
+    <path d="M70,214 l28,34 l-15,-6 l-11,11 l-12,-13 l-12,8Z M212,178 l38,49 l-21,-9 l-15,16 l-17,-20 l-18,12Z M326,240 l24,29 l-14,-4 l-8,8 l-9,-10 l-9,6Z" fill="#f4f8ff" />
+    <path d="M-10,340 C60,316 130,350 200,334 S320,318 370,336 V460 H-10Z" fill="#2c4a68" />
+    <path d="M-10,358 C80,346 200,366 370,352 V460 H-10Z" fill="#eef4fc" />
+    {[18, 48, 80, 292, 324, 352].map((x, i) => (
+      <Deodar key={x} x={x} y={372 + (i % 3) * 5} h={68 + (i % 2) * 22} fill="#17324a" snow />
+    ))}
+    <path d="M-10,384 C90,374 250,392 370,380" stroke="#8496b8" strokeWidth="9" fill="none" />
+    <UnionTaxi transform="translate(146 384) scale(0.8)" />
+    <path d="M196,394 C222,404 160,414 138,428 C114,444 130,448 90,460 H264 C224,444 182,440 208,426 C240,412 232,402 212,394Z" fill="#3f8fb8" />
+    <Boulder x={140} y={452} s={0.8} />
+    <Boulder x={226} y={440} s={0.55} />
+    <g fill="#fff">
+      {Array.from({ length: 60 }, (_, i) => (
+        <circle key={i} cx={Math.round(rnd(641, i) * 360)} cy={Math.round(rnd(643, i) * 450)} r={(1 + rnd(647, i) * 2).toFixed(1)} opacity="0.8" />
+      ))}
+    </g>
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam };

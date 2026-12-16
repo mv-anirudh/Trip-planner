@@ -296,6 +296,24 @@
   to { transform: translateY(0); }
 }
 .rain { display: none; }
+/* Pahalgam: snow falls one screen at a time and sways, crystals turn, the Lidder runs and a taxi works the road */
+@keyframes kk-flurry {
+  to { transform: translateY(600px); }
+}
+@keyframes kk-flake-sway {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(16px); }
+}
+@keyframes kk-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes kk-current {
+  to { stroke-dashoffset: -64; }
+}
+@keyframes kk-taxi {
+  from { transform: translateX(-620px); }
+  to { transform: translateX(560px); }
+}
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -366,8 +384,13 @@
   .js .fall { animation: kk-fall 0.9s linear infinite; }
   .js .sway { animation: kk-sway 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
   .js .rain { display: inline; animation: kk-rain 0.85s linear infinite; }
+  .js .flurry { animation: kk-flurry linear infinite; }
+  .js .flake-sway { animation: kk-flake-sway ease-in-out infinite alternate; }
+  .js .crystal { animation: kk-turn linear infinite; }
+  .js .current { animation: kk-current 1.5s linear infinite; }
+  .js .taxi-run { animation: kk-taxi 26s linear -12s infinite; }
   .js .flame { animation: kk-flame 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame, .fall, .sway, .rain) { animation-play-state: paused; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame, .fall, .sway, .rain, .flurry, .flake-sway, .crystal, .current, .taxi-run) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -521,6 +544,8 @@
   /* and smaller, centred on the bridge, so the whole span fits the screen */
   .meghalaya-aside { transform: translate(600px, 478px) scale(0.82) translate(-722px, -478px); }
   .megh-sun { translate: 0 0; }
+  /* and for Pahalgam's river and road */
+  .pahal-lift { transform: translateY(-200px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -534,6 +559,9 @@
   /* Meghalaya: the gorge, its bridge and the boat stand to the right too */
   .meghalaya-aside { transform: translateX(250px); }
   .megh-sun { translate: 19% 0; }
+  /* Pahalgam: the house stands to the right of the title */
+  .pahal-aside { transform: translateX(330px); }
+  .pahal-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */
 :is(.flight, .flight-still) { transform: translate(800px, 154px) rotate(-8deg); }

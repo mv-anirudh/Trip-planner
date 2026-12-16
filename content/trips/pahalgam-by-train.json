@@ -1,0 +1,255 @@
+{
+  "slug": "pahalgam-by-train",
+  "shortSlugs": ["pahalgam", "betaab", "aru"],
+  "status": "published",
+  "order": 14,
+  "title": "Pahalgam by Train",
+  "titleMl": "പഹൽഗാം, ട്രെയിനിൽ",
+  "places": [{ "name": "Pahalgam", "nameMl": "പഹൽഗാം" }],
+  "titleSuffix": "by train",
+  "hook": "Betaab Valley and Aru Valley in Kashmir's coldest weeks, the Lidder river running past snow banks, and a train the whole way from Kerala.",
+  "tagline": "11 days · from Kochi",
+  "shareText": "Snow കാണണം? കേരളത്തിൽ നിന്ന് train-ൽ പഹൽഗാം: Betaab Valley, Aru Valley, Lidder പുഴ. Full plan + budget.",
+  "scene": "pahalgam",
+  "heroGradient": ["#14294f", "#9dbbe0"],
+  "accent": "#e2452f",
+  "chips": [
+    { "icon": "days", "text": "11 days · 4 nights in Kashmir" },
+    { "icon": "transport", "text": "Himsagar · Vande Bharat · union taxi" },
+    { "icon": "budget", "text": "~₹14,700–20,700 / person" },
+    { "icon": "cold", "text": "−8°C on 14–15 Dec" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "The rule to know",
+      "value": "A Srinagar taxi can only drop you in Pahalgam town. For Betaab and Aru you must take a Pahalgam union taxi.",
+      "highlight": true
+    },
+    {
+      "icon": "route",
+      "label": "Trip",
+      "value": "Leave on a Friday night, home on the second Monday: 11 days, with 4 nights in Kashmir."
+    },
+    {
+      "icon": "season",
+      "label": "Why now",
+      "value": "Chillai Kalan, Kashmir's harshest 40 days of winter, starts on 21 December. Pahalgam's lowest reading this December, as of 16 Dec, was −8°C (night of 14–15 Dec)."
+    },
+    {
+      "icon": "cold",
+      "label": "Snow",
+      "value": "Likely, never guaranteed. Betaab and Aru got snow on 4–5 December. They usually hold snow longer than Pahalgam town."
+    },
+    {
+      "icon": "border",
+      "label": "Closed",
+      "value": "Baisaran is closed. Chandanwari was on the official closed list of July 2026, and some websites say it has reopened. Ask at the taxi stand."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Ernakulam", "nameMl": "എറണാകുളം", "lat": 9.9691, "lon": 76.2905 },
+      { "name": "New Delhi", "nameMl": "ന്യൂ ഡൽഹി", "lat": 28.6431, "lon": 77.2197 },
+      { "name": "Jammu Tawi", "nameMl": "ജമ്മു താവി", "lat": 32.7059, "lon": 74.878 },
+      { "name": "Srinagar", "nameMl": "ശ്രീനഗർ", "lat": 34.0837, "lon": 74.7973 },
+      { "name": "Pahalgam", "nameMl": "പഹൽഗാം", "lat": 34.0159, "lon": 75.3147 },
+      { "name": "Betaab Valley", "nameMl": "ബേതാബ് വാലി", "lat": 34.0536, "lon": 75.3637 },
+      { "name": "Aru Valley", "nameMl": "അരു വാലി", "lat": 34.0915, "lon": 75.2632 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.29, 9.97], [76.97, 11.0], [78.15, 11.66], [79.14, 12.97], [80.65, 16.52], [79.09, 21.15], [77.41, 23.26], [78.18, 26.22], [77.22, 28.64], [76.78, 30.73], [75.58, 31.33], [74.878, 32.706]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[74.878, 32.706], [74.93, 32.99], [75.195, 33.435], [75.1, 33.73], [74.797, 34.084]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "car", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[74.797, 34.084], [74.93, 33.95], [75.15, 33.73], [75.22, 33.86], [75.315, 34.016]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "jeep", "approx": true },
+          "geometry": { "type": "LineString", "coordinates": [[75.315, 34.016], [75.34, 34.036], [75.364, 34.054]] }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "jeep", "approx": true },
+          "geometry": { "type": "LineString", "coordinates": [[75.315, 34.016], [75.29, 34.055], [75.263, 34.092]] }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "16 Dec 2026",
+  "days": [
+    {
+      "day": "Start",
+      "title": "Ernakulam → Jammu on the Himsagar",
+      "steps": [
+        { "time": "Fri 20:45", "text": "Board 16317 Himsagar Express (Fridays only) at Ernakulam Town. It also stops at Kottayam at 19:02." },
+        { "time": "Mon 08:20", "text": "Reach Jammu Tawi, after two and a half days on the train." }
+      ],
+      "tips": ["Carry snacks, a power bank and a light blanket."],
+      "warnings": ["The 18 and 25 December trains are diverted via Arakkonam, Perambur and Gudur, and skip Chittoor, Tirupati and Renigunta. Boarding in Kerala is not affected."],
+      "night": null
+    },
+    {
+      "day": 1,
+      "title": "Jammu → Srinagar by Vande Bharat",
+      "steps": [
+        { "time": "08:20", "text": "Reach Jammu Tawi. You have about 5 hours, which also covers a late train." },
+        { "time": "By 12:20", "text": "Be back at the station at least an hour early. Vande Bharat passengers go through security with photo ID." },
+        { "time": "13:20", "text": "26403 Vande Bharat to Srinagar, arriving 18:05. It does not run on Wednesdays. The fare includes a vegetarian meal." }
+      ],
+      "tips": ["A third Jammu–Srinagar Vande Bharat was expected to launch on 17 December, so check IRCTC for it."],
+      "warnings": [],
+      "night": { "name": "Srinagar", "nameMl": "ശ്രീനഗർ" }
+    },
+    {
+      "day": 2,
+      "title": "Srinagar → Pahalgam → Betaab Valley",
+      "steps": [
+        { "time": "By 9 AM", "text": "Leave Srinagar. It is about 90–95 km and takes 2.5 to 3 hours." },
+        { "text": "Drop your bags, then take a union taxi from the Pahalgam stand to Betaab Valley." },
+        { "time": "By 4 PM", "text": "Be out of Betaab. The valley gets dark around 4:30 PM." }
+      ],
+      "tips": ["The union fare to Betaab includes one hour at the valley. Extra waiting was listed at ₹400 an hour."],
+      "warnings": [],
+      "night": { "name": "Pahalgam", "nameMl": "പഹൽഗാം" }
+    },
+    {
+      "day": 3,
+      "title": "Aru Valley",
+      "steps": [
+        { "text": "Ask your hotel or the taxi stand about the road before you leave." },
+        { "text": "If it is open, take a union taxi to Aru Valley, about 12 km up." },
+        { "text": "If it is shut, walk by the Lidder river in town or go back to Betaab for the morning light." }
+      ],
+      "tips": [],
+      "warnings": ["The Aru road is steep and narrow and can close after heavy snow. In January and February it may stay shut for long stretches. Don't push a driver to go."],
+      "night": { "name": "Pahalgam", "nameMl": "പഹൽഗാം" }
+    },
+    {
+      "day": 4,
+      "title": "Pahalgam → Srinagar (spare day)",
+      "steps": [
+        { "text": "Drive back in daylight. Spend the evening around Dal Lake." }
+      ],
+      "tips": ["This is your weather buffer. If snow blocked a road earlier, use this day."],
+      "warnings": [],
+      "night": { "name": "Srinagar", "nameMl": "ശ്രീനഗർ" }
+    },
+    {
+      "day": "Return",
+      "title": "Srinagar → Jammu → Delhi",
+      "steps": [
+        { "time": "Fri 14:00", "text": "26402 Vande Bharat from Srinagar, reaching Jammu at 18:50. It does not run on Tuesdays." },
+        { "time": "21:25", "text": "12426 Jammu Rajdhani to New Delhi." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "On the train", "nameMl": "ട്രെയിനിൽ" }
+    },
+    {
+      "day": "Home",
+      "title": "Delhi → Ernakulam on the Kerala Express",
+      "steps": [
+        { "time": "Sat 05:55", "text": "Reach New Delhi. You have the day in Delhi; use a station cloakroom for your bags." },
+        { "time": "Sat 20:10", "text": "12626 Kerala Express from New Delhi." },
+        { "time": "Mon 16:30", "text": "Reach Ernakulam Town." }
+      ],
+      "tips": ["To save time, fly back from Srinagar and finish in about 8 days. Compare live fares first, because December prices swing a lot."],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "Four people sharing taxis, two to a budget room, sleeper on the long trains",
+    "items": [
+      { "label": "Himsagar, sleeper", "detail": "Ernakulam Town → Jammu Tawi", "basis": "perPerson", "min": 1020, "max": 1020 },
+      { "label": "Vande Bharat, both ways", "detail": "Jammu ⇄ Srinagar, chair car ₹713–1,020 each way", "basis": "perPerson", "min": 1430, "max": 2040 },
+      { "label": "Jammu Rajdhani, 3A", "detail": "Jammu Tawi → New Delhi", "basis": "perPerson", "min": 1705, "max": 1705 },
+      { "label": "Kerala Express, sleeper", "detail": "New Delhi → Ernakulam Town", "basis": "perPerson", "min": 1030, "max": 1030 },
+      { "label": "Srinagar ⇄ Pahalgam taxi", "detail": "₹3,000–4,200 per taxi each way", "basis": "perVehicle", "capacity": 4, "min": 6000, "max": 8400, "estimate": true },
+      { "label": "Pahalgam union taxis", "detail": "Betaab ₹1,000–1,600 + Aru ₹1,200–1,800 per taxi", "basis": "perVehicle", "capacity": 4, "min": 2200, "max": 3400, "estimate": true },
+      { "label": "Betaab entry", "detail": "Per adult", "basis": "perPerson", "min": 100, "max": 100 },
+      { "label": "Stay, 4 nights", "detail": "Budget room ₹1,500–2,600 a night, 2 sharing", "basis": "perVehicle", "capacity": 2, "unit": "room", "min": 6000, "max": 10400, "estimate": true },
+      { "label": "Food, 11 days", "detail": "Simple meals", "basis": "perPerson", "min": 3500, "max": 5000, "estimate": true },
+      { "label": "Snow boots / coat hire", "detail": "₹120 per item per day, for 2 days", "basis": "perPerson", "min": 240, "max": 480, "estimate": true },
+      { "label": "Local rides", "detail": "Jammu, Srinagar, Delhi", "basis": "perPerson", "min": 600, "max": 1200, "estimate": true }
+    ],
+    "midRange": null,
+    "notes": [
+      "Spend less: shared cabs and buses run Srinagar → Anantnag → Pahalgam for far less than a private taxi.",
+      "The Aru fare is from an older rate card, and J&K raised commercial vehicle fares by 18% in April 2026, so check the board at the stand.",
+      "Christmas and New Year stays can cost more.",
+      "Pony rides, sledges and shopping are extra."
+    ],
+    "lastChecked": "16 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Trains first, then stays. Booking opens 60 days ahead and December trains are often waitlisted, so get confirmed tickets both ways before you pay for stays.",
+      "Ask each stay: is room heating included, and is there hot water?",
+      "Check the weather and road updates the evening before every road trip."
+    ],
+    "money": [
+      "Prepaid SIMs from outside J&K generally don't work there. Carry a postpaid SIM, or buy a local one.",
+      "Carry cash for taxis, entry and small shops.",
+      "Keep your original photo ID on you."
+    ],
+    "packing": [
+      "Thermal top and bottom",
+      "Thick jacket",
+      "Waterproof gloves",
+      "Woollen cap and neck warmer",
+      "Shoes with good grip",
+      "3–4 pairs of warm socks",
+      "Moisturiser and lip balm",
+      "Sunglasses (snow glare)",
+      "Power bank",
+      "Your regular medicines"
+    ],
+    "safety": [
+      "Travel between towns in daylight only.",
+      "Stay off the river edge and frozen water. Ice can break.",
+      "If your room has a coal or gas heater, keep some ventilation and don't sleep with it on.",
+      "Follow police and local advisories, even if it changes your plan."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/pahalgam-by-train.pdf",
+  "sources": [
+    { "title": "Train timings and fares (ProKerala)", "url": "https://www.prokerala.com/" },
+    { "title": "Train timings and fares (ixigo)", "url": "https://www.ixigo.com/" },
+    { "title": "Train timings (RailYatri)", "url": "https://www.railyatri.in/" },
+    { "title": "Train fares (ConfirmTkt)", "url": "https://www.confirmtkt.com/" },
+    { "title": "Himsagar diversion (IndiaRailInfo)", "url": "https://indiarailinfo.com/" },
+    { "title": "Weather readings (Kashmir Horizon, Daily Excelsior)", "url": "https://www.dailyexcelsior.com/" },
+    { "title": "Snow reports (Dainik Jagran)", "url": "https://www.jagran.com/" },
+    { "title": "Fare hike (News On AIR)", "url": "https://www.newsonair.gov.in/" },
+    { "title": "Train bookings (IRCTC)", "url": "https://www.irctc.co.in/" }
+  ]
+}

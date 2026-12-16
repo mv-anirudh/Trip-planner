@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes, bhutanShapes, nestShapes, meghalayaShapes, rootBridgeShapes } from "@/components/scenery/shapes";
+import { forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes, bhutanShapes, nestShapes, meghalayaShapes, rootBridgeShapes, pahalgamShapes, rnd } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -147,8 +147,27 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       { d: k.river, fill: "#3dbfb4" }, { d: k.bed, fill: "#2a9a95" },
     ];
   };
+  const pahalgam = () => {
+    // drawn in the hero's space; the <g> below lowers it so the peaks sit under the title
+    const k = pahalgamShapes(630);
+    const flake = (i: number) => {
+      const x = rnd(651, i) * 1200, y = rnd(653, i) * 520 - 100, r = 2 + rnd(657, i) * 3;
+      return `M${x - r},${y} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0Z`;
+    };
+    return [
+      { d: k.far.d, fill: "#6d86b5" }, ...k.far.caps.map((d) => ({ d, fill: "#f4f8ff" })),
+      { d: k.mid.d, fill: "#4c6390" }, ...k.mid.caps.map((d) => ({ d, fill: "#e3ecfb" })),
+      { d: k.back.ridge, fill: "#2c4a68" }, ...k.back.trees.map((t) => ({ d: t.d, fill: "#2c4a68" })),
+      { d: k.snow, fill: "#eef4fc" },
+      ...[k.left, k.right].flatMap((f) => [{ d: f.ridge, fill: "#17324a" }, ...f.trees.map((t) => ({ d: t.d, fill: "#17324a" }))]),
+      { d: k.river, fill: "#3f8fb8" }, { d: k.bank, fill: "#fbfdff" },
+      { d: Array.from({ length: 70 }, (_, i) => flake(i)).join(" "), fill: "#ffffff" },
+    ];
+  };
   const layers: { d: string; fill: string; stroke?: string; width?: number; t?: string }[] =
-    trip.scene === "meghalaya"
+    trip.scene === "pahalgam"
+      ? pahalgam()
+      : trip.scene === "meghalaya"
       ? meghalaya()
       : trip.scene === "bhutan"
       ? bhutan()
@@ -190,7 +209,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           {/* Thailand draws its own setting sun */}
           {trip.scene !== "andaman" && trip.scene !== "desert" && <circle cx={trip.scene === "meghalaya" ? 760 : trip.scene === "bhutan" ? 780 : trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "meghalaya" ? 280 : trip.scene === "bhutan" ? 300 : trip.scene === "summit" ? 120 : light ? 170 : 380} r={trip.scene === "meghalaya" ? 52 : trip.scene === "bhutan" ? 64 : light ? 46 : 84} fill={trip.scene === "meghalaya" ? "#fff6d6" : trip.scene === "bhutan" ? "#ffe3a3" : light ? "#f3f6ff" : "#fff3b0"} />}
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" || trip.scene === "bhutan" || trip.scene === "meghalaya" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" || trip.scene === "bhutan" || trip.scene === "meghalaya" || trip.scene === "pahalgam" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
             {layers.map((l, i) => (
               <g key={i} transform={l.t}>
                 <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />
