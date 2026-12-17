@@ -161,6 +161,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
                         </span>
                       )}
                       {it.detail && <span className="block text-sm leading-snug text-ink-soft">{it.detail}</span>}
+                      {it.checked && <span className="block text-xs font-semibold text-ink-soft">Last checked {it.checked}</span>}
                       {split && on && <span className="block text-sm font-semibold text-green-deep">{split}</span>}
                     </span>
                     <span className={`pt-0.5 text-right font-bold whitespace-nowrap tabular transition-opacity duration-200 ${on ? "" : "opacity-45"}`}>

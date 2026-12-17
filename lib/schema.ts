@@ -38,6 +38,8 @@ export const Fact = z.object({
   value: z.string(),
   /** Shown as the yellow "trick" row. */
   highlight: z.boolean().default(false),
+  /** Set only when this one fact was re-checked after the page's main check date. */
+  checked: z.string().optional(),
 });
 
 export const Step = z.object({
@@ -46,11 +48,27 @@ export const Step = z.object({
   text: z.string(),
 });
 
+/** A card inside a day: a short explainer with bullet points. */
+export const DayCard = z.object({
+  title: z.string(),
+  points: z.array(z.string()).min(1),
+  /** Set only when this card was checked after the page's main check date. */
+  checked: z.string().optional(),
+});
+
+export const DayNote = z.object({
+  text: z.string(),
+  checked: z.string().optional(),
+});
+
 export const Day = z.object({
   /** Day number, a range such as "12–13", or a word such as "Buffer" for a spare day. */
   day: z.union([z.number().int().positive(), z.string()]),
   title: z.string(),
+  /** Shown above the steps, for something to know before the day starts. */
+  note: DayNote.optional(),
   steps: z.array(Step).min(1),
+  cards: z.array(DayCard).default([]),
   tips: z.array(z.string()).default([]),
   warnings: z.array(z.string()).default([]),
   night: Place.nullable().default(null),
@@ -72,6 +90,8 @@ export const BudgetItem = z.object({
   max: z.number().nonnegative(),
   /** No proper source was found (only blogs, operators or a guess): the line is tagged "Rough estimate". */
   estimate: z.boolean().optional(),
+  /** Set only when this one line was re-checked after the budget's main check date. */
+  checked: z.string().optional(),
 });
 
 export const Budget = z.object({

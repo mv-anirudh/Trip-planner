@@ -40,6 +40,10 @@
     {
       "icon": "flight",
       "text": "~4 hr direct flight"
+    },
+    {
+      "icon": "flight",
+      "text": "Leave Kochi the night before"
     }
   ],
   "atAGlance": [
@@ -72,7 +76,8 @@
     {
       "icon": "route",
       "label": "Money",
-      "value": "About ₹2.75 per baht (early Dec 2026). Temple tickets, longtail boats and street food are cash."
+      "value": "About ₹2.71 per baht (17 Dec 2026). Temple tickets, longtail boats and street food are cash.",
+      "checked": "17 Dec 2026"
     },
     {
       "icon": "border",
@@ -252,6 +257,10 @@
     {
       "day": 1,
       "title": "Kochi → Bangkok",
+      "note": {
+        "text": "Most direct Kochi flights leave late at night and land around 4-5 AM. Fly the night before Day 1. Ask your hotel about early check-in or luggage storage.",
+        "checked": "17 Dec 2026"
+      },
       "steps": [
         {
           "text": "Fly Kochi to Bangkok (about 4 hours). Have the TDAC QR, return ticket, hotel booking and cash ready at immigration."
@@ -336,6 +345,19 @@
           "text": "At Maya Bay you walk on the beach. Swimming in the bay is not allowed."
         }
       ],
+      "cards": [
+        {
+          "title": "Why you can't swim at Maya Bay",
+          "points": [
+            "The Beach was filmed here",
+            "Closed June 2018 to January 2022 to recover from overtourism",
+            "15,000+ corals replanted, and blacktip reef sharks came back",
+            "No swimming. A tourist was fined 5,000 baht in April 2026",
+            "Boats land behind the bay and you walk in on a boardwalk. Visits last about 1 hour"
+          ],
+          "checked": "17 Dec 2026"
+        }
+      ],
       "warnings": [
         "Maya Bay closes every year from 1 August to 30 September. Tours still run, but you only see the bay from the water."
       ],
@@ -406,10 +428,11 @@
     "items": [
       {
         "label": "Flights Kochi ⇄ Bangkok",
-        "detail": "Return, economy. Book early: December is high season",
+        "detail": "Return, economy. Book early: December is high season. Around New Year, one-way fares alone were about ₹26,000-31,000 when checked on 17 Dec 2026.",
         "basis": "perPerson",
         "min": 15000,
-        "max": 25000
+        "max": 25000,
+        "checked": "17 Dec 2026"
       },
       {
         "label": "Flights Bangkok ⇄ Krabi",
@@ -475,7 +498,7 @@
       }
     ],
     "notes": [
-      "Estimates for December 2026 at about ₹2.75 per baht.",
+      "Estimates for December 2026 at about ₹2.71 per baht (17 Dec 2026).",
       "The THB 20,000 you show at immigration is your spending money: food, tickets and boats come out of it.",
       "Christmas and New Year fares and hotel rates run higher. Shopping and nightlife are not included."
     ],

@@ -27,6 +27,7 @@ export function AtAGlance({ trip }: { trip: Trip }) {
                 {f.label}
               </dt>
               <dd className="mt-0.5 leading-snug">{f.value}</dd>
+              {f.checked && <dd className="mt-1 text-xs font-semibold text-ink-soft">Last checked {f.checked}</dd>}
             </div>
           ),
         )}

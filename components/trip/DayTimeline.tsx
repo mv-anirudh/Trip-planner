@@ -40,6 +40,16 @@ export function DayTimeline({ trip }: { trip: Trip }) {
                 {d.title}
               </h3>
 
+              {d.note && (
+                <div className="mt-4 rounded-2xl bg-tip px-4 py-3.5">
+                  <p className="leading-snug">
+                    <strong className="mr-1.5 text-sm font-extrabold tracking-wide text-ink uppercase">Before you fly</strong>
+                    {d.note.text}
+                  </p>
+                  {d.note.checked && <p className="mt-1.5 text-xs font-semibold text-ink-soft">Last checked {d.note.checked}</p>}
+                </div>
+              )}
+
               <ol className="relative mt-4 flex flex-col gap-3.5 pl-8">
                 <span className="absolute top-2 bottom-2 left-[9px] w-[6px] opacity-30" style={SPINE} aria-hidden="true" />
                 <span className="spine-fill absolute top-2 bottom-2 left-[9px] w-[6px]" style={SPINE} aria-hidden="true" />
@@ -51,6 +61,16 @@ export function DayTimeline({ trip }: { trip: Trip }) {
                   </li>
                 ))}
               </ol>
+
+              {d.cards.map((c) => (
+                <div key={c.title} className="mt-5 rounded-[24px] bg-paper px-5 py-4 shadow-[0_18px_40px_-28px_rgb(29_27_24/0.5)]">
+                  <h4 className="text-lg leading-tight font-extrabold">{c.title}</h4>
+                  <ul className="mt-2.5 flex flex-col gap-1.5 pl-5">
+                    {c.points.map((pt) => <li key={pt} className="list-disc leading-snug marker:text-orange">{pt}</li>)}
+                  </ul>
+                  {c.checked && <p className="mt-2.5 text-xs font-semibold text-ink-soft">Last checked {c.checked}</p>}
+                </div>
+              ))}
 
               {(d.tips.length > 0 || d.warnings.length > 0) && (
                 <div className="mt-5 flex flex-col gap-2.5">
