@@ -5,6 +5,7 @@ import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/sc
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
+import { LagoonBoat, Palm, PassengerShip } from "@/components/scenery/Lakshadweep";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { cloudPath, rnd } from "@/components/scenery/shapes";
@@ -391,4 +392,23 @@ const pahalgam: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam };
+/* Lakshadweep: the sun rising behind the passenger ship, palms on a sand islet, a tour boat on the lagoon. */
+const lakshadweep: ReactNode = (
+  <>
+    <Orb cx={150} cy={262} r={34} core="#fff3c4" halo="#ffd9a0" />
+    <path d="M-10,290 H370 V460 H-10Z" fill="#1f95ad" />
+    <path d="M110,274 h40 M96,284 h68" stroke="#ffe1a8" strokeWidth="4" strokeLinecap="round" />
+    <PassengerShip transform="translate(86 292) scale(0.3)" still />
+    <path d="M-10,332 C40,320 110,344 190,330 S320,320 370,332 V460 H-10Z" fill="#46cfc4" />
+    <path d="M-10,334 C40,322 110,346 190,332 S320,322 370,334" stroke="#fff" strokeWidth="3.5" fill="none" opacity="0.85" />
+    <path d="M80,376 C110,356 170,350 230,356 C270,362 300,372 316,382 C270,394 130,396 80,376Z" fill="#a6f0de" />
+    <path d="M92,376 C120,360 170,356 226,360 C262,366 286,374 298,380 C250,390 130,390 92,376Z" fill="#f6e6bf" />
+    <Palm transform="translate(176 372)" h={104} lean={-1} still />
+    <Palm transform="translate(226 372)" h={86} still />
+    <Palm transform="translate(272 376)" h={106} lean={-1} still />
+    <LagoonBoat transform="translate(110 420) scale(0.6)" still />
+    <path d="M-10,430 C60,416 140,440 220,428 S320,420 370,426 V460 H-10Z" fill="#128aa3" />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep };

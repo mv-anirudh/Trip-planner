@@ -1,0 +1,254 @@
+{
+  "slug": "lakshadweep-by-ship",
+  "shortSlugs": ["lakshadweep", "agatti", "bangaram"],
+  "status": "published",
+  "order": 15,
+  "title": "Lakshadweep by Ship",
+  "titleMl": "ലക്ഷദ്വീപ്, കപ്പലിൽ",
+  "places": [{ "name": "Lakshadweep", "nameMl": "ലക്ഷദ്വീപ്" }],
+  "titleSuffix": "by ship",
+  "hook": "A government ship from Kochi to Agatti, a lagoon boat day to Bangaram and Thinnakara, and a permit you have to sort out first.",
+  "tagline": "6 days · from Kochi",
+  "shareText": "ലക്ഷദ്വീപ് പോകാൻ പ്ലാൻ ഉണ്ടോ? കൊച്ചിയിൽ നിന്ന് കപ്പലിൽ Agatti + Bangaram: permit, ship ticket, budget എല്ലാം ഇതിൽ ഉണ്ട്. Full plan + budget.",
+  "scene": "lakshadweep",
+  "heroGradient": ["#12356b", "#f6b57c"],
+  "accent": "#e2452f",
+  "chips": [
+    { "icon": "days", "text": "6 days · 2 nights on the ship" },
+    { "icon": "transport", "text": "Government ship · bunk ₹2,480 one way" },
+    { "icon": "budget", "text": "~₹19,700–23,700 / person" },
+    { "icon": "difficulty", "text": "Permit needed, Indians too" },
+    { "icon": "season", "text": "Best: December to April" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "New rule from 14 Dec 2026",
+      "value": "Permit holders can book ship tickets only from an IRCTC Lakshadweep account registered with the same mobile number used for the permit. Use one number for both from the start.",
+      "highlight": true
+    },
+    {
+      "icon": "route",
+      "label": "Trip",
+      "value": "6 days from Kochi: 2 nights on the ship, 3 nights on Agatti. Real sailing dates decide the exact length."
+    },
+    {
+      "icon": "transport",
+      "label": "Ship",
+      "value": "Government passenger ship, Kochi to Agatti. Bunk ₹2,480 per person, one way. It is ordinary transport, not a cruise package."
+    },
+    {
+      "icon": "border",
+      "label": "Permit",
+      "value": "Needed by everyone who is not from the islands. Tourists no longer need a local sponsor or a police clearance certificate."
+    },
+    {
+      "icon": "season",
+      "label": "When to go",
+      "value": "December to February is peak season. January to April is the driest stretch."
+    },
+    {
+      "icon": "route",
+      "label": "Start planning",
+      "value": "About 5–6 weeks ahead, so the permit is ready when ship tickets open."
+    },
+    {
+      "icon": "border",
+      "label": "Samudram cruise",
+      "value": "Someone selling you the \"Samudram\" government cruise? It was suspended until further directions by a notice dated 18 August 2026, when last checked on 24 October. Check the official site before paying anyone."
+    }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Kochi", "nameMl": "കൊച്ചി", "lat": 9.9658, "lon": 76.2656 },
+      { "name": "Agatti", "nameMl": "അഗത്തി", "lat": 10.857, "lon": 72.192 },
+      { "name": "Bangaram", "nameMl": "ബംഗാരം", "lat": 10.935, "lon": 72.288 }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.2656, 9.9658], [75.4, 10.1], [74.2, 10.45], [73.0, 10.75], [72.3, 10.84], [72.192, 10.857]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[72.192, 10.857], [72.288, 10.935]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "16 Dec 2026",
+  "days": [
+    {
+      "day": "Before",
+      "title": "Permit and tickets, in this order",
+      "steps": [
+        { "text": "Pick your islands and stay. The permit works only for the islands named on it, so list Agatti and Bangaram, plus any island you will pass through." },
+        { "text": "Look at recent sailings. The schedule is a PDF under Alerts & Announcements on lakshadweep.irctc.co.in. Note both the outward and the return ship." },
+        { "text": "Apply for the permit, at least 15 days before travel. Use only the official e-permit portal (lak.e-permit.utl.gov.in since 15 October 2026). Up to 6 people fit on one form. Keep a photo and address proof (Aadhaar, passport, voter ID or licence) ready." },
+        { "text": "Book the ship yourself. Tickets open 7–30 days before sailing, with up to 5 passengers on a ticket. Agents may not book for you. The booking asks for your permit application number, and fails if the dates, islands or names do not match." },
+        { "text": "Book the return ship too, then pay the rest. Confirm the homestay and boat trip only after both ship tickets are in hand." }
+      ],
+      "tips": ["Use one mobile number for the permit and the IRCTC Lakshadweep account."],
+      "warnings": ["Open the permit link from lakshadweep.gov.in, not from a search result or an agent's message. Sources give two web addresses for the portal, so check the official site for the current one."],
+      "night": null
+    },
+    {
+      "day": 1,
+      "title": "Kochi → board the ship",
+      "steps": [
+        { "text": "Boarding for Lakshadweep ships is at the Lakshadweep Wharf, Willingdon Island, Kochi. Package passengers were told to report around 9–10 AM. Follow the time and place on your own ticket." },
+        { "text": "The voyage takes 14–18 hours." }
+      ],
+      "tips": [
+        "Carry your original ID, the permit and the ticket, printed and saved offline.",
+        "Carry water, snacks and any sea-sickness medicine you normally use."
+      ],
+      "warnings": [],
+      "night": { "name": "On the ship", "nameMl": "കപ്പലിൽ" }
+    },
+    {
+      "day": 2,
+      "title": "Reach Agatti",
+      "steps": [
+        { "text": "Meet your homestay host and report to the island Registration Officer within 24 hours." },
+        { "text": "Keep the first day light: beach walk, lagoon and sunset." },
+        { "text": "Optional: 30-minute shore snorkelling, about ₹500." }
+      ],
+      "tips": [],
+      "warnings": [],
+      "night": { "name": "Agatti homestay", "nameMl": "അഗത്തി ഹോംസ്റ്റേ" }
+    },
+    {
+      "day": 3,
+      "title": "Boat day: Bangaram + Thinnakara",
+      "steps": [
+        { "text": "Full-day boat trip with snorkelling. Published shared rates are around ₹2,000–3,000 per person, and it depends on the weather." },
+        { "text": "Look for corals from the surface. Turtles are a matter of luck." }
+      ],
+      "tips": ["Ask before you pay: does the boat land on Bangaram Island, or stop only at the sandbank nearby? Trips differ."],
+      "warnings": [],
+      "night": { "name": "Agatti homestay", "nameMl": "അഗത്തി ഹോംസ്റ്റേ" }
+    },
+    {
+      "day": 4,
+      "title": "Scuba, kayak or Kalpitti",
+      "steps": [
+        { "text": "First scuba dive: about ₹5,000, or ₹3,500 for a shallow lagoon dive." },
+        { "text": "Glass-bottom boat to Kalpitti: about ₹4,000 per boat, up to 8 people." },
+        { "text": "Kayaking: one Agatti centre includes it with scuba." }
+      ],
+      "tips": ["Dive centres set a minimum age of 10–14 and may ask for a swim test or medical form."],
+      "warnings": [],
+      "night": { "name": "Agatti homestay", "nameMl": "അഗത്തി ഹോംസ്റ്റേ" }
+    },
+    {
+      "day": "5–6",
+      "title": "Agatti → Kochi",
+      "steps": [
+        { "text": "Return by the ship you booked, and reach Kochi the next day." }
+      ],
+      "tips": ["Keep 1–2 spare days before any exam, flight or work day."],
+      "warnings": ["IRCTC changed a ship schedule this December because of a cyclone warning."],
+      "night": { "name": "On the ship", "nameMl": "കപ്പലിൽ" }
+    }
+  ],
+  "moreDays": [
+    { "name": "Kavaratti", "from": "Kochi bunk ₹2,100 one way", "text": "The capital. First dives from about ₹3,500–4,500." },
+    { "name": "Kadmat", "from": "Kochi bunk ₹2,100 one way", "text": "Diving and lagoon time. The dive season runs from 1 October to 1 May." },
+    { "name": "Minicoy", "from": "Kochi bunk ₹2,100 one way", "text": "A lighthouse and its own distinct culture, far to the south." },
+    { "name": "Kalpeni", "from": "Kochi bunk ₹1,640 one way", "text": "A snorkelling and kayaking stop on the government packages. Add these only if ship dates connect, and name every island on your permit. Stay prices for these islands differ widely between websites, so ask the stay for a written quote." }
+  ],
+  "budget": {
+    "status": "ready",
+    "groupDefault": 4,
+    "groupOptions": [2, 4, 6],
+    "groupMax": 8,
+    "basisNote": "Per person, Kochi to Kochi: ship bunk both ways, the permit and an Agatti package with an AC homestay",
+    "items": [
+      { "label": "Permit", "detail": "₹50 application fee + ₹200 heritage fee per adult", "basis": "perPerson", "min": 250, "max": 250, "estimate": true },
+      { "label": "Ship, bunk", "detail": "Kochi–Agatti–Kochi (₹2,480 × 2)", "basis": "perPerson", "min": 4960, "max": 4960 },
+      {
+        "label": "Agatti package",
+        "detail": "3 nights in an AC homestay, all meals, Bangaram sandbank and Thinnakara boat trip, Kalpitti glass-bottom boat, kayaking. Group of 6: ₹14,500 · 4–5 people: ₹16,500 · 2–3 people: ₹18,500",
+        "basis": "perPerson",
+        "min": 14500,
+        "max": 18500,
+        "estimate": true
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Not included: food on the ship, reaching Kochi, scuba, tips and shopping.",
+      "The package price comes from one operator's page that is about a year old, so get a fresh written quote. Sources disagree on whether the heritage fee is charged once or per day.",
+      "Booking it yourself? AC homestays on Agatti are listed from about ₹2,000 to ₹4,600 a night per room, and nicer ones go up to ₹7,800. A Bangaram + Thinnakara boat day is about ₹2,000–3,000 each. Ask if meals are included; we found no reliable separate price for food.",
+      "Want to upgrade? A night on Bangaram in the government cottage is ₹18,000 for two + 5% GST, and the Agatti–Bangaram return boat is quoted at about ₹5,200 per adult.",
+      "Fly one way to save a day at sea: Kochi–Agatti was about ₹7,350–10,700 when checked in October."
+    ],
+    "lastChecked": "16 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Permit first, then the ship, then the stay. Confirm the homestay and boat trip only after both ship tickets are in hand.",
+      "Tickets open 7–30 days before sailing, so the permit has to be ready by then.",
+      "Get a fresh written quote for the Agatti package before you pay."
+    ],
+    "money": [
+      "Carry enough cash. UPI works only at some shops.",
+      "BSNL and Airtel are the networks that work, and they can be unreliable.",
+      "Save the permit, tickets and maps offline."
+    ],
+    "packing": [
+      "Permit + original ID + ticket",
+      "Cash",
+      "Your regular medicines",
+      "Cap, sunglasses, sunscreen",
+      "Swimwear + cover-up",
+      "Quick-dry towel",
+      "Dry bag or zip pouch",
+      "Water bottle + snacks",
+      "Power bank",
+      "Light jacket for the ship"
+    ],
+    "safety": [
+      "Wear the life jacket on every boat, swim only where your host says it is safe, and skip the boat if the crew calls off the trip.",
+      "Never pick up, buy or carry away coral. It is a punishable offence.",
+      "Alcohol is not permitted on Agatti. Do not carry it with you.",
+      "Dress modestly away from the beach.",
+      "Do not touch corals or chase turtles. Bring your plastic waste back."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/lakshadweep-by-ship.pdf",
+  "sources": [
+    { "title": "Ships, fares and IRCTC terms (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/getting-here/ships-ferries" },
+    { "title": "Official e-permit portal (UT Administration)", "url": "https://epermit.utl.gov.in" },
+    { "title": "Weather and IMD normals (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/weather" },
+    { "title": "Alerts and announcements (IRCTC Lakshadweep)", "url": "https://lakshadweep.irctc.co.in/alert-announcements" },
+    { "title": "Permit guide (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/permit" },
+    { "title": "Lakshadweep cruise guide (Go2Lakshadweep)", "url": "https://go2lakshadweep.com/guides/lakshadweep-cruise" },
+    { "title": "Samudram package (IRCTC Tourism)", "url": "https://www.irctctourism.com/" },
+    { "title": "Activities and rates (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/activities" },
+    { "title": "Agatti in 4 days (Lakshadweep Travel Guides)", "url": "https://lakshadweeptravelguides.com/" },
+    { "title": "Budget guide (Dream Trip Guide)", "url": "https://dreamtripguide.com/" },
+    { "title": "3N/4D Agatti package (SetMyTrip)", "url": "https://setmytrip.in/" },
+    { "title": "Homestays (Lakshadweep Homestays)", "url": "https://lakshadweephomestays.in/" },
+    { "title": "Agatti listings (Lakshadweep Hotels)", "url": "https://lakshadweep-hotels.com/" },
+    { "title": "Bangaram (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/islands/bangaram" },
+    { "title": "Bangaram resort page (Lakshadweep Cruise)", "url": "https://lakshadweepcruise.com/" },
+    { "title": "Agatti (Lakshadweep Central)", "url": "https://lakshadweepcentral.com/islands/agatti" },
+    { "title": "Hotels in Lakshadweep (Viacation)", "url": "https://viacation.com/" },
+    { "title": "Lakshadweep from Kerala (Tourfly)", "url": "https://tourfly.in/" },
+    { "title": "Travel tips (Lakshadweep Summer Holidays)", "url": "https://lakshadweepsummerholidays.com/" }
+  ]
+}
