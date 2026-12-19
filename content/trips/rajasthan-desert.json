@@ -246,7 +246,6 @@
     "partial": false,
     "groupDefault": 4,
     "groupOptions": [2, 4, 6],
-    "groupMax": 8,
     "basisNote": "4 friends, sleeper trains, budget rooms (2 per room), 1 night in a Sam desert camp",
     "items": [
       { "label": "Train Ernakulam Town → Jodhpur", "detail": "16312, sleeper", "basis": "perPerson", "min": 855, "max": 855 },

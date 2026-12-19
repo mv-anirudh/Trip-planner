@@ -28,15 +28,18 @@ describe("budget maths", () => {
 import { readPlan, writePlan, itemId } from "@/lib/budget";
 
 describe("plan in the link", () => {
-  const d = { group: 4, max: 8 };
+  const d = { group: 4 };
   it("round-trips people, stay and skipped lines", () => {
     const q = writePlan("?utm_source=ig", { group: 6, stay: "mid", skip: ["fuel", "tea-factory-entry"] }, d);
     expect(q).toBe("?utm_source=ig&people=6&stay=mid&skip=fuel%2Ctea-factory-entry");
     expect(readPlan(q, d)).toEqual({ group: 6, stay: "mid", skip: ["fuel", "tea-factory-entry"] });
   });
   it("ignores bad group sizes and keeps defaults out of the link", () => {
-    expect(readPlan("?people=99", d).group).toBe(4);
+    expect(readPlan("?people=0", d).group).toBe(4);
+    expect(readPlan("?people=2.5", d).group).toBe(4);
+    expect(readPlan("?people=abc", d).group).toBe(4);
     expect(writePlan("", { group: 4, stay: "budget", skip: [] }, d)).toBe("");
   });
+  it("has no upper limit on group size", () => expect(readPlan("?people=25", d).group).toBe(25));
   it("makes stable ids", () => expect(itemId("Strawberries, jam, extras")).toBe("strawberries-jam-extras"));
 });

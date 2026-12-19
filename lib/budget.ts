@@ -46,11 +46,11 @@ export const itemId = (label: string) =>
 /** Budget choices as they travel in the page URL, so a shared link opens the same plan. */
 export type Plan = { group: number; stay: "budget" | "mid"; skip: string[] };
 
-export function readPlan(search: string, defaults: { group: number; max: number }): Plan {
+export function readPlan(search: string, defaults: { group: number }): Plan {
   const q = new URLSearchParams(search);
   const g = Number(q.get("people"));
   return {
-    group: Number.isInteger(g) && g >= 1 && g <= defaults.max ? g : defaults.group,
+    group: Number.isInteger(g) && g >= 1 ? g : defaults.group,
     stay: q.get("stay") === "mid" ? "mid" : "budget",
     skip: (q.get("skip") ?? "").split(",").filter(Boolean),
   };

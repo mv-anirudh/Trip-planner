@@ -226,7 +226,6 @@
     "partial": false,
     "groupDefault": 4,
     "groupOptions": [2, 4, 6],
-    "groupMax": 8,
     "basisNote": "4 friends sharing one vehicle and two rooms, budget hotels, December 2026",
     "items": [
       { "label": "Train, both ways", "detail": "Vivek Express, Sleeper (low) to 3AC (high)", "basis": "perPerson", "min": 1900, "max": 5100 },

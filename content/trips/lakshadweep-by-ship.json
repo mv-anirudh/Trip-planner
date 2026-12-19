@@ -173,7 +173,6 @@
     "status": "ready",
     "groupDefault": 4,
     "groupOptions": [2, 4, 6],
-    "groupMax": 8,
     "basisNote": "Per person, Kochi to Kochi: ship bunk both ways, the permit and an Agatti package with an AC homestay",
     "items": [
       { "label": "Permit", "detail": "₹50 application fee + ₹200 heritage fee per adult", "basis": "perPerson", "min": 250, "max": 250, "estimate": true },

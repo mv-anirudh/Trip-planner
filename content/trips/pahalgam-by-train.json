@@ -185,7 +185,6 @@
     "status": "ready",
     "groupDefault": 4,
     "groupOptions": [2, 4, 6],
-    "groupMax": 8,
     "basisNote": "Four people sharing taxis, two to a budget room, sleeper on the long trains",
     "items": [
       { "label": "Himsagar, sleeper", "detail": "Ernakulam Town → Jammu Tawi", "basis": "perPerson", "min": 1020, "max": 1020 },

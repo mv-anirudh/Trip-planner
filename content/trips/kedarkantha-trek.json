@@ -245,7 +245,6 @@
     "partial": false,
     "groupDefault": 4,
     "groupOptions": [2, 4, 6],
-    "groupMax": 8,
     "basisNote": "4 people by train from Kochi with a trek operator, 2 per room",
     "items": [
       { "label": "Train Ernakulam ⇄ Delhi", "detail": "Mangala Lakshadweep, return. Sleeper ₹1,078 or 3AC ₹2,660 each way", "basis": "perPerson", "min": 2200, "max": 5400 },

@@ -101,8 +101,6 @@ export const Budget = z.object({
   partial: z.boolean().default(false),
   groupDefault: z.number().int().positive().default(4),
   groupOptions: z.array(z.number().int().positive()).default([2, 4, 6]),
-  /** The "who's going" stepper runs from 1 to this. */
-  groupMax: z.number().int().positive().default(8),
   /** Describes who the line items are for, e.g. "4 people in one car, budget homestays". */
   basisNote: z.string().optional(),
   items: z.array(BudgetItem).default([]),

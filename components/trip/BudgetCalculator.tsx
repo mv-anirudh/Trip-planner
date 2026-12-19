@@ -23,10 +23,12 @@ const getServerSearch = () => "";
 const noop = () => () => {};
 const getOrigin = () => window.location.origin;
 
+/** Faces drawn in the "who's going" row; bigger groups get a "+N" chip after them. */
+const MAX_FACES = 6;
 const FACES = ["#1e7a52", "#f2a33a", "#e2452f", "#2f6f73", "#b3311d", "#165e3f", "#d4573b", "#4d7fb6"];
 
 export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; title: string; path: string }) {
-  const defaults = { group: budget.groupDefault, max: budget.groupMax };
+  const defaults = { group: budget.groupDefault };
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
   const plan = readPlan(search, defaults);
   const { group, stay } = plan;
@@ -63,7 +65,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
     <div className="overflow-hidden rounded-[28px] bg-paper shadow-[0_18px_40px_-28px_rgb(29_27_24/0.5)]">
       {/* who's going */}
       <div className="flex flex-col gap-5 p-5">
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className="mb-2.5 text-sm font-bold tracking-wide text-green-deep uppercase">Who&apos;s going?</legend>
           <div className="flex items-center gap-3">
             <button
@@ -77,7 +79,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
             </button>
             <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
               <span className="flex h-9 items-center" aria-hidden="true">
-                {Array.from({ length: group }, (_, i) => (
+                {Array.from({ length: Math.min(group, MAX_FACES) }, (_, i) => (
                   <span
                     key={i}
                     className="face -ml-2 grid size-9 place-items-center rounded-full border-[3px] border-paper text-[10px] font-extrabold text-white first:ml-0"
@@ -86,6 +88,11 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
                     {i === 0 ? "You" : ""}
                   </span>
                 ))}
+                {group > MAX_FACES && (
+                  <span className="-ml-2 grid h-9 min-w-9 place-items-center rounded-full border-[3px] border-paper bg-ink px-1.5 text-[11px] font-extrabold text-sun tabular">
+                    +{group - MAX_FACES}
+                  </span>
+                )}
               </span>
               <span className="text-[0.9375rem] font-bold" aria-live="polite">
                 {group === 1 ? "Just you" : `You + ${group - 1} ${group === 2 ? "friend" : "friends"}`}
@@ -93,8 +100,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
             </div>
             <button
               type="button"
-              onClick={() => update({ group: Math.min(budget.groupMax, group + 1) })}
-              disabled={group >= budget.groupMax}
+              onClick={() => update({ group: group + 1 })}
               className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-sun transition-transform active:scale-90 disabled:opacity-35"
               aria-label="One more person"
             >
