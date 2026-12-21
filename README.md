@@ -93,7 +93,7 @@ Each argument is `<leg in the JSON>:<mode>[:approx]`. The script simplifies the 
 
 Event guides (New Year's Eve, a festival week) are not trips: they live in `content/events/<slug>.json`, show at `/events/<slug>`, are listed at `/events`, and sit in a banner at the top of the home page until `endsAt`. `shortSlugs` become short links (`/newyear`).
 
-- **Add a place** to a guide: add an entry to `places` with `lat`/`lon` (the pin), `pin` (its map label), the card text and a `link`. Tags must be ids from the guide's `filters`. If a label would collide with its neighbour, set `"labelSide": "left"`. If the place is outside the map, widen `bounds`.
+- **Add a place** to a guide: add an entry to `places` with `lat`/`lon` (the pin), `pin` (its map label), the card text and a `link`. Where a site blocks visitors who arrive from a link (BookMyShow does), leave `link` out and say where to book in `bookHint` instead. Tags must be ids from the guide's `filters`. If a label would collide with its neighbour, set `"labelSide": "left"`. If the place is outside the map, widen `bounds`.
 - **Add a guide**: copy an existing file, give it a new `slug` (matching the file name), `countdownTo`, `endsAt`, `bounds` and `home` (the state to light up, named as in `data/india-states.geojson`).
 
 `npm test` checks every guide file and that every pin sits on its map.

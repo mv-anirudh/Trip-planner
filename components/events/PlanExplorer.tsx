@@ -207,15 +207,23 @@ function PlanCard({ p, n, hidden, cardRef }: { p: EventPlaceT; n: number; hidden
         </div>
       )}
 
-      <a
-        href={p.link.url}
-        rel="noopener"
-        {...ev("Event booking link", { place: p.id })}
-        className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 font-bold text-sun transition-[transform,background-color] duration-150 hover:bg-[#33302b] active:scale-[0.97]"
-      >
-        {p.link.label} <Icon name="arrow" size={18} />
-        <span className="sr-only"> (opens {new URL(p.link.url).hostname.replace(/^www\./, "")})</span>
-      </a>
+      {p.link && (
+        <a
+          href={p.link.url}
+          rel="noopener"
+          {...ev("Event booking link", { place: p.id })}
+          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 font-bold text-sun transition-[transform,background-color] duration-150 hover:bg-[#33302b] active:scale-[0.97]"
+        >
+          {p.link.label} <Icon name="arrow" size={18} />
+          <span className="sr-only"> (opens {new URL(p.link.url).hostname.replace(/^www\./, "")})</span>
+        </a>
+      )}
+      {p.bookHint && (
+        <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-cream px-4 py-3 leading-snug font-bold">
+          <Icon name="ticket" size={20} className="mt-0.5 shrink-0 text-red-deep" />
+          {p.bookHint}
+        </p>
+      )}
     </article>
   );
 }

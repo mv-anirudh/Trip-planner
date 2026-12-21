@@ -30,7 +30,10 @@ export const EventPlace = z.object({
   tags: z.array(z.string()).default([]),
   facts: z.array(Fact),
   note: z.object({ kind: z.enum(["tip", "warning"]), text: z.string() }).optional(),
-  link: z.object({ label: z.string(), url: z.url() }),
+  /** Booking or info page. Leave it out when the site blocks visitors who arrive from a link (BookMyShow does). */
+  link: z.object({ label: z.string(), url: z.url() }).optional(),
+  /** Where to book when there's no link, e.g. "Book on BookMyShow: search …". */
+  bookHint: z.string().optional(),
 });
 
 export const EventGuide = z.object({

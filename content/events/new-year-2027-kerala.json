@@ -63,7 +63,7 @@
         { "k": "Ticket", "v": "₹499 onwards on BookMyShow." }
       ],
       "note": { "kind": "tip", "text": "The cheapest ticketed plan on this list. Book early, before tickets run out." },
-      "link": { "label": "Tickets on BookMyShow", "url": "https://in.bookmyshow.com/events/new-year-s-eve-celebration/et81227n3l" }
+      "bookHint": "Book on BookMyShow: open the app or bookmyshow.com and search “Sargaalaya New Year”."
     },
     {
       "id": "calicut-countdown",

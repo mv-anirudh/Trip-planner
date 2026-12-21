@@ -22,6 +22,7 @@ export function allEvents(): EventGuide[] {
       if (new Set(ids).size !== ids.length) throw new Error(`content/events/${file}: place ids must be unique`);
       const filters = new Set(parsed.data.filters.map((f) => f.id));
       for (const p of parsed.data.places) {
+        if (!p.link && !p.bookHint) throw new Error(`content/events/${file}: ${p.id} needs a link or a bookHint`);
         for (const t of p.tags) if (!filters.has(t)) throw new Error(`content/events/${file}: ${p.id} has tag "${t}", which isn't in filters`);
       }
       return parsed.data;
