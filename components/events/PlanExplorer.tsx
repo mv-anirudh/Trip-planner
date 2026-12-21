@@ -167,7 +167,7 @@ function PlanCard({ p, n, hidden, cardRef }: { p: EventPlaceT; n: number; hidden
       data-place={p.id}
       hidden={hidden}
       aria-labelledby={`plan-${p.id}-name`}
-      className="scroll-mt-6 rounded-[28px] bg-paper p-5 text-ink shadow-[0_22px_44px_-30px_rgb(0_0_0/0.8)] sm:p-6"
+      className="plan-card scroll-mt-6 rounded-[28px] bg-paper p-5 text-ink shadow-[0_22px_44px_-30px_rgb(0_0_0/0.8)] sm:p-6"
     >
       <div className="flex items-start gap-3.5">
         <span className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun font-poster text-2xl" aria-hidden="true">
@@ -315,7 +315,27 @@ export function PlanExplorer({
     );
     cards.current.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [places, fire]);
+  }, [places, fire, filter]);
+
+  // Cards rise in the first time they scroll into view, and again when a filter brings them back.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      cards.current.forEach((el) => (el.dataset.seen = ""));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).dataset.seen = "";
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.12 },
+    );
+    cards.current.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [filter]);
 
   const chip = (on: boolean) =>
     `inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 text-[0.9375rem] font-bold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.96] ${
@@ -363,7 +383,7 @@ export function PlanExplorer({
         <div className="mt-4 flex flex-col gap-5">
           {places.map((p, i) => (
             <PlanCard
-              key={p.id}
+              key={`${p.id}-${filter ?? "all"}`}
               p={p}
               n={i + 1}
               hidden={dimmed.has(p.id)}

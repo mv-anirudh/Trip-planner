@@ -634,3 +634,61 @@
   .night-map[data-offscreen] * { animation-play-state: paused !important; }
   .js .countdown-digit { transition: transform 0.4s var(--ease-out-expo); }
 }
+
+/* ---------- event hero sky ----------
+   Lights switch on bulb by bulb, then rockets streak up and burst behind the title.
+   Without motion: lights on, bursts shown still and faint, no trails. */
+@keyframes kk-bulb-on {
+  0%, 40% { opacity: 0.12; }
+  55% { opacity: 1; }
+  65% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+@keyframes kk-bulb-glow {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.5; }
+}
+@keyframes kk-rocket-trail {
+  0% { opacity: 0; transform: translateY(0); }
+  3% { opacity: 1; }
+  20% { opacity: 1; transform: translateY(-250px); }
+  23%, 100% { opacity: 0; transform: translateY(-250px); }
+}
+@keyframes kk-rocket-burst {
+  0%, 20% { opacity: 0; transform: scale(0.1); }
+  23% { opacity: 1; }
+  50% { opacity: 0; transform: scale(1) translateY(6px); }
+  100% { opacity: 0; transform: scale(1) translateY(6px); }
+}
+@keyframes kk-ignite {
+  0%, 30% { color: rgb(255 212 59 / 0.25); text-shadow: none; }
+  38% { color: var(--color-sun); }
+  44% { color: rgb(255 212 59 / 0.45); }
+  100% { color: var(--color-sun); text-shadow: 0 0 34px rgb(255 212 59 / 0.45); }
+}
+@keyframes kk-digit {
+  from { opacity: 0; transform: translateY(-0.35em); filter: blur(3px); }
+}
+@keyframes kk-card-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.98); filter: blur(4px); }
+}
+.hero-sky .bulb-glow { opacity: 0.3; }
+.hero-sky .rocket-trail { opacity: 0; transform-box: view-box; }
+.hero-sky .rocket-burst { opacity: 0.35; transform-box: fill-box; transform-origin: center; }
+.year-glow { text-shadow: 0 0 34px rgb(255 212 59 / 0.45); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-sky .bulb { animation: kk-bulb-on 1.1s ease-out both; animation-delay: calc(250ms + var(--i) * 55ms); }
+  .js .hero-sky .bulb-glow { animation: kk-bulb-glow 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.35s); }
+  .js .hero-sky .rocket-trail { animation: kk-rocket-trail 7s cubic-bezier(0.3, 0.6, 0.4, 1) infinite; animation-delay: var(--delay); }
+  .js .hero-sky .rocket-burst { animation: kk-rocket-burst 7s cubic-bezier(0.15, 0.8, 0.3, 1) infinite; animation-delay: var(--delay); }
+  [data-offscreen] .hero-sky * { animation-play-state: paused !important; }
+  .js .year-glow { animation: kk-ignite 1.6s ease-out 0.5s both; }
+  .js .countdown-digit { display: inline-block; animation: kk-digit 0.45s var(--ease-out-expo) both; }
+  .js .plan-card:not([data-seen]) { opacity: 0; }
+  .js .plan-card[data-seen] { animation: kk-card-in 0.65s var(--ease-out-expo) both; }
+}
+@media print {
+  /* cards not yet scrolled to are still printed */
+  .js .plan-card { opacity: 1 !important; }
+  .hero-sky { display: none; }
+}

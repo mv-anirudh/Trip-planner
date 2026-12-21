@@ -87,7 +87,10 @@ export function Countdown({ to, endsAt, label }: { to: string; endsAt: string; l
           <div key={p.unit} className="flex items-end gap-2 sm:gap-3">
             {i > 0 && <span className="pb-5 font-poster text-3xl text-paper/40">:</span>}
             <span className="flex flex-col items-center">
-              <span className="font-poster tabular text-[clamp(2.6rem,12vw,4rem)] leading-none text-paper">{pad(p.v)}</span>
+              <span className="font-poster tabular overflow-hidden text-[clamp(2.6rem,12vw,4rem)] leading-none text-paper">
+                {/* a new key on each change rolls the new number in */}
+                <span key={p.v} className="countdown-digit">{pad(p.v)}</span>
+              </span>
               <span className="mt-1 text-xs font-bold tracking-wider text-paper/70 uppercase">{p.unit}</span>
             </span>
           </div>

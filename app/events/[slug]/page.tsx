@@ -5,6 +5,7 @@ import { Kuttan } from "@/components/brand/Kuttan";
 import { LogoLink } from "@/components/brand/Logo";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { Countdown } from "@/components/events/Countdown";
+import { HeroSky } from "@/components/events/HeroSky";
 import { PlanExplorer } from "@/components/events/PlanExplorer";
 import { HillEdge } from "@/components/scenery/HillEdge";
 import { ChecklistCard } from "@/components/trip/ChecklistCard";
@@ -13,6 +14,7 @@ import { pdfAttrs, PDF_LABEL } from "@/components/trip/PdfLink";
 import { ShareRow } from "@/components/trip/Share";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getEvent, publishedEvents } from "@/lib/events";
 import { eventMap } from "@/lib/geo";
@@ -37,6 +39,9 @@ export async function generateMetadata({ params }: PageProps<"/events/[slug]">):
     twitter: { card: "summary_large_image", title: g.title, description: g.hook },
   };
 }
+
+/** Said near the top and again by the disclaimer, so nobody reads the guide as an ad. */
+const NOT_AFFILIATED = "Not a promotion. Kuttante Koode isn't affiliated with any of these events, organisers or ticketing sites, and isn't paid to list them.";
 
 // Faint names on the map so the shape reads as Kerala at a glance.
 const MARKS = [
@@ -65,7 +70,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       </p>
       <h1 className="mt-5 font-poster text-[clamp(3.6rem,19vw,6rem)] text-paper">
         <span className="block">{g.titleLines[0]}</span>
-        <span className="block text-sun">{year}</span>
+        <span className="year-glow block text-sun">{year}</span>
         <span className="block">{g.titleLines[2]}</span>
       </h1>
       <p className="mt-5 max-w-[36ch] text-lg leading-snug font-semibold text-paper sm:text-xl">{g.hook}</p>
@@ -73,7 +78,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <div className="mt-7">
         <Countdown to={g.countdownTo} endsAt={g.endsAt} label={year} />
       </div>
-      <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-paper/75">
+      <p className="mt-6 max-w-[44ch] text-sm leading-snug font-semibold text-paper/80">{NOT_AFFILIATED}</p>
+      <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-paper/75">
         <span>Checked on {g.checked}</span>
         {pdf && (
           <a {...pdfAttrs(pdf, "event hero", g.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-paper underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
@@ -88,6 +94,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   return (
     <>
       <div className="grain on-dark relative pb-20 text-paper" style={{ background: "linear-gradient(180deg, #0b1636 0%, #161a44 45%, #241d4f 100%)" }}>
+        <Reveal kind="loop">
+          <HeroSky />
+        </Reveal>
         <div className="relative z-[2] mx-auto flex max-w-6xl items-center justify-between px-4 pt-3 sm:px-6">
           <LogoLink tone="light" />
           <Link
@@ -142,7 +151,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
         </section>
 
-        <p className="text-[0.8125rem] leading-relaxed text-ink-soft">{g.disclaimer}</p>
+        <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
+          <p className="font-bold text-ink">{NOT_AFFILIATED}</p>
+          <p className="mt-1.5">{g.disclaimer}</p>
+        </div>
       </main>
       <SiteFooter />
     </>
