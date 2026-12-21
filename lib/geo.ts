@@ -382,3 +382,53 @@ function stateAt(lon: number, lat: number): string | null {
   }
   return null;
 }
+
+/* ---------- event guide map ---------- */
+
+export type EventMap = {
+  width: number;
+  height: number;
+  /** State outlines clipped to the frame; `home` is the one the guide is about. */
+  land: { name: string; d: string; home: boolean }[];
+  /** Each place's pin position, in the same order as the places given. */
+  pins: { x: number; y: number }[];
+};
+
+/**
+ * A flat map for an event guide: the home state lit, its neighbours dim, the sea as the background.
+ * Built at build time like the route preview; only the SVG paths reach the browser.
+ */
+export function eventMap(bounds: [LonLat, LonLat], home: string, places: { lon: number; lat: number }[], width = 400): EventMap {
+  const [[w, s], [e, n]] = bounds;
+  const kx = Math.cos((((s + n) / 2) * Math.PI) / 180);
+  const scale = width / ((e - w) * kx);
+  const height = Math.round((n - s) * scale);
+  const project = ([lon, lat]: LonLat): [number, number] => [(lon - w) * kx * scale, (n - lat) * scale];
+  const box: [number, number, number, number] = [w, s, e, n];
+  const r = (v: number) => Math.round(v * 10) / 10;
+
+  const land = loadStates()
+    .map((f) => {
+      const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as LonLat[][][];
+      const d = polys
+        .flatMap((poly) => poly)
+        // drop a ring's repeated closing point: simplify() measures from the first point to the last,
+        // and a ring that never touches the frame edge would otherwise collapse to nothing
+        .map((ring) => clipRing(ring, box))
+        .map((ring) => (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? ring.slice(0, -1) : ring))
+        .map((ring) => simplify(ring.map(project), 0.5))
+        .filter((ring) => ring.length > 2)
+        .map((ring) => `M${ring.map(([x, y]) => `${r(x)} ${r(y)}`).join("L")}Z`)
+        .join("");
+      return { name: f.properties.ST_NM, d, home: f.properties.ST_NM === home };
+    })
+    .filter((st) => st.d)
+    // the lit state goes last so its outline sits on top of its neighbours'
+    .sort((a, b) => Number(a.home) - Number(b.home));
+
+  const pins = places.map((p) => {
+    const [x, y] = project([p.lon, p.lat]);
+    return { x: r(x), y: r(y) };
+  });
+  return { width, height, land, pins };
+}

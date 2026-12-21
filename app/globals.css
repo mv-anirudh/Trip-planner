@@ -594,3 +594,43 @@
   .js [data-reveal] :is(.stamp, .route-pin, .route-late) { opacity: 1 !important; }
   .js [data-reveal="route"] .route-line { stroke-dashoffset: 0 !important; }
 }
+
+/* ---------- event guide night map ----------
+   The coast draws in, the land fades up, pins drop north to south and each lands with a burst.
+   Pins and land are visible by default; the hidden starts apply only with JS and motion allowed. */
+@keyframes kk-burst {
+  0% { opacity: 0; transform: scale(0.15); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes kk-pin-drop {
+  from { opacity: 0; transform: translateY(-26px) scale(0.6); }
+}
+@keyframes kk-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+@keyframes kk-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.8; transform: scale(1.15); }
+}
+.night-map .burst { opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.night-map .pin-drop { transform-box: fill-box; transform-origin: center bottom; }
+.night-map .pin-halo { transform-box: fill-box; transform-origin: center; opacity: 0; transition: opacity 0.3s; }
+.night-map [data-active] .pin-halo { opacity: 0.7; }
+.night-map .pin-body { transition: transform 0.35s var(--ease-pop); transform-box: fill-box; transform-origin: center bottom; }
+.night-map [data-active] .pin-body,
+.night-map a:hover .pin-body,
+.night-map a:focus-visible .pin-body { transform: scale(1.18); }
+.night-map [data-dim] { opacity: 0.28; }
+.night-map .pin { transition: opacity 0.35s; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .night-map .coast { stroke-dasharray: 1; animation: kk-draw 2.2s var(--ease-out-expo) both; }
+  .js .night-map .land-home { animation: kk-appear 1.4s ease-out 0.5s both; }
+  .js .night-map .pin-drop { animation: kk-pin-drop 0.7s var(--ease-pop) both; animation-delay: calc(900ms + var(--i) * 220ms); }
+  .js .night-map .burst[data-go] { animation: kk-burst 1.25s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .js .night-map .star { animation: kk-twinkle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s); }
+  .js .night-map [data-active] .pin-halo { animation: kk-glow 1.8s ease-in-out infinite; }
+  .night-map[data-offscreen] * { animation-play-state: paused !important; }
+  .js .countdown-digit { transition: transform 0.4s var(--ease-out-expo); }
+}

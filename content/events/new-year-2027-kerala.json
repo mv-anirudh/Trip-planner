@@ -1,0 +1,170 @@
+{
+  "slug": "new-year-2027-kerala",
+  "status": "published",
+  "order": 1,
+  "shortSlugs": ["newyear", "new-year", "nye"],
+  "title": "New Year 2027 in Kerala",
+  "titleLines": ["New Year", "2027", "in Kerala"],
+  "stamp": "No excuses this time",
+  "stampMl": "ഇത്തവണ excuse ഇല്ല",
+  "hook": "6 New Year's Eve plans, from free to ₹5,999. Dates, timings, tickets and booking links.",
+  "hookMl": "അടുത്ത കൊല്ലം അല്ല, ഈ കൊല്ലം തന്നെ.",
+  "countdownTo": "2027-01-01T00:00:00+05:30",
+  "endsAt": "2027-01-01T23:59:59+05:30",
+  "startsOn": "Dec 23",
+  "checked": "21 Dec 2026",
+  "bounds": [[74.72, 8.1], [77.62, 12.86]],
+  "home": "Kerala",
+  "filters": [
+    { "id": "free", "label": "Free" },
+    { "id": "under-1000", "label": "Under ₹1,000" },
+    { "id": "family", "label": "Family" },
+    { "id": "beach", "label": "Beach" },
+    { "id": "any-day", "label": "Not free on Dec 31?" }
+  ],
+  "places": [
+    {
+      "id": "fort-kochi",
+      "name": "Pappanji burning, Cochin Carnival",
+      "area": "Fort Kochi",
+      "areaMl": "ഫോർട്ട് കൊച്ചി · പപ്പാഞ്ഞി കത്തിക്കൽ",
+      "pin": "Fort Kochi",
+      "lat": 9.966,
+      "lon": 76.243,
+      "when": "Dec 31, midnight",
+      "badge": "Free",
+      "priceFrom": 0,
+      "tags": ["free", "under-1000"],
+      "facts": [
+        { "k": "What", "v": "The giant Pappanji effigy burns at midnight on Dec 31, the high point of the Cochin Carnival." },
+        { "k": "Two venues this year", "v": "Parade Ground (Carnival Committee) and Veli Ground (Kochi Corporation, organising it for the first time)." },
+        { "k": "Also", "v": "Live show by Stephen Devassy on Dec 31. The carnival's final day has a music and DJ show headlined by Job Kurian." },
+        { "k": "Rain tree", "v": "The illuminated canopy is open Dec 25 – Jan 1." },
+        { "k": "Jan 1", "v": "Carnival Rally. The 2027 start time isn't published yet (last year it started at 3:30 PM from Veli)." }
+      ],
+      "note": { "kind": "warning", "text": "Huge crowds. Last year vehicles weren't allowed into the Parade Ground and Veli Ground area after 2 PM on Dec 31. Park well outside, walk in, and keep your group together." },
+      "link": { "label": "Carnival programme", "url": "https://cochincarnival.org/programs" }
+    },
+    {
+      "id": "sargaalaya",
+      "name": "New Year's Eve at Sargaalaya",
+      "area": "Iringal, Kozhikode",
+      "areaMl": "സർഗാലയ, ഇരിങ്ങൽ",
+      "pin": "Iringal",
+      "lat": 11.557,
+      "lon": 75.611,
+      "when": "Dec 31, from 5 PM",
+      "badge": "₹499+",
+      "priceFrom": 499,
+      "tags": ["under-1000"],
+      "facts": [
+        { "k": "What", "v": "New Year's Eve at the Sargaalaya crafts village." },
+        { "k": "Inside", "v": "Foam party, DJ, fireworks and Pappanji burning." },
+        { "k": "Ticket", "v": "₹499 onwards on BookMyShow." }
+      ],
+      "note": { "kind": "tip", "text": "The cheapest ticketed plan on this list. Book early, before tickets run out." },
+      "link": { "label": "Tickets on BookMyShow", "url": "https://in.bookmyshow.com/events/new-year-s-eve-celebration/et81227n3l" }
+    },
+    {
+      "id": "calicut-countdown",
+      "name": "Calicut Countdown: Vineeth Sreenivasan Live",
+      "area": "Lulu Mall, Kozhikode",
+      "areaMl": "കോഴിക്കോട് · Lulu Mall",
+      "pin": "Kozhikode",
+      "lat": 11.242,
+      "lon": 75.793,
+      "when": "Dec 31, 7 PM – 12 AM",
+      "badge": "₹999+",
+      "priceFrom": 999,
+      "tags": ["under-1000", "family"],
+      "facts": [
+        { "k": "Age", "v": "Listed for all age groups." },
+        { "k": "Zones", "v": "Standing ₹999 / ₹1,499 · Fan Pit ₹1,999 (one Fan Pit zone is ladies only) · VIP ₹2,099 · VVIP ₹2,999 + GST." },
+        { "k": "Entry", "v": "You get a wristband at entry; keep it on to get back in. You can't move between zones. Food and drinks are sold separately." }
+      ],
+      "note": { "kind": "warning", "text": "No refunds or cancellations, even if the show is called off for weather. Check the final amount, with taxes, at checkout." },
+      "link": { "label": "Tickets on Indiaeve", "url": "https://indiaeve.com/event/calicut-countdown-vineeth-sreenivasan-live-kozhikode" }
+    },
+    {
+      "id": "bekal",
+      "name": "Bekal International Beach Festival",
+      "area": "Bekal, Kasaragod",
+      "areaMl": "ബേക്കൽ · കാസർഗോഡ്",
+      "pin": "Bekal",
+      "lat": 12.393,
+      "lon": 75.033,
+      "when": "Dec 23 – 31, daily",
+      "badge": "9 days",
+      "priceFrom": null,
+      "tags": ["beach", "family", "any-day"],
+      "facts": [
+        { "k": "When", "v": "Dec 23 – 31, 2026. Can't get Dec 31 off? Go any day." },
+        { "k": "Where", "v": "Bekal Beach Park, Pallikkara, Kasaragod." },
+        { "k": "Hours", "v": "The park lists 8 AM – 11 PM daily." },
+        { "k": "Artists named", "v": "Jyotsna Radhakrishnan, Shahabaz Aman, Job Kurian, Thamarassery Churam Band, AG Band, Anju Joseph, Vineeth Sreenivasan and more." },
+        { "k": "Also", "v": "Flower show, pet show, food festival, rides and shopping stalls." }
+      ],
+      "note": { "kind": "tip", "text": "The official page doesn't give a day-wise artist list or the ticket price. Check the booking page, or WhatsApp +91 96338 56262, for the day you want." },
+      "link": { "label": "Festival page", "url": "https://bekalbeachpark.com/bekal-fest-2026" }
+    },
+    {
+      "id": "varkala",
+      "name": "mixCULTURE by the Beach",
+      "area": "Black Beach, Varkala",
+      "areaMl": "വർക്കല · Black Beach",
+      "pin": "Varkala",
+      "lat": 8.747,
+      "lon": 76.699,
+      "when": "Dec 31, 4 PM – 1:30 AM",
+      "badge": "Beach",
+      "priceFrom": null,
+      "tags": ["beach"],
+      "facts": [
+        { "k": "Where", "v": "Thiruvambadi Black Beach, Varkala." },
+        { "k": "Music", "v": "Techno and house." },
+        { "k": "Ticket", "v": "Not listed on the page yet. Check before you go." }
+      ],
+      "link": { "label": "Event details", "url": "https://sortmyscene.com/event/mixculture-by-the-beach-dec-31-2026" }
+    },
+    {
+      "id": "alappuzha",
+      "name": "The Grand Countdown 2027",
+      "area": "Ramada, Alappuzha",
+      "areaMl": "ആലപ്പുഴ · Ramada by Wyndham",
+      "pin": "Alappuzha",
+      "lat": 9.512,
+      "lon": 76.335,
+      "when": "Dec 31, gates 7 PM, till midnight",
+      "badge": "₹5,999+",
+      "priceFrom": 5999,
+      "tags": ["family"],
+      "facts": [
+        { "k": "Live", "v": "Gowry Lekshmi and Angel George, DJ Antonio Lal, dance by Team Tandav." },
+        { "k": "Included", "v": "Gala dinner (100+ dishes listed), live food counters, kids' zone, midnight countdown and fireworks." },
+        { "k": "Rules", "v": "Ticket needed from age 4. No pets. Free parking." }
+      ],
+      "note": { "kind": "tip", "text": "The family pick: dinner and the kids' zone are part of the ticket." },
+      "link": { "label": "Tickets on District", "url": "https://district.in/events/the-grand-countdown-2027-new-year-celebration-alleppey-dec31-2026-buy-tickets" }
+    }
+  ],
+  "pricesNote": "Ticket prices are as shown on each booking page on 20–21 Dec 2026 and can change or sell out. Confirm the final price, including taxes, before you pay.",
+  "beforeYouGo": {
+    "book": [
+      "Book tickets only on the links above, not from people reselling in groups.",
+      "Book your stay now. New Year rates are higher and rooms go fast.",
+      "Book your train or bus home for Jan 1 in advance.",
+      "Re-check the event page on Dec 30–31 for timing or venue changes."
+    ],
+    "safety": [
+      "Don't drink and drive. Pick one sober driver, or take a cab.",
+      "Fix a meeting point in case phones die or the network jams.",
+      "Keep your wallet and phone in a front pocket in crowds.",
+      "At beaches, stay out of the water at night."
+    ],
+    "carry": ["Ticket (screenshot + PDF)", "Photo ID", "Power bank", "Some cash + UPI", "Water bottle", "Light jacket for late night", "Comfortable shoes", "Earplugs near speakers"]
+  },
+  "shareLine": "Send this to that friend.",
+  "shareLineMl": "“അടുത്ത New Year നമുക്ക് പൊളിക്കാടാ” എന്ന് എല്ലാ കൊല്ലവും പറയുന്ന ആ ഒരുത്തന്.",
+  "pdf": "/pdf/new-year-2027-kerala.pdf",
+  "disclaimer": "This guide is for planning reference only. Event details were taken from the organisers' and ticketing pages and news reports on 20–21 December 2026. Timings, line-ups, prices, venues and traffic rules can change, or events can be cancelled. Confirm with the organiser or ticketing page before you book or travel. Kuttante Koode is not the organiser of any event listed and does not sell tickets. Celebrate responsibly; travel at your own risk."
+}

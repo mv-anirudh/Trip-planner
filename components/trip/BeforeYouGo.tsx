@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Trip } from "@/lib/schema";
 import { ChecklistCard } from "./ChecklistCard";
 
-function ListCard({ icon, title, items, tint }: { icon: IconName; title: string; items: string[]; tint: string }) {
+export function ListCard({ icon, title, items, tint }: { icon: IconName; title: string; items: string[]; tint: string }) {
   return (
     <div className="rounded-[28px] bg-paper p-5 shadow-[0_18px_40px_-30px_rgb(29_27_24/0.5)]">
       <h3 className="mb-3 flex items-center gap-2.5 text-xl font-extrabold">

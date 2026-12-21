@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { publishedEvents } from "@/lib/events";
 import { siteUrl } from "@/lib/site";
 import { publishedTrips } from "@/lib/trips";
 
@@ -9,5 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: new URL("/trips", base).toString() },
     { url: new URL("/about", base).toString() },
     ...publishedTrips().map((t) => ({ url: new URL(`/${t.slug}`, base).toString() })),
+    { url: new URL("/events", base).toString() },
+    ...publishedEvents().map((g) => ({ url: new URL(`/events/${g.slug}`, base).toString() })),
   ];
 }
