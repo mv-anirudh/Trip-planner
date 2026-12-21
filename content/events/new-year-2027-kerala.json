@@ -20,7 +20,7 @@
     { "id": "under-1000", "label": "Under ₹1,000" },
     { "id": "family", "label": "Family" },
     { "id": "beach", "label": "Beach" },
-    { "id": "any-day", "label": "Not free on Dec 31?" }
+    { "id": "any-day", "label": "Any day, Dec 23–31" }
   ],
   "places": [
     {
@@ -40,9 +40,9 @@
         { "k": "Two venues this year", "v": "Parade Ground (Carnival Committee) and Veli Ground (Kochi Corporation, organising it for the first time)." },
         { "k": "Also", "v": "Live show by Stephen Devassy on Dec 31. The carnival's final day has a music and DJ show headlined by Job Kurian." },
         { "k": "Rain tree", "v": "The illuminated canopy is open Dec 25 – Jan 1." },
-        { "k": "Jan 1", "v": "Carnival Rally. The 2027 start time isn't published yet (last year it started at 3:30 PM from Veli)." }
+        { "k": "Jan 1", "v": "Carnival Rally. Start time to be announced (last year it started at 3:30 PM from Veli)." }
       ],
-      "note": { "kind": "warning", "text": "Huge crowds. Last year vehicles weren't allowed into the Parade Ground and Veli Ground area after 2 PM on Dec 31. Park well outside, walk in, and keep your group together." },
+      "note": { "kind": "tip", "text": "Go early and park outside the Parade Ground and Veli Ground area (last year it was walk-in only from 2 PM on Dec 31), then walk in together as a group." },
       "link": { "label": "Carnival programme", "url": "https://cochincarnival.org/programs" }
     },
     {
@@ -80,9 +80,9 @@
       "facts": [
         { "k": "Age", "v": "Listed for all age groups." },
         { "k": "Zones", "v": "Standing ₹999 / ₹1,499 · Fan Pit ₹1,999 (one Fan Pit zone is ladies only) · VIP ₹2,099 · VVIP ₹2,999 + GST." },
-        { "k": "Entry", "v": "You get a wristband at entry; keep it on to get back in. You can't move between zones. Food and drinks are sold separately." }
+        { "k": "Entry", "v": "You get a wristband at entry; keep it on to get back in. Each ticket is for one zone. Food and drinks are on sale inside." }
       ],
-      "note": { "kind": "warning", "text": "No refunds or cancellations, even if the show is called off for weather. Check the final amount, with taxes, at checkout." },
+      "note": { "kind": "tip", "text": "Tickets are final, so settle your zone and your group before you pay. Check the final amount, with taxes, at checkout." },
       "link": { "label": "Tickets on Indiaeve", "url": "https://indiaeve.com/event/calicut-countdown-vineeth-sreenivasan-live-kozhikode" }
     },
     {
@@ -98,13 +98,13 @@
       "priceFrom": null,
       "tags": ["beach", "family", "any-day"],
       "facts": [
-        { "k": "When", "v": "Dec 23 – 31, 2026. Can't get Dec 31 off? Go any day." },
+        { "k": "When", "v": "Dec 23 – 31, 2026. It runs every day, so pick the day that suits you." },
         { "k": "Where", "v": "Bekal Beach Park, Pallikkara, Kasaragod." },
         { "k": "Hours", "v": "The park lists 8 AM – 11 PM daily." },
         { "k": "Artists named", "v": "Jyotsna Radhakrishnan, Shahabaz Aman, Job Kurian, Thamarassery Churam Band, AG Band, Anju Joseph, Vineeth Sreenivasan and more." },
         { "k": "Also", "v": "Flower show, pet show, food festival, rides and shopping stalls." }
       ],
-      "note": { "kind": "tip", "text": "The official page doesn't give a day-wise artist list or the ticket price. Check the booking page, or WhatsApp +91 96338 56262, for the day you want." },
+      "note": { "kind": "tip", "text": "For the day-wise line-up and ticket price, check the booking page or WhatsApp +91 96338 56262." },
       "link": { "label": "Festival page", "url": "https://bekalbeachpark.com/bekal-fest-2026" }
     },
     {
@@ -122,7 +122,7 @@
       "facts": [
         { "k": "Where", "v": "Thiruvambadi Black Beach, Varkala." },
         { "k": "Music", "v": "Techno and house." },
-        { "k": "Ticket", "v": "Not listed on the page yet. Check before you go." }
+        { "k": "Ticket", "v": "See the event page for the latest price." }
       ],
       "link": { "label": "Event details", "url": "https://sortmyscene.com/event/mixculture-by-the-beach-dec-31-2026" }
     },
@@ -141,25 +141,25 @@
       "facts": [
         { "k": "Live", "v": "Gowry Lekshmi and Angel George, DJ Antonio Lal, dance by Team Tandav." },
         { "k": "Included", "v": "Gala dinner (100+ dishes listed), live food counters, kids' zone, midnight countdown and fireworks." },
-        { "k": "Rules", "v": "Ticket needed from age 4. No pets. Free parking." }
+        { "k": "Rules", "v": "Ticket needed from age 4. Free parking. Leave pets at home." }
       ],
       "note": { "kind": "tip", "text": "The family pick: dinner and the kids' zone are part of the ticket." },
       "link": { "label": "Tickets on District", "url": "https://district.in/events/the-grand-countdown-2027-new-year-celebration-alleppey-dec31-2026-buy-tickets" }
     }
   ],
-  "pricesNote": "Ticket prices are as shown on each booking page on 20–21 Dec 2026 and can change or sell out. Confirm the final price, including taxes, before you pay.",
+  "pricesNote": "Ticket prices are as shown on each booking page on 20–21 Dec 2026. Confirm the final price, including taxes, before you pay.",
   "beforeYouGo": {
     "book": [
-      "Book tickets only on the links above, not from people reselling in groups.",
-      "Book your stay now. New Year rates are higher and rooms go fast.",
+      "Book tickets on the official pages above.",
+      "Book your stay early for the best New Year rates.",
       "Book your train or bus home for Jan 1 in advance.",
       "Re-check the event page on Dec 30–31 for timing or venue changes."
     ],
     "safety": [
-      "Don't drink and drive. Pick one sober driver, or take a cab.",
-      "Fix a meeting point in case phones die or the network jams.",
+      "Pick one sober driver, or take a cab home.",
+      "Fix a meeting point for the group.",
       "Keep your wallet and phone in a front pocket in crowds.",
-      "At beaches, stay out of the water at night."
+      "At the beach, enjoy the sea from the sand after dark."
     ],
     "carry": ["Ticket (screenshot + PDF)", "Photo ID", "Power bank", "Some cash + UPI", "Water bottle", "Light jacket for late night", "Comfortable shoes", "Earplugs near speakers"]
   },
