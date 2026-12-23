@@ -1,0 +1,177 @@
+{
+  "slug": "agasthyarkoodam",
+  "status": "published",
+  "order": 100,
+  "shortSlugs": ["agasthyarkoodam", "agasthya", "agasthyamala"],
+  "name": "Agasthyarkoodam",
+  "nameMl": "അഗസ്ത്യാർകൂടം",
+  "region": "Thiruvananthapuram, Kerala",
+  "pin": "Agasthyarkoodam",
+  "labelSide": "left",
+  "lat": 8.6176,
+  "lon": 77.2475,
+  "heightM": 1868,
+  "length": "3 days, 2 nights",
+  "distance": "About 50 km on foot",
+  "level": "hard",
+  "seasonShort": "Jan – Feb",
+  "season": "Mid-January to mid-February (2026: Jan 14 – Feb 11)",
+  "fee": { "text": "₹3,000 (2026)", "status": "verified" },
+  "booking": "Online on the Forest Department portal, limited seats a day",
+  "hook": "A hard permit trek in a protected forest: three days on foot from Bonacaud through forest and grassland to the Agasthya Muni statue at 1,868 m. The 2027 dates aren't out yet, so get ready now.",
+  "hookMl": "അഗസ്ത്യാർകൂടം: ഒരുക്കം ഇപ്പോഴേ",
+  "checked": "23 Dec 2026",
+  "facts": [
+    { "k": "2026 season", "v": "14 January to 11 February" },
+    { "k": "2026 booking", "v": "Two phases. Early January for the January treks, then 23 January at 11 AM for 1 to 11 February." },
+    { "k": "2026 daily limit", "v": "70 trekkers" },
+    { "k": "2026 fee", "v": "₹3,000 per person (₹2,420 trekking + ₹580 ecosystem management). Food is extra." },
+    { "k": "Where to book", "v": "serviceonline.gov.in/trekking, linked from forest.kerala.gov.in" },
+    { "k": "Who can go", "v": "Indian nationals above 14. In past seasons, ages 14 to 18 needed a parent with them or a consent letter." },
+    { "k": "Start point", "v": "Bonacaud forest picket station, about 61 km from Thiruvananthapuram" }
+  ],
+  "sources": [
+    { "label": "Booking portal rules (age, RuPay and net banking, refunds, ID, 8 AM start, bans)", "url": "https://serviceonline.gov.in/trekking/" },
+    { "label": "Kerala Forest Department (links to the portal and posts the season's order)", "url": "https://forest.kerala.gov.in/" }
+  ],
+  "guide": {
+    "notice": "We found no 2027 dates, fee or rules as of 23 December 2026. Everything marked 2026 is last season's figure and can change. Follow the 2027 government order when it comes out.",
+    "bookSteps": [
+      { "when": "Now", "text": "Create your account on the portal. Only registered applicants can book." },
+      { "when": "Now", "text": "Collect the full name and photo ID number of everyone in your group. Passes can't be transferred or edited later." },
+      { "when": "Now", "text": "Arrange a RuPay debit card or internet banking. The portal says it accepts nothing else, so don't count on UPI or a credit card." },
+      { "when": "From late December", "text": "Check the portal and the news daily for the 2027 order." },
+      { "when": "Booking day", "text": "Log in before opening time. The last two seasons opened at 11 AM. Keep two or three dates ready." },
+      { "when": "After booking", "text": "Print the ticket and book a doctor's visit for the week before your trek." }
+    ],
+    "bookNote": "No refund once the pass is issued, according to the portal. Cancellation follows the government order. If money is debited but no ticket comes, the portal says the bank returns it within 14 working days.",
+    "dayBefore": {
+      "title": "Reach Thiruvananthapuram",
+      "points": ["Sleep in the city or near Vithura. Reporting is early in the morning.", "Check your ticket print, original ID and certificate. Take cash."]
+    },
+    "route": {
+      "bounds": [[77.11, 8.585], [77.34, 8.695]],
+      "stops": [
+        { "name": "Bonacaud picket station", "note": "Start, road ends", "lat": 8.664, "lon": 77.168, "labelSide": "right" },
+        { "name": "Athirumala camp", "note": "Both nights", "lat": 8.628, "lon": 77.226, "labelSide": "left" },
+        { "name": "Agasthyarkoodam", "note": "1,868 m", "lat": 8.6176, "lon": 77.2475, "labelSide": "right" }
+      ],
+      "marks": [
+        { "text": "KERALA", "lat": 8.6, "lon": 77.17 },
+        { "text": "TAMIL NADU", "lat": 8.675, "lon": 77.28 }
+      ],
+      "note": "Place points are approximate and the trail line is a sketch, not for navigation. Published distances differ: 14 to 20 km for day one, and about 42 to 56 km in total."
+    },
+    "days": [
+      {
+        "day": 1,
+        "title": "Bonacaud → Athirumala, 16 to 20 km",
+        "points": [
+          "The portal gives an 8 AM start. An earlier season's rule was to report from 7 AM. Follow the time on your ticket.",
+          "ID and bag check, then forest and grassland, with streams on the way.",
+          "Muttidichan Theri is the steep climb before camp."
+        ],
+        "night": "Athirumala camp shed",
+        "climb": 0.55
+      },
+      {
+        "day": 2,
+        "title": "Athirumala → summit → Athirumala",
+        "points": [
+          "Start early. Sources give 6 to 10 km from camp to the top, all of it uphill.",
+          "Pongalappara comes first, then rocky stretches. Hold the forest department ropes on the last climb.",
+          "A full-length statue of Agasthya Muni stands at the summit."
+        ],
+        "note": "Published cut-offs from an earlier season: no summit entry after 11 AM, and start down before 1:30 PM. Ask your guide for this year's times.",
+        "night": "Athirumala camp shed",
+        "climb": 1
+      },
+      {
+        "day": 3,
+        "title": "Athirumala → Bonacaud",
+        "points": [
+          "Same trail back. Leave early so you don't miss your ride.",
+          "In 2026, trekkers back at camp by about 2 PM on day two could walk out the same day. For most people the third day is safer."
+        ],
+        "climb": 0
+      }
+    ],
+    "documents": ["Printed ticket", "Original photo ID used for booking", "Medical fitness certificate (original)", "Consent letter, if aged 14 to 18"],
+    "documentsNote": "Don't get the certificate too early. In 2026 it had to come from a modern medicine (allopathy) doctor within 7 days before the trek.",
+    "reach": [
+      {
+        "title": "By hired car or your own",
+        "points": [
+          "Thiruvananthapuram → Nedumangad → Chullimanoor → Vithura → Bonacaud.",
+          "About 61 km. Vehicles can go up to the picket station.",
+          "The easiest way to make the morning reporting time."
+        ]
+      },
+      {
+        "title": "By KSRTC",
+        "points": [
+          "A 5:00 AM bus is listed from Thampanoor, reaching Bonacaud about 7:30 AM.",
+          "The bus stop is 2 to 3 km before the picket station, so you walk the rest.",
+          "That is tight for an 8 AM start. Confirm the timing at the depot the day before."
+        ]
+      }
+    ],
+    "costs": [
+      { "item": "Trek pass", "what": "2026 fee, which covered the camp stay in the 2025 season. 2027 not announced.", "amount": "₹3,000", "status": "verified" },
+      { "item": "Food for 3 days", "what": "Canteens at Bonacaud and Athirumala in past seasons, paid separately.", "amount": "Ask at booking", "status": "unknown" },
+      { "item": "Travel to Bonacaud", "what": "KSRTC, or a hired car shared by the group.", "amount": "Get a quote", "status": "unknown" },
+      { "item": "Night before the trek", "what": "Room in Thiruvananthapuram or Vithura.", "amount": "Your choice", "status": "unknown" },
+      { "item": "Doctor's certificate", "what": "Depends on the clinic.", "amount": "Ask clinic", "status": "unknown" }
+    ],
+    "costsNote": "We don't print a total, because only the pass price could be confirmed. Private operators charge more than the pass price. Check that the permit is included and in your name before you pay anyone.",
+    "notAllowed": [
+      "Plastic bags, bottles and packets",
+      "Alcohol and drugs",
+      "Cigarettes and smoking",
+      "Cooking in the forest",
+      "Puja items and rituals",
+      "Picking medicinal plants",
+      "Leaving your group or guide",
+      "Bathing in the streams"
+    ],
+    "packing": [
+      "Worn-in shoes with good grip",
+      "Backpack with a rain cover",
+      "Steel water bottle",
+      "Snacks in cloth, paper or steel",
+      "Warm layer for the camp",
+      "Light rain jacket",
+      "Two quick-dry sets, extra socks",
+      "Light blanket or sleeping sheet",
+      "Headlamp and spare batteries",
+      "Power bank",
+      "Your own medicines, blister care",
+      "ORS sachets",
+      "Leech socks",
+      "Cap and sunscreen",
+      "Cash in small notes",
+      "Cloth bag to bring waste back"
+    ],
+    "packingNote": "Don't depend on your phone. Reports on signal at the camp differ, so tell your family the plan and your return day before you start.",
+    "training": [
+      { "k": "Week 1", "v": "Walk 5 km on four days. Climb stairs for 15 minutes on two days. Wear your trek shoes." },
+      { "k": "Week 2", "v": "Walk 8 km on four days with a 4 to 5 kg bag. Climb stairs for 20 to 25 minutes on two days." },
+      { "k": "Week 3", "v": "One 12 to 15 km hill walk, then an easy walk the next day." },
+      { "k": "Trek week", "v": "Short walks only. Sleep well. Get the certificate." }
+    ],
+    "trainingNote": "This is our general suggestion for someone already active. If you're starting from zero, take six weeks or more and choose a later date. If you have a heart, breathing, blood pressure or knee problem, are pregnant, or had recent surgery, speak to your doctor before you book.",
+    "safety": [
+      "This is wild elephant and bear country. Stay with the guide, walk quietly and never go off alone.",
+      "On the ropes, go one at a time and keep three points of contact. If the rock is wet, listen to the guide.",
+      "If you feel dizzy, breathless or have chest pain, stop and tell the guide at once.",
+      "The department can stop the trek for bad weather or animal risk. Keep a spare day."
+    ],
+    "contacts": [
+      { "k": "Wildlife Warden's office, PTP Nagar, Thiruvananthapuram", "v": "0471-2360762 (from trek websites; confirm before you rely on it)" },
+      { "k": "Emergency", "v": "112" }
+    ],
+    "todo": "Your to-do today: register on the portal, collect everyone's ID details, sort out a RuPay card or net banking, and go for a walk.",
+    "pdf": "/pdf/agasthyarkoodam-2027.pdf"
+  },
+  "disclaimer": "This is a sample plan for reference only, prepared on 23 December 2026. It is not an official Forest Department document. Dates, fees, limits, timings and rules can change without notice. Verify everything on the official portal before you book or travel. Pictures are illustrations. This is a hard trek in a protected forest. Plan for your own health and fitness, and travel at your own risk."
+}

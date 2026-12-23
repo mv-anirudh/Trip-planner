@@ -13,8 +13,8 @@ function shortLinks() {
         return (page.shortSlugs ?? []).map((s) => ({ source: `/${s}`, destination: `${base}/${page.slug}`, permanent: false }));
       });
   };
-  // trips live at /<slug>, event guides at /events/<slug>
-  return [...read("trips", ""), ...read("events", "/events")];
+  // trips live at /<slug>, event guides at /events/<slug>, trek guides at /treks/<slug>
+  return [...read("trips", ""), ...read("events", "/events"), ...read("treks", "/treks")];
 }
 
 const nextConfig: NextConfig = {

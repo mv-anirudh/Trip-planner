@@ -692,3 +692,25 @@
   .js .plan-card { opacity: 1 !important; }
   .hero-sky { display: none; }
 }
+
+/* treks: mist drifts between the ridges, and the peaks on the height chart rise from the ground */
+@keyframes kk-mist {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(60px); }
+}
+@keyframes kk-peak {
+  from { transform: scaleY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .mist { animation: kk-mist 14s ease-in-out infinite alternate both; }
+  .js .mist-b { animation-duration: 19s; animation-direction: alternate-reverse; }
+  [data-offscreen] .mist { animation-play-state: paused; }
+  .js .height-chart:not([data-inview]) .peak { transform: scaleY(0); }
+  .js .height-chart[data-inview] .peak {
+    transform-origin: 50% 100%;
+    animation: kk-peak 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 110ms);
+  }
+  .js .training[data-reveal="rise"]:not([data-inview]) > li { opacity: 0; }
+  .js .training[data-reveal="rise"][data-inview] > li { animation: kk-fade-up 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0) * 100ms); }
+}

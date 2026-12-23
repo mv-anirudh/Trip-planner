@@ -3,10 +3,12 @@ import { Kuttan } from "@/components/brand/Kuttan";
 import { LogoLink } from "@/components/brand/Logo";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { EventBanner } from "@/components/events/EventBanner";
+import { TreksBanner } from "@/components/treks/TreksBanner";
 import { HeroTour } from "@/components/home/HeroTour";
 import { MoodPicker } from "@/components/home/MoodPicker";
 import { PosterCard } from "@/components/home/TripCard";
 import { TripsArrival } from "@/components/home/TripsArrival";
+import { ScrollCue } from "@/components/trip/ScrollCue";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,6 +16,7 @@ import { summarise, thousands } from "@/lib/catalog";
 import { upcomingEvents } from "@/lib/events";
 import { SITE, siteUrl } from "@/lib/site";
 import { ev } from "@/lib/track";
+import { publishedTreks } from "@/lib/treks";
 import { publishedTrips } from "@/lib/trips";
 
 export default function Home() {
@@ -46,18 +49,25 @@ export default function Home() {
   });
   // what's on soon: shown above the trips until its night is over
   const events = upcomingEvents();
+  const treks = publishedTreks();
   return (
     <>
       <TripsArrival />
+      <ScrollCue target="trips" label="See the trips" labelMl="താഴേക്ക്" phoneOnly aboveBar={false} />
       <HeroTour
         slides={slides}
         total={total}
         nav={
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
             <LogoLink tone="inherit" />
-            <Link href="/about" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
-              About
-            </Link>
+            <nav aria-label="Sections" className="flex items-center">
+              <Link href="/treks" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
+                Treks
+              </Link>
+              <Link href="/about" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
+                About
+              </Link>
+            </nav>
           </div>
         }
       />
@@ -70,7 +80,8 @@ export default function Home() {
             ))}
           </section>
         )}
-        <div>
+        <TreksBanner lead={treks[0]} />
+        <div className="mt-10">
           <MoodPicker picks={picks}>
             <Kuttan pose="idle" className="h-20 w-auto shrink-0" />
           </MoodPicker>
