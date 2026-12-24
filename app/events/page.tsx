@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { EventBanner } from "@/components/events/EventBanner";
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
 
 export default function Events() {
   const guides = publishedEvents();
+  // with a single guide there is nothing to choose from: open it
+  if (guides.length === 1) redirect(`/events/${guides[0].slug}`);
   return (
     <>
       <SiteHeader />
