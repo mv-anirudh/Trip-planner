@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { FILTERS, type FilterId } from "@/lib/catalog";
 import { ev } from "@/lib/track";
 
-export type Entry = { slug: string; tags: FilterId[]; card: ReactNode };
+export type Entry = { slug: string; tags: FilterId[]; /** Lower-case names of the trip and its stops, for search. */ text: string; card: ReactNode };
 
 const noChange = () => () => {};
 
@@ -20,7 +20,9 @@ export function TripExplorer({ entries }: { entries: Entry[] }) {
   const filter = chosen ? chosen.filter : new URLSearchParams(address).get("filter");
 
   const active = FILTERS.find((f) => f.id === filter)?.id ?? null;
-  const shown = active ? entries.filter((e) => e.tags.includes(active)) : entries;
+  const [query, setQuery] = useState("");
+  const wanted = query.trim().toLowerCase();
+  const shown = entries.filter((e) => (!active || e.tags.includes(active)) && (!wanted || e.text.includes(wanted)));
   const offered = FILTERS.filter((f) => entries.some((e) => e.tags.includes(f.id)));
 
   function pick(next: FilterId | null) {
@@ -36,6 +38,19 @@ export function TripExplorer({ entries }: { entries: Entry[] }) {
 
   return (
     <>
+      <h2 className="sr-only">Find a trip</h2>
+      <label htmlFor="trip-search" className="sr-only">
+        Search trips by place
+      </label>
+      <input
+        id="trip-search"
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search a place: Shimla, ഊട്ടി…"
+        autoComplete="off"
+        className="mb-3 min-h-12 w-full max-w-md rounded-full border-2 border-ink/30 bg-paper px-5 text-base font-semibold text-ink placeholder:text-ink-soft focus:border-ink"
+      />
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter the trips">
         {[{ id: null, label: "All" }, ...offered].map((f) => {
           const on = active === f.id;
@@ -51,7 +66,7 @@ export function TripExplorer({ entries }: { entries: Entry[] }) {
                 on ? "border-ink bg-ink text-sun" : "border-ink/30 bg-paper text-ink hover:border-ink"
               }`}
             >
-              {f.label}
+              <span lang="ml">{f.label}</span>
               <span className={`tabular text-sm ${on ? "text-sun/80" : "text-ink-soft"}`}>{count}</span>
             </button>
           );
@@ -59,7 +74,7 @@ export function TripExplorer({ entries }: { entries: Entry[] }) {
       </div>
 
       <p className="mt-5 text-sm font-semibold text-ink-soft" aria-live="polite">
-        {active ? `${shown.length} of ${entries.length} trips` : `${entries.length} trips`}. Budgets are estimates, per person.
+        {active || wanted ? `${shown.length} of ${entries.length} trips` : `${entries.length} trips`}. Budgets are estimates, per person.
       </p>
 
       <ul className="poster-grid mt-3">
@@ -70,6 +85,15 @@ export function TripExplorer({ entries }: { entries: Entry[] }) {
           </li>
         ))}
       </ul>
+      {shown.length === 0 && (
+        <div className="rounded-[28px] bg-paper p-6">
+          <p className="text-xl font-extrabold">No trip matches that yet</p>
+          <p className="mt-1 leading-snug text-ink-soft">Try another place, or clear the search and filters.</p>
+          <button type="button" onClick={() => { setQuery(""); pick(null); }} className="mt-4 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-bold text-sun active:scale-[0.97]">
+            Show all trips
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { CoffeeLink } from "@/components/brand/CoffeeLink";
 import { Kuttan } from "@/components/brand/Kuttan";
-import { LogoLink } from "@/components/brand/Logo";
+import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { HillEdge } from "@/components/scenery/HillEdge";
 import { HeroScene } from "@/components/scenery/HeroScene";
@@ -33,8 +33,8 @@ export default function About() {
           <HeroScene scene="home" />
         </Reveal>
         <HillEdge />
-        <div className="relative z-[2] mx-auto max-w-5xl px-4 pt-3 sm:px-6">
-          <LogoLink />
+        <div className="relative z-[2]">
+          <SiteHeader />
         </div>
         <div className="hero-copy relative z-[2] mx-auto flex max-w-5xl items-end gap-4 px-5 pt-8 pb-[min(50vw,280px)] sm:px-6 md:pb-[clamp(220px,22vw,360px)]">
           <h1 className="flex-1" style={{ "--d": 0 } as CSSProperties}>
@@ -48,7 +48,7 @@ export default function About() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
+      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
         <section aria-labelledby="every-plan">
           <SectionHeading id="every-plan" en="On every plan" ml="ഓരോ plan-ലും" />
           <ul className="grid gap-x-8 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export default function About() {
           <div className="flex flex-col gap-4 text-lg leading-relaxed">
             <p>
               Each plan is researched for the season, road closures, train and bus timings, and current prices, then checked again before the reel goes up. The date it was
-              last checked is on every page.
+              last checked is on every page. We haven&apos;t travelled these trips ourselves.
             </p>
             <p>
               Treat it as a solid starting point, not a booking. Prices are estimates and roads change, so confirm stays and conditions before you go.

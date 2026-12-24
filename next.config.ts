@@ -18,8 +18,6 @@ function shortLinks() {
 }
 
 const nextConfig: NextConfig = {
-  // The stylesheet is small; inlining it saves a render-blocking round trip on slow mobile data.
-  experimental: { inlineCss: true },
   async redirects() {
     return shortLinks();
   },

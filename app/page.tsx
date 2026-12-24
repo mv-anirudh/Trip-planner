@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Kuttan } from "@/components/brand/Kuttan";
-import { LogoLink } from "@/components/brand/Logo";
+import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { EventBanner } from "@/components/events/EventBanner";
 import { TreksBanner } from "@/components/treks/TreksBanner";
 import { HeroTour } from "@/components/home/HeroTour";
 import { MoodPicker } from "@/components/home/MoodPicker";
 import { PosterCard } from "@/components/home/TripCard";
-import { TripsArrival } from "@/components/home/TripsArrival";
 import { ScrollCue } from "@/components/trip/ScrollCue";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -52,27 +51,15 @@ export default function Home() {
   const treks = publishedTreks();
   return (
     <>
-      <TripsArrival />
       <ScrollCue target="trips" label="See the trips" labelMl="താഴേക്ക്" phoneOnly aboveBar={false} />
       <HeroTour
         slides={slides}
         total={total}
-        nav={
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
-            <LogoLink tone="inherit" />
-            <nav aria-label="Sections" className="flex items-center">
-              <Link href="/treks" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
-                Treks
-              </Link>
-              <Link href="/about" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
-                About
-              </Link>
-            </nav>
-          </div>
-        }
+        nav={<SiteHeader tone="inherit" />}
       />
 
       <main id="trips" className="mx-auto max-w-5xl scroll-mt-4 px-5 pt-4 sm:px-6 sm:pt-10">
+        <span id="main" tabIndex={-1} />
         {events.length > 0 && (
           <section aria-label="Coming up" className="mb-10 flex flex-col gap-4">
             {events.map((g) => (
@@ -110,7 +97,7 @@ export default function Home() {
             <a href={SITE.instagram} rel="noopener" className="font-bold underline decoration-2 underline-offset-4">
               {SITE.handle}
             </a>{" "}
-            follow ചെയ്തോ. Reel വരുന്ന അന്ന് തന്നെ plan ഇവിടെ ഉണ്ടാകും.
+            <span lang="ml">follow ചെയ്തോ. Reel വരുന്ന അന്ന് തന്നെ plan ഇവിടെ ഉണ്ടാകും.</span>
           </p>
         </div>
       </main>

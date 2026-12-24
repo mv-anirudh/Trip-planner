@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LogoLink } from "@/components/brand/Logo";
+import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { PosterCard } from "@/components/home/TripCard";
 import { TripExplorer } from "@/components/home/TripExplorer";
@@ -19,17 +18,13 @@ export default function Trips() {
     .sort((a, b) => b.order - a.order)
     .map((trip) => {
       const { slug, tags } = summarise(trip);
-      return { slug, tags, card: <PosterCard trip={trip} /> };
+      const text = [trip.title, trip.titleMl, ...trip.places.flatMap((p) => [p.name, p.nameMl]), ...trip.route.stops.flatMap((s) => [s.name, s.nameMl])].join(" ").toLowerCase();
+      return { slug, tags, text, card: <PosterCard trip={trip} prefetch={false} /> };
     });
   return (
     <>
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
-        <LogoLink />
-        <Link href="/about" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
-          About
-        </Link>
-      </div>
-      <main className="mx-auto max-w-5xl px-5 pt-5 sm:px-6 sm:pt-8">
+      <SiteHeader />
+      <main id="main" className="mx-auto max-w-5xl px-5 pt-5 sm:px-6 sm:pt-8">
         <SectionHeading as="h1" id="all-trips-heading" en="All trips" ml="എല്ലാ യാത്രകളും" />
         <TripExplorer entries={entries} />
       </main>

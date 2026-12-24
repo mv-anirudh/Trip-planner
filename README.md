@@ -98,6 +98,10 @@ Event guides (New Year's Eve, a festival week) are not trips: they live in `cont
 
 `npm test` checks every guide file and that every pin sits on its map.
 
+## Information pages
+
+`/faq`, `/contact`, `/privacy` and `/terms` use `components/info/InfoPage.tsx`. Update `/privacy` whenever the site starts collecting anything or changes a third-party service (for example when the host moves to Cloudflare or an interest form is added). Listing and information pages share `components/brand/SiteHeader.tsx`.
+
 ## Deploy on Vercel
 
 1. Import the GitHub repo at vercel.com/new. The defaults work (framework: Next.js).

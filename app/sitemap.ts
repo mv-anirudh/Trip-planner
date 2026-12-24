@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: new URL("/", base).toString() },
     { url: new URL("/trips", base).toString() },
-    { url: new URL("/about", base).toString() },
+    ...["/about", "/faq", "/contact", "/privacy", "/terms"].map((p) => ({ url: new URL(p, base).toString() })),
     ...publishedTrips().map((t) => ({ url: new URL(`/${t.slug}`, base).toString() })),
     { url: new URL("/events", base).toString() },
     ...publishedEvents().map((g) => ({ url: new URL(`/events/${g.slug}`, base).toString() })),

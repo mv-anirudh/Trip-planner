@@ -68,7 +68,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <Ml className="font-poster-ml text-lg">{g.stampMl}</Ml>
         <span className="sr-only"> ({g.stamp})</span>
       </p>
-      <h1 className="mt-5 font-poster text-[clamp(3.6rem,19vw,6rem)] text-paper">
+      <h1 className="mt-5 font-poster text-[clamp(3rem,18vw,6rem)] text-paper">
         <span className="block">{g.titleLines[0]}</span>
         <span className="year-glow block text-sun">{year}</span>
         <span className="block">{g.titleLines[2]}</span>
@@ -100,8 +100,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <div className="relative z-[2] mx-auto flex max-w-6xl items-center justify-between px-4 pt-3 sm:px-6">
           <LogoLink tone="light" />
           <Link
-            href="/#trips"
-            scroll={false}
+            href="/trips"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper py-1 pr-4 pl-3 text-sm font-extrabold text-ink shadow-[0_8px_18px_-8px_rgb(0_0_0/0.5)] transition-transform duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 active:scale-[0.97]"
           >
             <Icon name="back" size={16} /> All trips
@@ -122,7 +121,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <HillEdge />
       </div>
 
-      <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-14 sm:px-6">
+      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-14 sm:px-6">
         <section aria-labelledby="before">
           <SectionHeading id="before" en="Before you go" ml="പോകും മുമ്പ്" />
           <div className="grid gap-4 md:grid-cols-2">

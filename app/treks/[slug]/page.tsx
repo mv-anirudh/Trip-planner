@@ -75,6 +75,7 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
         <Reveal kind="loop">
           <MistyHills statue={t.slug === "agasthyarkoodam"} />
         </Reveal>
+        <div className="absolute inset-x-0 top-0 h-[84%] bg-[linear-gradient(180deg,rgb(16_48_63/0.68)_0%,rgb(16_48_63/0.66)_78%,rgb(16_48_63/0)_100%)]" aria-hidden="true" />
         <div className="relative z-[2] mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
           <LogoLink tone="light" />
           <Link
@@ -88,7 +89,7 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
           {g && (
             <p className="inline-block -rotate-2 rounded-md bg-sun px-3 py-1 text-sm font-extrabold tracking-wide text-ink uppercase">Full plan 2027</p>
           )}
-          <h1 className="mt-4 font-poster text-[clamp(3.2rem,15vw,6.5rem)] leading-[0.9] break-words [text-shadow:0_4px_0_#165e3f]">{t.name}</h1>
+          <h1 className={`mt-4 font-poster leading-[0.9] break-words [text-shadow:0_4px_0_#165e3f] ${t.name.length > 11 ? "text-[clamp(1.7rem,9vw,6rem)]" : "text-[clamp(3.2rem,15vw,6.5rem)]"}`}>{t.name}</h1>
           <Ml className="mt-2 block text-xl font-extrabold text-sun sm:text-2xl">{t.hookMl}</Ml>
           <p className="mt-3 max-w-[44ch] text-lg leading-snug font-semibold">{t.hook}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -111,7 +112,7 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
         <HillEdge />
       </div>
 
-      <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-10 sm:px-6">
+      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-10 sm:px-6">
         {g && (
           <div className="flex gap-3 rounded-2xl bg-warn px-4 py-3.5">
             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-red-deep text-white" aria-hidden="true">
@@ -204,7 +205,7 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
             <li key={s.text} className="flex gap-3.5">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-extrabold text-sun tabular-nums">{i + 1}</span>
               <p className="leading-snug">
-                <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-xs font-extrabold tracking-wide uppercase ${s.when === "Now" ? "bg-red text-white" : "bg-tip text-ink"}`}>{s.when}</span>
+                <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-xs font-extrabold tracking-wide uppercase ${s.when === "Now" ? "bg-red-deep text-white" : "bg-tip text-ink"}`}>{s.when}</span>
                 {s.text}
               </p>
             </li>
@@ -229,7 +230,7 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
         <ol className="flex flex-col gap-4">
           <li className={`${card} flex gap-4`}>
             <DayBadge n={0} />
-            <div>
+            <div className="min-w-0 flex-1">
               <h3 className="text-xl font-extrabold">{g.dayBefore.title}</h3>
               <Bullets items={g.dayBefore.points} />
             </div>
@@ -359,7 +360,7 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
 function DayBadge({ n }: { n: number }) {
   return (
     <span className="grid h-14 w-14 shrink-0 place-content-center rounded-2xl bg-ink text-center leading-none">
-      <span className="text-[0.625rem] font-extrabold tracking-widest text-paper">DAY</span>
+      <span className="text-[0.6875rem] font-extrabold tracking-wider text-paper">DAY</span>
       <span className="mt-0.5 text-2xl font-extrabold text-orange">{n}</span>
     </span>
   );

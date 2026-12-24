@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Kuttan } from "@/components/brand/Kuttan";
-import { LogoLink } from "@/components/brand/Logo";
+import { SiteHeader } from "@/components/brand/SiteHeader";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
 import { publishedTrips } from "@/lib/trips";
@@ -9,10 +9,8 @@ export default function NotFound() {
   const trips = publishedTrips();
   return (
     <div className="grain min-h-svh" style={{ background: "linear-gradient(180deg, #fbdca8 0%, #f7eed6 60%)" }}>
-      <div className="mx-auto max-w-5xl px-4 pt-3 sm:px-6">
-        <LogoLink />
-      </div>
-      <main className="relative z-[2] mx-auto flex max-w-3xl flex-col items-start px-5 pt-10 pb-16 sm:px-6">
+      <SiteHeader />
+      <main id="main" className="relative z-[2] mx-auto flex max-w-3xl flex-col items-start px-5 pt-10 pb-16 sm:px-6">
         <Kuttan pose="idle" className="h-44 w-auto" />
         <p className="mt-4 inline-block -rotate-2 rounded-md bg-ink px-3 py-1 text-sun">
           <Ml className="font-poster-ml text-2xl">വഴി തെറ്റി!</Ml>
@@ -31,7 +29,7 @@ export default function NotFound() {
             </li>
           ))}
         </ul>
-        <Link href="/" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-bold text-sun">
+        <Link href="/trips" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-bold text-sun">
           All trips
         </Link>
       </main>

@@ -10,7 +10,7 @@ export function TreksBanner({ lead }: { lead?: Trek }) {
     <Link
       href="/treks"
       className="group grain on-dark relative block overflow-hidden rounded-[28px] text-paper shadow-[0_18px_40px_-24px_rgb(29_27_24/0.6)] transition-transform duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1"
-      style={{ background: "linear-gradient(180deg, #2f6f8f 0%, #5f9bb5 100%)" }}
+      style={{ background: "linear-gradient(180deg, #1f506a 0%, #33647f 100%)" }}
     >
       <svg viewBox="0 0 600 120" preserveAspectRatio="xMaxYMax slice" className="absolute inset-x-0 bottom-0 h-20 w-full sm:inset-0 sm:h-full" aria-hidden="true">
         <circle cx="470" cy="38" r="20" fill="#fff6cf" opacity="0.9" />
@@ -24,7 +24,7 @@ export function TreksBanner({ lead }: { lead?: Trek }) {
         <p className="max-w-[40ch] leading-snug font-semibold">
           {lead.name}: booking, day plan, packing and training, all in one place.
         </p>
-        <Ml className="font-bold text-paper/85">{lead.hookMl}</Ml>
+        <Ml className="font-bold text-paper">{lead.hookMl}</Ml>
         <span className="mt-2 inline-flex items-center gap-1.5 font-extrabold underline decoration-sun decoration-2 underline-offset-4">
           See the treks <Icon name="arrow" size={17} />
         </span>

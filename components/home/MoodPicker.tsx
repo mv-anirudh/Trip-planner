@@ -90,7 +90,7 @@ export function MoodPicker({ picks, children }: { picks: Pick[]; children: React
         }`}
       >
         <Icon name={icon} size={18} />
-        {label}
+        <span lang="ml">{label}</span>
       </button>
     );
   };
@@ -101,7 +101,7 @@ export function MoodPicker({ picks, children }: { picks: Pick[]; children: React
         <h2 id="mood-heading" className="font-poster text-[clamp(3rem,15vw,5.5rem)] text-sun">
           Mood <Ml className="font-poster-ml normal-case">എന്താ?</Ml>
         </h2>
-        <p className="mt-2 max-w-[30ch] text-lg leading-snug font-semibold">ഒന്ന് തൊട്ടാൽ മതി, Kuttan നിനക്ക് ഒരു trip എടുത്ത് തരും.</p>
+        <p lang="ml" className="mt-2 max-w-[30ch] text-lg leading-snug font-semibold">ഒന്ന് തൊട്ടാൽ മതി, Kuttan നിനക്ക് ഒരു trip എടുത്ത് തരും.</p>
         <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Mood">
           {chip(null, "എന്തും ആവാം", "trick")}
           {moods.map((f) => chip(f.id, f.label, MOODS[f.id].icon))}
@@ -111,7 +111,7 @@ export function MoodPicker({ picks, children }: { picks: Pick[]; children: React
       <div className="relative z-[2] mx-auto mt-7 w-full max-w-[17rem] md:mt-0">
         <div className="mb-3 flex items-end gap-2">
           {children}
-          <p className="relative mb-4 rounded-2xl rounded-bl-sm bg-paper px-4 py-2.5 text-[0.9375rem] leading-snug font-bold text-ink">
+          <p lang="ml" className="relative mb-4 rounded-2xl rounded-bl-sm bg-paper px-4 py-2.5 text-[0.9375rem] leading-snug font-bold text-ink">
             {spinning ? "കറങ്ങുന്നു…" : mood ? MOODS[mood].says : ANY}
           </p>
         </div>
@@ -127,7 +127,7 @@ export function MoodPicker({ picks, children }: { picks: Pick[]; children: React
         <div className="mt-5 grid gap-2">
           <button type="button" onClick={spin} disabled={spinning || pool(mood).length < 2} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun px-3 text-[0.9375rem] font-extrabold text-ink transition-transform active:scale-95 disabled:opacity-60">
             <Icon name="replay" size={18} className={spinning ? "motion-safe:animate-spin" : ""} />
-            ഒന്ന് കറക്കി നോക്ക്
+            <span lang="ml">ഒന്ന് കറക്കി നോക്ക്</span>
           </button>
           <a href={whatsappHref(pick.message, pick.url)} rel="noopener" {...ev("Share pick", { trip: pick.slug })} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-paper px-3 text-[0.9375rem] font-extrabold text-ink transition-transform active:scale-95">
             <Icon name="whatsapp" size={18} />

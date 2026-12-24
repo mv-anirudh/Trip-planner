@@ -4,7 +4,7 @@ export function Disclaimer({ trip }: { trip: Trip }) {
   return (
     <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
       <p>
-        This is a sample itinerary for planning reference only. Prices, timings, road access and closures change with season and weather. Verify with official sources before you travel.
+        This is a researched sample itinerary for planning reference only; we haven&apos;t travelled it ourselves. Prices, timings, road access and closures change with season and weather. Verify with official sources before you travel.
         Travel at your own risk.
       </p>
       <p className="mt-1.5">

@@ -13,6 +13,8 @@ import { MoreDays } from "@/components/trip/MoreDays";
 import { ReelLinks } from "@/components/trip/ReelLinks";
 import { RouteMap } from "@/components/trip/RouteMap";
 import { ScrollCue } from "@/components/trip/ScrollCue";
+import { SectionNav } from "@/components/trip/SectionNav";
+import { JsonLd } from "@/components/info/JsonLd";
 import { StickyBar } from "@/components/trip/StickyBar";
 import { siteUrl } from "@/lib/site";
 import { getTrip, publishedTrips } from "@/lib/trips";
@@ -47,8 +49,27 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
   return (
     <div style={{ "--trip-accent": trip.accent } as CSSProperties}>
       <div className="read-progress no-print fixed inset-x-0 top-0 z-50 h-1 origin-left bg-red" aria-hidden="true" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TouristTrip",
+          name: trip.title,
+          description: trip.hook,
+          url: shareUrl,
+          itinerary: trip.route.stops.map((s) => ({ "@type": "Place", name: s.name, geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lon } })),
+        }}
+      />
       <Hero trip={trip} shareUrl={shareUrl} />
-      <main className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
+      <SectionNav
+        items={[
+          { id: "glance", label: "At a glance" },
+          { id: "route", label: "Map" },
+          { id: "days", label: "Days" },
+          { id: "budget", label: "Budget" },
+          { id: "before", label: "Before you go" },
+        ]}
+      />
+      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-16 px-5 pt-12 sm:px-6">
         <AtAGlance trip={trip} />
         <RouteMap trip={trip} />
         <DayTimeline trip={trip} />

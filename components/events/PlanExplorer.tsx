@@ -343,7 +343,7 @@ export function PlanExplorer({
     }`;
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-x-12 px-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] md:grid-rows-[auto_1fr]">
+    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-12 px-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] md:grid-rows-[auto_1fr]">
       <div className="md:col-start-1">{intro}</div>
 
       <div className="-mx-2 mt-8 md:sticky md:top-6 md:col-start-2 md:row-span-2 md:row-start-1 md:mx-0 md:mt-6 md:self-start">

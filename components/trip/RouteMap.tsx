@@ -90,7 +90,7 @@ export function RouteMap({ trip }: { trip: Trip }) {
                   }`}
                 >
                   <Ml className="text-[13px] leading-[1.45] font-bold">{p.nameMl}</Ml>
-                  <span className="text-[9px] font-bold tracking-wider text-ink-soft uppercase">{p.name}</span>
+                  <span className="text-[11px] font-bold tracking-wide text-ink-soft uppercase">{p.name}</span>
                 </span>
               )}
             </div>

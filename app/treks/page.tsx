@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Kuttan } from "@/components/brand/Kuttan";
-import { LogoLink } from "@/components/brand/Logo";
+import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { HillEdge } from "@/components/scenery/HillEdge";
 import { HeightChart } from "@/components/treks/HeightChart";
@@ -39,11 +39,9 @@ export default function Treks() {
         <Reveal kind="loop">
           <MistyHills />
         </Reveal>
-        <div className="relative z-[2] mx-auto flex max-w-5xl items-center justify-between px-4 pt-3 sm:px-6">
-          <LogoLink tone="light" />
-          <Link href="/#trips" scroll={false} className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold hover:underline">
-            All trips
-          </Link>
+        <div className="absolute inset-x-0 top-0 h-[68%] bg-[linear-gradient(180deg,rgb(16_48_63/0.68)_0%,rgb(16_48_63/0.66)_72%,rgb(16_48_63/0)_100%)]" aria-hidden="true" />
+        <div className="relative z-[2]">
+          <SiteHeader tone="light" />
         </div>
         <header className="hero-copy relative z-[2] [text-shadow:0_1px_12px_rgb(20_50_70/0.55)] mx-auto max-w-5xl px-5 pt-10 pb-40 sm:px-6 sm:pt-16 sm:pb-56">
           <p className="inline-block -rotate-2 rounded-md bg-sun px-3 py-1 text-ink">
@@ -59,17 +57,17 @@ export default function Treks() {
         <HillEdge />
       </div>
 
-      <main className="mx-auto max-w-5xl px-5 sm:px-6">
+      <main id="main" className="mx-auto max-w-5xl px-5 sm:px-6">
         {featured && featured.guide && (
           <section aria-labelledby="featured" className="relative z-[3] -mt-16">
             <Link
               href={trekHref(featured)}
               className="group grain on-dark relative block overflow-hidden rounded-[32px] bg-ink text-paper shadow-[0_30px_60px_-30px_rgb(29_27_24/0.7)]"
             >
-              <div className="relative z-[2] grid gap-6 p-6 sm:p-8 md:grid-cols-[1.3fr_1fr] md:items-end">
+              <div className="relative z-[2] grid grid-cols-[minmax(0,1fr)] gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
                 <div>
-                  <p className="text-sm font-extrabold tracking-wide text-sun uppercase">Booking soon · full guide</p>
-                  <h2 id="featured" className="mt-2 font-poster text-[clamp(2.6rem,12vw,4.6rem)] leading-[0.9] break-words">
+                  <p className="text-sm font-extrabold tracking-wide text-sun uppercase">Full guide · government permit</p>
+                  <h2 id="featured" className="mt-2 font-poster text-[clamp(1.4rem,7.6vw,3.4rem)] leading-[0.9] break-words md:text-[clamp(2rem,4.4vw,3.2rem)]">
                     {featured.name}
                   </h2>
                   <Ml className="mt-2 block text-xl font-bold text-paper/90">{featured.hookMl}</Ml>

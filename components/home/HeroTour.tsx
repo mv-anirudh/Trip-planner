@@ -42,7 +42,7 @@ export function HeroTour({ slides, total, nav }: { slides: Slide[]; total: numbe
 
   return (
     <header
-      className={`tour grain relative flex min-h-[max(42rem,92svh)] flex-col overflow-hidden md:min-h-[max(40rem,88svh)] ${pale ? "text-ink" : "on-dark text-paper"}`}
+      className={`tour grain relative flex min-h-[max(42rem,100svh)] flex-col overflow-hidden md:min-h-[max(40rem,88svh)] ${pale ? "text-ink" : "on-dark text-paper"}`}
       style={{ background: sky(slides[from]) }}
       onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {

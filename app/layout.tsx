@@ -58,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-sun">
+          Skip to content
+        </a>
         {children}
         {/* Visitor stats (Umami Cloud, no cookies). The budget planner keeps its choices in the
             ?query, so ignore the query and hash or every tap would count as a new page view. */}

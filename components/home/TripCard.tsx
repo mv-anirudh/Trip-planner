@@ -19,11 +19,11 @@ function sky(trip: Trip) {
 }
 
 /** A tall travel poster: the place on its own sky, then a ticket stub with the price and how long. */
-export function PosterCard({ trip }: { trip: Trip }) {
+export function PosterCard({ trip, prefetch }: { trip: Trip; prefetch?: boolean }) {
   const s = summarise(trip);
   const look = sky(trip);
   return (
-    <Link href={`/${trip.slug}`} {...ev("Open trip", { trip: trip.slug })} className="poster flex h-full flex-col rounded-[22px] bg-paper text-ink">
+    <Link href={`/${trip.slug}`} prefetch={prefetch} {...ev("Open trip", { trip: trip.slug })} className="poster flex h-full flex-col rounded-[22px] bg-paper text-ink">
       <span className={`grain poster-art relative isolate block aspect-[4/5] overflow-hidden rounded-t-[22px] ${look.text}`} style={look.card}>
         <PosterArt scene={trip.scene} className="poster-scene absolute inset-0 -z-10 h-full w-full" />
         <span className="absolute inset-x-0 top-0 -z-10 h-[40%]" style={look.fade} aria-hidden="true" />
