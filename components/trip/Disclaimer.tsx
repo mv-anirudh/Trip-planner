@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Trip } from "@/lib/schema";
 
 export function Disclaimer({ trip }: { trip: Trip }) {
@@ -5,7 +6,8 @@ export function Disclaimer({ trip }: { trip: Trip }) {
     <div className="text-[0.8125rem] leading-relaxed text-ink-soft">
       <p>
         This is a researched sample itinerary for planning reference only; we haven&apos;t travelled it ourselves. Prices, timings, road access and closures change with season and weather. Verify with official sources before you travel.
-        Travel at your own risk.
+        Travel at your own risk. See the{" "}
+        <Link href="/terms" className="underline">terms of use</Link>.
       </p>
       <p className="mt-1.5">
         Info last checked: {trip.infoChecked}
