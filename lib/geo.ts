@@ -71,6 +71,15 @@ function simplify(pts: [number, number][], tol: number): [number, number][] {
   return pts.filter((_, i) => keep[i]);
 }
 
+/**
+ * Drop a ring's repeated closing point: simplify() measures from the first point to the last, and a ring that
+ * never touches the frame edge (a whole state or island in view) would otherwise collapse to nothing.
+ */
+function openRing(ring: LonLat[]): LonLat[] {
+  const a = ring[0], b = ring[ring.length - 1];
+  return ring.length > 1 && a[0] === b[0] && a[1] === b[1] ? ring.slice(0, -1) : ring;
+}
+
 export type PreviewPin = {
   /** Stop numbers in this pin (close stops share one pin). */
   nums: number[];
@@ -78,7 +87,7 @@ export type PreviewPin = {
   nameMl: string;
   x: number;
   y: number;
-  label: "right" | "left" | "above" | "below" | "ne" | "nw" | null;
+  label: "right" | "left" | "above" | "below" | "ne" | "nw" | "sw" | null;
   /** When the travelling vehicle reaches it, in ms from the start of the route animation. */
   t: number;
 };
@@ -112,7 +121,7 @@ const km = (a: LonLat, b: LonLat) => {
 };
 const segLen = (pts: [number, number][]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
-export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): RoutePreview {
+export function routePreview(trip: Trip, opts: { renderWidth?: number; /** Keep every stop in the frame, even a far-off first one. */ frameAll?: boolean } = {}): RoutePreview {
   const { stops, lineGeoJSON } = trip.route;
   const stopPts = stops.map((s) => [s.lon, s.lat] as LonLat);
   const trailFeatures = lineGeoJSON.features.filter((f) => f.properties.mode !== "closed");
@@ -121,7 +130,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
   // If the start is far from everything else (Kochi → the hills, Kerala → Spiti),
   // frame the destination and point to the start from the map edge instead.
   const far = new Set<number>();
-  if (stops.length >= 3) {
+  if (stops.length >= 3 && !opts.frameAll) {
     const rest = stopPts.slice(1);
     let restSpan = 0;
     for (const a of rest) for (const b of rest) restSpan = Math.max(restSpan, km(a, b));
@@ -189,7 +198,8 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
       if (!ring.some(([x, y]) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) && !ringCovers(ring, box)) continue;
       const clipped = clipRing(ring, box);
       if (clipped.length < 3) continue;
-      d += fmt(simplify(clipped.map(P), 1.2), true);
+      const pts = simplify(openRing(clipped).map(P), 1.2);
+      if (pts.length > 2) d += fmt(pts, true);
     }
     if (d) outStates.push({ name: f.properties.ST_NM, d, home: f.properties.ST_NM === homeState });
   }
@@ -210,7 +220,8 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
         if (!ring.some(([x, y]) => x >= lb[0] && x <= lb[2] && y >= lb[1] && y <= lb[3]) && !ringCovers(ring, lb)) continue;
         const clipped = clipRing(ring, lb);
         if (clipped.length < 3) continue;
-        d += fmt(simplify(clipped.map(L), 0.6), true);
+        const pts = simplify(openRing(clipped).map(L), 0.6);
+        if (pts.length > 2) d += fmt(pts, true);
       }
       if (d) shapes.push({ name: f.properties.ST_NM, d });
     }
@@ -325,6 +336,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number } = {}): R
       ["above", [px - w / 2, py - 17 - h, px + w / 2, py - 17]],
       ["ne", [px + 6, py - 15 - h, px + 6 + w, py - 15]],
       ["nw", [px - 6 - w, py - 15 - h, px - 6, py - 15]],
+      ["sw", [px - 6 - w, py + 15, px - 6, py + 15 + h]],
     ];
     labels.set(gi, null);
     for (const [side, r] of tries) {
@@ -412,10 +424,8 @@ export function eventMap(bounds: [LonLat, LonLat], home: string, places: { lon: 
       const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as LonLat[][][];
       const d = polys
         .flatMap((poly) => poly)
-        // drop a ring's repeated closing point: simplify() measures from the first point to the last,
-        // and a ring that never touches the frame edge would otherwise collapse to nothing
         .map((ring) => clipRing(ring, box))
-        .map((ring) => (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? ring.slice(0, -1) : ring))
+        .map(openRing)
         .map((ring) => simplify(ring.map(project), 0.5))
         .filter((ring) => ring.length > 2)
         .map((ring) => `M${ring.map(([x, y]) => `${r(x)} ${r(y)}`).join("L")}Z`)
@@ -431,4 +441,39 @@ export function eventMap(bounds: [LonLat, LonLat], home: string, places: { lon: 
     return { x: r(x), y: r(y) };
   });
   return { width, height, land, pins };
+}
+
+/* ---------- flight map ---------- */
+
+/**
+ * The flight section's map: each non-stop hub and each Kerala connection as a gently bowed arc.
+ * `trip` is the path the plane flies: the first origin to its hub, then on to the destination.
+ */
+export function flightMap(f: NonNullable<Trip["flights"]>) {
+  const m = eventMap(f.bounds, "Kerala", [f.to, ...f.hubs, ...f.origins]);
+  const [to, ...rest] = m.pins;
+  const hubPins = rest.slice(0, f.hubs.length), originPins = rest.slice(f.hubs.length);
+  type P = { x: number; y: number };
+  const curve = (a: P, b: P) => {
+    // bow every arc upwards by a tenth of its length
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    return `Q${((a.x + b.x) / 2).toFixed(1)},${((a.y + b.y) / 2 - len * 0.1).toFixed(1)} ${b.x},${b.y}`;
+  };
+  const arc = (a: P, b: P) => `M${a.x},${a.y} ${curve(a, b)}`;
+  const hubOf = (code: string) => {
+    const i = f.hubs.findIndex((h) => h.code === code);
+    if (i < 0) throw new Error(`flights: no hub with code ${code}`);
+    return hubPins[i];
+  };
+  const firstHub = hubOf(f.origins[0].via);
+  return {
+    width: m.width,
+    height: m.height,
+    land: m.land,
+    to,
+    hubs: hubPins.map((p) => ({ ...p, d: arc(p, to) })),
+    origins: originPins.map((p, i) => ({ ...p, d: arc(p, hubOf(f.origins[i].via)) })),
+    via: arc(firstHub, to),
+    trip: `${arc(originPins[0], firstHub)} ${curve(firstHub, to)}`,
+  };
 }

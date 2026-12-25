@@ -532,6 +532,8 @@
 .meghalaya-lift { transform: translateY(-120px); }
 /* Lakshadweep's sea rises into view above the fold on a laptop */
 .laksh-lift, .laksh-sun { transform: translateY(-190px); }
+/* and the Andamans' bay and beach */
+.radha-lift { transform: translateY(-150px); }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -551,6 +553,8 @@
   /* Lakshadweep: higher still, so the boat clears the bottom bar */
   .laksh-lift, .laksh-sun { transform: translateY(-250px); }
   .laksh-sun { translate: 14% 0; }
+  /* the Andamans: the ship and the first tree share the narrow view */
+  .radha-lift { transform: translateY(-200px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -569,6 +573,9 @@
   .pahal-sun { translate: 19% 0; }
   /* Lakshadweep: the sun, the ship, the islet and the boat stand to the right of the title */
   .laksh-aside { transform: translateX(250px); }
+  /* the Andamans: the ship, the headland and the trees stand to the right of the title */
+  .radha-aside { transform: translateX(220px); }
+  .radha-ship { transform: translateX(150px); }
   .laksh-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */

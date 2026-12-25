@@ -8,6 +8,7 @@ import { Homestay } from "@/components/scenery/Homestay";
 import { LagoonBoat, Palm, PassengerShip } from "@/components/scenery/Lakshadweep";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
+import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd } from "@/components/scenery/shapes";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
@@ -411,4 +412,26 @@ const lakshadweep: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep };
+/* Andaman: the ship from Chennai in a turquoise bay, the flight home above, white sand and rainforest trees. */
+const radhanagar: ReactNode = (
+  <>
+    <path d={`${cloudPath(70, 196, 0.6)} ${cloudPath(270, 236, 0.5)}`} fill="#fff" opacity="0.7" />
+    <g transform="translate(214 158) rotate(-8) scale(0.7)" fill="#fffaee">
+      <path d="M2,0 Q0,-5 -10,-5 H-16 L-30,-22 H-36 L-29,-5 H-44 L-50,-13 H-54 L-51,0 L-54,6 H-49 L-43,3 H-28 L-36,17 H-30 L-15,3 H-8 Q0,3 2,0Z" />
+      <path d="M-34,2 H-190" stroke="#fffaee" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 12" opacity="0.75" />
+    </g>
+    <path d="M-10,290 H370 V460 H-10Z" fill="#1679ad" />
+    <path d="M206,300 a16,16 0 0 1 22,-18 a18,18 0 0 1 30,-14 a20,20 0 0 1 34,-10 a22,22 0 0 1 38,-6 a24,24 0 0 1 40,6 V304Z" fill="#1e7a52" />
+    <path d="M198,304 C240,296 320,298 370,300 V310 C300,314 230,314 198,304Z" fill="#fbeecb" />
+    <path d="M-10,334 C60,322 130,346 210,332 S320,324 370,332 V460 H-10Z" fill="#2fbcc4" />
+    <IslandShip transform="translate(118 342) scale(0.5)" still />
+    <path d="M-10,372 C70,362 150,392 230,378 S330,364 370,370 V460 H-10Z" fill="#93e6da" />
+    <path d="M-10,392 C70,382 150,412 230,398 S330,384 370,390 V460 H-10Z" fill="#fbeecb" />
+    <path d="M-10,390 C70,380 150,410 230,396 S330,382 370,388" stroke="#fff" strokeWidth="5" fill="none" />
+    <RainTree transform="translate(268 424) scale(0.8)" h={170} still />
+    <RainTree transform="translate(334 416) scale(0.8)" h={210} still />
+    <path d="M-10,424 C70,414 170,436 260,424 S340,416 370,420 V460 H-10Z" fill="#f1dba6" />
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar };

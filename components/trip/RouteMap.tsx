@@ -4,10 +4,23 @@ import { Ml } from "@/components/ui/Ml";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { routePreview } from "@/lib/geo";
 import type { Trip } from "@/lib/schema";
+import { RouteCloseUp } from "./RouteCloseUp";
 import { RouteMapLive } from "./RouteMapLive";
 import { RoutePlayer } from "./RoutePlayer";
 
-const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", Thailand: "#e7f0d2" };
+export const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", Thailand: "#e7f0d2", "Andaman & Nicobar Island": "#cfe3ae" };
+/** Outlines from data/countries.geojson; everything else is an Indian state. */
+const COUNTRIES = new Set(["Malaysia", "Bhutan", "Vietnam", "Cambodia", "Laos", "Thailand", "Myanmar"]);
+/** Where a pin's name sits around it. */
+export const PIN_LABEL = {
+  right: "left-[16px] -translate-y-1/2",
+  left: "right-[16px] -translate-y-1/2",
+  above: "bottom-[16px] -translate-x-1/2",
+  below: "top-[16px] -translate-x-1/2",
+  ne: "bottom-[15px] left-[6px]",
+  nw: "bottom-[15px] right-[6px]",
+  sw: "top-[15px] right-[6px]",
+};
 const VEHICLE: Record<string, IconName> = { car: "car", jeep: "transport", walk: "walk", train: "train", toytrain: "train", bus: "bus", boat: "boat", flight: "flight" };
 /** Legs that aren't on a road are dashed: footsteps and boat wakes dotted, flights in long dashes. */
 const DASH: Record<string, string> = { walk: "0.1 16", boat: "0.1 16", flight: "20 18" };
@@ -23,6 +36,8 @@ export function RouteMap({ trip }: { trip: Trip }) {
   const pv = routePreview(trip);
   const hasApprox = trip.route.approx || trip.route.lineGeoJSON.features.some((f) => f.properties.approx);
   const last = pv.legs.length - 1;
+  const abroad = pv.states.filter((s) => COUNTRIES.has(s.name)).length;
+  const credits = [abroad < pv.states.length && "DataMeet (CC BY 2.5 IN)", abroad > 0 && "Natural Earth"].filter(Boolean).join(", ");
   return (
     <section aria-labelledby="route">
       <SectionHeading id="route" en="Route map" ml="റൂട്ട്" />
@@ -79,14 +94,7 @@ export function RouteMap({ trip }: { trip: Trip }) {
               {p.label && (
                 <span
                   className={`absolute flex flex-col items-center rounded-full bg-white/95 px-2.5 pt-0.5 pb-1 leading-none whitespace-nowrap shadow-[0_4px_10px_-4px_rgb(0_0_0/0.45)] ${
-                    {
-                      right: "left-[16px] -translate-y-1/2",
-                      left: "right-[16px] -translate-y-1/2",
-                      above: "bottom-[16px] -translate-x-1/2",
-                      below: "top-[16px] -translate-x-1/2",
-                      ne: "bottom-[15px] left-[6px]",
-                      nw: "bottom-[15px] right-[6px]",
-                    }[p.label]
+                    PIN_LABEL[p.label]
                   }`}
                 >
                   <Ml className="text-[13px] leading-[1.45] font-bold">{p.nameMl}</Ml>
@@ -147,13 +155,14 @@ export function RouteMap({ trip }: { trip: Trip }) {
           </li>
         ))}
       </ol>
+      <RouteCloseUp trip={trip} />
       <p className="mt-4 text-sm text-ink-soft">
         {hasApprox && (
           <>
             <strong className="text-ink">Approx. route.</strong> Lines are drawn between the real stops, not turn by turn.{" "}
           </>
         )}
-        Boundaries: {pv.states.some((s) => s.name === "Thailand") ? "Natural Earth" : "DataMeet (CC BY 2.5 IN)"}.
+        Boundaries: {credits}.
       </p>
     </section>
   );

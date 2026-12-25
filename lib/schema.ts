@@ -110,6 +110,22 @@ export const Budget = z.object({
   lastChecked: z.string().nullable(),
 });
 
+/** An airport on the flight map. */
+const Airport = z.object({ name: z.string(), code: z.string().length(3), lat: z.number(), lon: z.number() });
+
+export const Flights = z.object({
+  intro: z.string(),
+  to: Airport,
+  /** Map frame: [[west, south], [east, north]]. */
+  bounds: z.tuple([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number()])]),
+  /** Airports with a non-stop flight. `label` is the side its name sits on. */
+  hubs: z.array(Airport.extend({ text: z.string(), label: z.enum(["left", "right", "above", "below"]) })).min(1),
+  /** Kerala airports. `via` is the hub code the usual connection goes through. */
+  origins: z.array(Airport.extend({ nameMl: z.string(), via: z.string().length(3), fare: z.string(), text: z.string() })).min(1),
+  notes: z.array(z.string()).default([]),
+  checked: z.string(),
+});
+
 export const Reel = z.object({
   platform: z.enum(["instagram", "youtube"]),
   url: z.url(),
@@ -144,10 +160,11 @@ export const Trip = z.object({
    *  bhutan: dawn over Paro, the sun behind Tiger's Nest on its cliff, pilgrims on the trail and prayer flags (Bhutan).
    *  meghalaya: rain over Sohra, a waterfall down the gorge wall, trekkers on the Nongriat double-decker root bridge and a Dawki boat on clear water (Meghalaya).
    *  pahalgam: heavy snowfall over Betaab Valley, the Lidder running between white banks and a union taxi (Pahalgam).
-   *  lakshadweep: sunrise over the lagoon, the passenger ship on the horizon, palms on a sand islet and a tour boat on turquoise water (Lakshadweep). */
+   *  lakshadweep: sunrise over the lagoon, the passenger ship on the horizon, palms on a sand islet and a tour boat on turquoise water (Lakshadweep).
+   *  radhanagar: a clear day in the Andamans, the ship from Chennai crossing a turquoise bay, a rainforest headland, a white beach and the flight home overhead (Andaman). */
   /** Outside India: listed under the "Abroad" filter. */
   abroad: z.boolean().default(false),
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep"]),
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep", "radhanagar"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),
@@ -156,7 +173,11 @@ export const Trip = z.object({
     stops: z.array(Stop).min(2),
     lineGeoJSON: z.object({ type: z.literal("FeatureCollection"), features: z.array(LineFeature).min(1) }),
     approx: z.boolean(),
+    /** A second map for the last stops, when they sit too close together to tell apart on the main one. `fromStop` is a stop number (1 = first). */
+    closeUp: z.object({ fromStop: z.number().int().min(2), title: z.string(), text: z.string() }).optional(),
   }),
+  /** Flight options for a far-off place, drawn as their own section with a map. */
+  flights: Flights.optional(),
   /** When timings, closures and road info were last checked, e.g. "Dec 2026". */
   infoChecked: z.string(),
   days: z.array(Day).min(1),

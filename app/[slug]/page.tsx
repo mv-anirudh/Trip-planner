@@ -8,6 +8,7 @@ import { Budget } from "@/components/trip/Budget";
 import { DayTimeline } from "@/components/trip/DayTimeline";
 import { Disclaimer } from "@/components/trip/Disclaimer";
 import { EndCard } from "@/components/trip/EndCard";
+import { FlightRoutes } from "@/components/trip/FlightRoutes";
 import { Hero } from "@/components/trip/Hero";
 import { MoreDays } from "@/components/trip/MoreDays";
 import { ReelLinks } from "@/components/trip/ReelLinks";
@@ -65,6 +66,7 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
           { id: "glance", label: "At a glance" },
           { id: "route", label: "Map" },
           { id: "days", label: "Days" },
+          ...(trip.flights ? [{ id: "flights", label: "Flights" }] : []),
           { id: "budget", label: "Budget" },
           { id: "before", label: "Before you go" },
         ]}
@@ -74,6 +76,7 @@ export default async function TripPage({ params }: PageProps<"/[slug]">) {
         <RouteMap trip={trip} />
         <DayTimeline trip={trip} />
         <MoreDays trip={trip} />
+        <FlightRoutes trip={trip} />
         <Budget trip={trip} />
         <BeforeYouGo trip={trip} />
         <ReelLinks trip={trip} />

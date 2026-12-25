@@ -1,0 +1,371 @@
+{
+  "slug": "andaman-by-ship",
+  "shortSlugs": ["andaman", "havelock", "port-blair"],
+  "status": "published",
+  "order": 16,
+  "title": "Andaman by Ship",
+  "titleMl": "ആൻഡമാൻ, കപ്പലിൽ",
+  "places": [{ "name": "Andaman", "nameMl": "ആൻഡമാൻ" }],
+  "titleSuffix": "by ship",
+  "hook": "Three nights at sea from Chennai to Port Blair, then Havelock and Neil by ferry, and a flight back.",
+  "tagline": "11 days · from Kerala",
+  "shareText": "ആൻഡമാൻ പോകാൻ പ്ലാൻ ഉണ്ടോ? ചെന്നൈയിൽ നിന്ന് കപ്പലിൽ Port Blair, പിന്നെ Havelock + Neil: ship ticket, ferry, flight routes, budget എല്ലാം ഇതിൽ ഉണ്ട്. Full plan + budget.",
+  "scene": "radhanagar",
+  "heroGradient": ["#0b4a86", "#7fcfe0"],
+  "accent": "#1679ad",
+  "chips": [
+    { "icon": "days", "text": "11 days · 3 nights on the ship" },
+    { "icon": "transport", "text": "Ship bunk ₹4,115 one way + taxes" },
+    { "icon": "budget", "text": "~₹29,000–38,600 / person" },
+    { "icon": "flight", "text": "Flight back to Chennai" },
+    { "icon": "difficulty", "text": "No permit for Indians" }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Ship date first",
+      "value": "Fix the ship date before you book anything else. We found no published January 2027 sailing from Chennai as of 25 December 2026. Ships go only one to four times a month (sources differ), and weather can move the dates.",
+      "highlight": true
+    },
+    { "icon": "route", "label": "Trip", "value": "11 days from Ernakulam: 3 nights on the ship and 5 nights on the islands. Keep 1–2 spare days." },
+    { "icon": "transport", "label": "Ship", "value": "A government passenger ship run by the Directorate of Shipping Services (DSS), from Chennai Port to Haddo Wharf, Port Blair. It is a working ship, not a cruise." },
+    { "icon": "season", "label": "Time at sea", "value": "About 68 hours going and about 72 hours coming back." },
+    { "icon": "border", "label": "Documents", "value": "Indians need no permit for Port Blair, Havelock and Neil. Carry the same original photo ID you used to book: Aadhaar, voter ID, driving licence or passport." },
+    { "icon": "route", "label": "New names", "value": "Port Blair = Sri Vijaya Puram. Havelock = Swaraj Dweep. Neil = Shaheed Dweep. Tickets may show the new names." },
+    { "icon": "flight", "label": "Is the ship cheaper?", "value": "Not always. A cheap flight can cost about the same as the ship. Take the ship for the experience, or see the flight routes below." }
+  ],
+  "route": {
+    "stops": [
+      { "name": "Ernakulam", "nameMl": "എറണാകുളം", "lat": 9.9687, "lon": 76.2893 },
+      { "name": "Chennai", "nameMl": "ചെന്നൈ", "lat": 13.0827, "lon": 80.2755 },
+      { "name": "Port Blair", "nameMl": "പോർട്ട് ബ്ലെയർ", "lat": 11.676, "lon": 92.732 },
+      { "name": "Havelock", "nameMl": "ഹാവ്‌ലോക്ക്", "lat": 12.036, "lon": 92.985 },
+      { "name": "Neil", "nameMl": "നീൽ", "lat": 11.843, "lon": 93.03 }
+    ],
+    "closeUp": {
+      "fromStop": 3,
+      "title": "On the islands",
+      "text": "Three ferry rides: Port Blair to Havelock, Havelock to Neil, and Neil back to Port Blair."
+    },
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": { "mode": "train", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[76.2893, 9.9687], [76.21, 10.52], [76.65, 10.79], [76.97, 11.0], [77.35, 11.1], [77.72, 11.34], [78.15, 11.66], [78.57, 12.56], [79.14, 12.97], [79.67, 13.08], [80.2755, 13.0827]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[80.275, 13.083], [80.302, 13.079], [80.355, 13.071], [80.435, 13.059], [80.541, 13.044], [80.733, 12.996], [81.011, 12.917], [81.375, 12.806], [81.825, 12.664], [82.319, 12.513], [82.856, 12.354], [83.438, 12.188], [84.062, 12.013], [84.688, 11.85], [85.312, 11.7], [85.938, 11.562], [86.562, 11.438], [87.188, 11.329], [87.812, 11.238], [88.438, 11.164], [89.062, 11.106], [89.644, 11.065], [90.181, 11.04], [90.675, 11.031], [91.125, 11.039], [91.503, 11.049], [91.809, 11.061], [92.044, 11.076], [92.206, 11.094], [92.351, 11.119], [92.479, 11.153], [92.589, 11.195], [92.681, 11.245], [92.752, 11.297], [92.801, 11.351], [92.827, 11.406], [92.832, 11.464], [92.829, 11.515], [92.818, 11.559], [92.799, 11.597], [92.773, 11.629], [92.752, 11.652], [92.739, 11.668], [92.732, 11.676]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[92.732, 11.676], [92.736, 11.677], [92.743, 11.679], [92.754, 11.681], [92.768, 11.685], [92.784, 11.695], [92.801, 11.714], [92.82, 11.739], [92.84, 11.771], [92.857, 11.804], [92.871, 11.836], [92.881, 11.869], [92.889, 11.901], [92.896, 11.932], [92.904, 11.962], [92.911, 11.989], [92.919, 12.016], [92.928, 12.035], [92.938, 12.047], [92.951, 12.053], [92.964, 12.052], [92.975, 12.05], [92.982, 12.048], [92.985, 12.045], [92.985, 12.041], [92.985, 12.039], [92.985, 12.037], [92.985, 12.036]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[92.985, 12.036], [92.987, 12.037], [92.993, 12.038], [93.0, 12.039], [93.01, 12.042], [93.02, 12.04], [93.031, 12.036], [93.042, 12.028], [93.053, 12.017], [93.063, 12.003], [93.071, 11.988], [93.077, 11.97], [93.082, 11.95], [93.084, 11.931], [93.083, 11.914], [93.079, 11.897], [93.071, 11.883], [93.064, 11.87], [93.056, 11.861], [93.049, 11.854], [93.041, 11.849], [93.036, 11.846], [93.032, 11.844], [93.03, 11.843]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "boat", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[93.03, 11.843], [93.026, 11.842], [93.017, 11.839], [93.004, 11.834], [92.986, 11.829], [92.967, 11.819], [92.946, 11.805], [92.922, 11.786], [92.897, 11.764], [92.874, 11.743], [92.853, 11.724], [92.834, 11.707], [92.816, 11.692], [92.799, 11.682], [92.784, 11.675], [92.768, 11.672], [92.754, 11.674], [92.743, 11.675], [92.736, 11.676], [92.732, 11.676]]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": { "mode": "flight", "approx": true },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [[92.732, 11.65], [92.624, 11.719], [92.407, 11.856], [92.083, 12.063], [91.649, 12.337], [91.2, 12.6], [90.733, 12.85], [90.25, 13.087], [89.75, 13.313], [89.25, 13.513], [88.75, 13.688], [88.25, 13.838], [87.75, 13.963], [87.25, 14.059], [86.75, 14.128], [86.25, 14.169], [85.75, 14.181], [85.25, 14.172], [84.75, 14.141], [84.25, 14.087], [83.75, 14.013], [83.281, 13.931], [82.844, 13.844], [82.438, 13.75], [82.062, 13.65], [81.705, 13.549], [81.364, 13.447], [81.041, 13.344], [80.735, 13.239], [80.505, 13.161], [80.352, 13.109], [80.275, 13.083]]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "25 Dec 2026",
+  "days": [
+    {
+      "day": "Before",
+      "title": "Get the ship ticket first",
+      "steps": [
+        { "text": "Watch the DSS notices for the Chennai sailing list and the booking date." },
+        { "text": "Book on DSS STARS e-ticketing, or at the DSS office, 17 Rajaji Salai, Chennai. Counters: Mon–Fri 9 AM–4 PM, Sat 9 AM–12 PM." },
+        { "text": "Then book the train, stays and flight, refundable if you can." }
+      ],
+      "cards": [
+        {
+          "title": "Ship fares, one way per person",
+          "points": [
+            "Bunk: ₹4,115 on MV Swaraj Dweep and Campbell Bay, ₹4,515 on MV Sindhu and Nalanda. This plan uses the ₹4,115 bunk.",
+            "Seat: ₹2,950, on Sindhu and Nalanda only.",
+            "Second class cabin: ₹10,495 or ₹11,535.",
+            "First class cabin: ₹13,195 or ₹14,520.",
+            "Deluxe cabin: ₹15,905 or ₹17,485.",
+            "In each pair, the lower fare is for Swaraj Dweep and Campbell Bay. These are the 2026–27 visitor (non-islander) fares, in force from 1 April 2026, before taxes and port charges."
+          ]
+        }
+      ],
+      "tips": ["You get a full refund if DSS cancels the sailing, or delays it by more than 6 hours."],
+      "warnings": ["If your ID does not match the ticket, you can be charged 10 times the base fare."],
+      "night": null
+    },
+    {
+      "day": 1,
+      "title": "Kerala → Chennai by night train",
+      "steps": [
+        { "time": "4:27 PM", "text": "22640 Chennai SF Express from Ernakulam Jn. Reaches Chennai Central at 5:15 AM. Daily." },
+        { "time": "7:20 PM", "text": "Or 12624 Trivandrum–Chennai Mail from Ernakulam Town. Reaches Chennai Central at 7:45 AM. Daily." }
+      ],
+      "tips": ["Reaching Chennai a day early is safer."],
+      "warnings": ["A late train can make you miss the ship."],
+      "night": { "name": "Train", "nameMl": "ട്രെയിനിൽ" }
+    },
+    {
+      "day": 2,
+      "title": "Board the ship at Chennai Port",
+      "steps": [
+        { "text": "Finish food, medicine and cash shopping before you enter the port." },
+        { "text": "Report 2 hours before departure. The gates close 30 minutes before." },
+        { "text": "Recent Chennai sailings left around 4 PM. Yours may differ, so follow the ticket." }
+      ],
+      "tips": [
+        "Luggage limit: 55 kg in bunk, 125 kg in cabins.",
+        "Sources disagree on whether meals are included. Ask while booking, and carry snacks and water."
+      ],
+      "warnings": [],
+      "night": { "name": "On the ship", "nameMl": "കപ്പലിൽ" }
+    },
+    {
+      "day": "3–4",
+      "title": "Bay of Bengal",
+      "steps": [
+        { "text": "Sunrise and sunset from the deck, and only sea around you." },
+        { "text": "Expect little or no mobile signal. Download films, maps and tickets before boarding." }
+      ],
+      "tips": ["If you get seasick, ask a doctor or pharmacist about medicine before the trip."],
+      "warnings": [],
+      "night": { "name": "On the ship", "nameMl": "കപ്പലിൽ" }
+    },
+    {
+      "day": 5,
+      "title": "Port Blair: Cellular Jail",
+      "steps": [
+        { "text": "With a 4 PM start and 68 hours at sea, you land around noon." },
+        { "text": "Cellular Jail: open 9 AM–12:30 PM and 1:30–5 PM, ₹30 for Indians. The online slots close earlier, with last entry at 4:20 PM." },
+        { "text": "Light and Sound Show: ₹300 adult, ₹150 child (5–11). Shows from 5:30 PM. The 6:30 PM show is in English on Mon, Wed and Fri; the rest are in Hindi." }
+      ],
+      "tips": ["The museum is closed on Mondays and national holidays. If your ship lands on a Monday, see it on Day 9 or 10."],
+      "warnings": [],
+      "night": { "name": "Port Blair", "nameMl": "പോർട്ട് ബ്ലെയർ" }
+    },
+    {
+      "day": 6,
+      "title": "Ferry to Havelock → Radhanagar sunset",
+      "steps": [
+        { "text": "Private ferry from Haddo Jetty, 1½–2½ hours. Morning boats start at 6 AM." },
+        { "text": "Radhanagar Beach is about 11 km from the jetty, and entry is free." },
+        { "text": "Sunset is around 5:12 PM in mid-January, so be there by 3 PM." }
+      ],
+      "cards": [
+        {
+          "title": "Island ferries: time and lowest base fare",
+          "points": [
+            "Port Blair → Havelock: 1½–2½ hours, ₹1,050–1,500.",
+            "Havelock → Neil: 45 minutes to 1¼ hours, ₹1,050–1,700.",
+            "Neil → Port Blair: 1–1½ hours, ₹1,050–1,550.",
+            "These are the cheaper sailings seen for 17 December 2026. Popular timings cost ₹1,800–2,050 or more.",
+            "Add a ₹50 port fee and about ₹300–325 fuel surcharge per ride.",
+            "Operators: Makruzz, Nautika, Green Ocean. Report 60 minutes early, earlier in peak season.",
+            "Government ferry: Port Blair → Havelock from ₹460 (deck, before charges), about 2½–3 hours, from Phoenix Bay Jetty, not Haddo. Booking opens only about 2 days ahead."
+          ]
+        }
+      ],
+      "tips": [],
+      "warnings": ["Swim only inside the marked zone, follow the flags and lifeguards, and get out of the water before 5 PM. Saltwater crocodiles live in the Andamans: if staff close the water, stay out."],
+      "night": { "name": "Havelock", "nameMl": "ഹാവ്‌ലോക്ക്" }
+    },
+    {
+      "day": 7,
+      "title": "Havelock: Elephant Beach or a slow day",
+      "steps": [
+        { "text": "Elephant Beach for snorkelling, about ₹1,000–1,500." },
+        { "text": "Scuba diving costs about ₹5,000–6,500. Choose a certified operator." },
+        { "text": "Or rent a scooter and see Kalapathar Beach." }
+      ],
+      "tips": ["Boats to Elephant Beach depend on the weather, so ask the evening before."],
+      "warnings": [],
+      "night": { "name": "Havelock", "nameMl": "ഹാവ്‌ലോക്ക്" }
+    },
+    {
+      "day": 8,
+      "title": "Ferry to Neil Island",
+      "steps": [
+        { "text": "Havelock → Neil takes 45 minutes to 1¼ hours." },
+        { "text": "Bharatpur Beach for clear shallow water, and Laxmanpur Beach for sunset." },
+        { "text": "Natural Bridge: go only at low tide." }
+      ],
+      "tips": ["Ask your stay for the day's tide time."],
+      "warnings": [],
+      "night": { "name": "Neil", "nameMl": "നീൽ" }
+    },
+    {
+      "day": 9,
+      "title": "Neil → Port Blair",
+      "steps": [
+        { "text": "The ferry takes about 1–1½ hours. Boats run from about 9:30 AM to 4:15 PM." },
+        { "text": "Use the evening for the Light and Sound Show if you missed it." }
+      ],
+      "tips": [],
+      "warnings": ["Never put the ferry and your flight on the same day. Bad weather can cancel boats."],
+      "night": { "name": "Port Blair", "nameMl": "പോർട്ട് ബ്ലെയർ" }
+    },
+    {
+      "day": "10–11",
+      "title": "Fly to Chennai → train home",
+      "steps": [
+        { "text": "The flight to Chennai takes about 2 hours 15 minutes." },
+        { "text": "Take a night train and reach Kerala on Day 11." }
+      ],
+      "tips": [
+        "Want the ship both ways? Add about 3 days, and only if a return sailing matches your dates.",
+        "Also price one ticket from Port Blair to your Kerala airport. It saves the night train."
+      ],
+      "warnings": [],
+      "night": { "name": "Train", "nameMl": "ട്രെയിനിൽ" }
+    }
+  ],
+  "flights": {
+    "intro": "Short on days, or no ship on your dates? Fly. We found no non-stop flight from Kerala, so you change planes once, usually in Bengaluru, Chennai or Hyderabad. Flying both ways, the same 5 nights on the islands fit in about 6 days.",
+    "to": { "name": "Port Blair", "code": "IXZ", "lat": 11.641, "lon": 92.73 },
+    "bounds": [[70.5, 3.4], [96.5, 31.6]],
+    "origins": [
+      {
+        "name": "Kochi", "nameMl": "കൊച്ചി", "code": "COK", "lat": 10.152, "lon": 76.392, "via": "BLR",
+        "fare": "from ~₹10,200",
+        "text": "One stop, most often Bengaluru; Chennai and Hyderabad also work. IndiGo, Air India Express and Air India. Shortest we saw: 5 h 20 min. Fare seen for 30 January 2027."
+      },
+      {
+        "name": "Trivandrum", "nameMl": "തിരുവനന്തപുരം", "code": "TRV", "lat": 8.482, "lon": 76.92, "via": "MAA",
+        "fare": "from ~₹10,500",
+        "text": "One stop. IndiGo and Air India. Shortest we saw: 8 h 10 min, leaving at night and landing in the morning. Fare seen for 22 January 2027."
+      },
+      {
+        "name": "Kozhikode", "nameMl": "കോഴിക്കോട്", "code": "CCJ", "lat": 11.137, "lon": 75.955, "via": "BLR",
+        "fare": "from ~₹9,500",
+        "text": "One stop. Fare seen for 20 January 2027."
+      },
+      {
+        "name": "Kannur", "nameMl": "കണ്ണൂർ", "code": "CNN", "lat": 11.918, "lon": 75.547, "via": "BLR",
+        "fare": "from ~₹9,900",
+        "text": "One stop. IndiGo and Air India. Shortest we saw: 9 h 30 min, overnight. Fare seen for 24 January 2027."
+      }
+    ],
+    "hubs": [
+      { "name": "Chennai", "code": "MAA", "lat": 12.99, "lon": 80.169, "label": "above", "text": "About 4 a day, 2 h 10–15 min. IndiGo, Air India Express, Akasa Air." },
+      { "name": "Bengaluru", "code": "BLR", "lat": 13.199, "lon": 77.707, "label": "left", "text": "About 3 a day. IndiGo, Air India Express." },
+      { "name": "Hyderabad", "code": "HYD", "lat": 17.24, "lon": 78.429, "label": "left", "text": "IndiGo." },
+      { "name": "Kolkata", "code": "CCU", "lat": 22.655, "lon": 88.447, "label": "above", "text": "About 6 a day. IndiGo, Air India Express, Akasa Air, SpiceJet." },
+      { "name": "Mumbai", "code": "BOM", "lat": 19.089, "lon": 72.868, "label": "above", "text": "IndiGo." },
+      { "name": "Delhi", "code": "DEL", "lat": 28.556, "lon": 77.1, "label": "above", "text": "Air India, Air India Express." }
+    ],
+    "notes": [
+      "Port Blair → Chennai, the flight in this plan: ₹7,800–11,600 in January.",
+      "Avoid the holiday rush. One-stop fares from Kannur and Trivandrum were about ₹19,000–36,000 for the last week of December, and one site showed Port Blair–Chennai near ₹25,000 for the first week of January.",
+      "Book both legs on one ticket. If the first flight runs late on separate tickets, the second airline does not have to help you.",
+      "Search for \"Port Blair\" or the code IXZ. Some sites show the new name, Sri Vijaya Puram.",
+      "The lines from Kerala show one common connection each. Your ticket may go through another city."
+    ],
+    "checked": "25 Dec 2026"
+  },
+  "budget": {
+    "status": "ready",
+    "groupDefault": 2,
+    "groupOptions": [2, 4, 6],
+    "basisNote": "2 people sharing a room and a scooter, Ernakulam to Ernakulam, ship there and flight back",
+    "items": [
+      { "label": "Train", "detail": "Ernakulam–Chennai and back, sleeper (₹435 each way)", "basis": "perPerson", "min": 870, "max": 870 },
+      { "label": "Ship, bunk", "detail": "Chennai → Port Blair. Taxes and port charges extra", "basis": "perPerson", "min": 4115, "max": 4115 },
+      { "label": "Food on the ship", "detail": "An allowance; may be less if meals are included", "basis": "perPerson", "min": 1000, "max": 1500, "estimate": true },
+      { "label": "Island ferries", "detail": "3 private rides, lowest class, with fees", "basis": "perPerson", "min": 4200, "max": 5875 },
+      { "label": "Stay", "detail": "5 nights, room ₹1,500–2,500 a night", "basis": "perVehicle", "unit": "room", "capacity": 2, "min": 7500, "max": 12500 },
+      { "label": "Scooter", "detail": "3 days at ₹600–700, fuel extra", "basis": "perVehicle", "capacity": 2, "min": 1800, "max": 2100 },
+      { "label": "Autos, cabs, fuel", "detail": "Our allowance", "basis": "perPerson", "min": 1000, "max": 2000, "estimate": true },
+      { "label": "Food on the islands", "detail": "5 days at about ₹1,000", "basis": "perPerson", "min": 5000, "max": 5000, "estimate": true },
+      { "label": "Cellular Jail", "detail": "Entry ₹30 + Light and Sound Show ₹300", "basis": "perPerson", "min": 330, "max": 330 },
+      { "label": "Flight", "detail": "Port Blair → Chennai, January", "basis": "perPerson", "min": 7800, "max": 11600 }
+    ],
+    "midRange": null,
+    "notes": [
+      "Not included: ship taxes and port charges (we could not find the amount), snorkelling, scuba, shopping and spare days.",
+      "Ship both ways: about ₹26,300–32,600 plus ship taxes, using a second bunk ticket in place of the flight.",
+      "The first week of January is costly: one site showed flights near ₹25,000."
+    ],
+    "lastChecked": "25 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "The ship first. Then the train, stays and flight, refundable if you can.",
+      "Private ferries next, once your island dates are fixed.",
+      "Cellular Jail entry and the Light and Sound Show can be booked online."
+    ],
+    "money": [
+      "Take out cash before you enter Chennai Port.",
+      "Expect little or no mobile signal on the ship. Save tickets, maps and stay details offline."
+    ],
+    "packing": [
+      "Original photo ID + copies",
+      "Printed tickets",
+      "Cash",
+      "Your medicines",
+      "Snacks and water",
+      "Light bedsheet",
+      "Power bank",
+      "Sunscreen, cap",
+      "Dry bag",
+      "Slippers + sandals"
+    ],
+    "safety": [
+      "Do not collect shells, coral or sea life. It is prohibited.",
+      "Tribal reserves and the Nicobar Islands are off limits without special permission.",
+      "Do not enter the sea after dark or after alcohol.",
+      "Carry your waste back."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/andaman-by-ship.pdf",
+  "sources": [
+    { "title": "Sailing notices (Directorate of Shipping Services)", "url": "https://dss.andamannicobar.gov.in/ShipAndamanWebSite/press-releases.html" },
+    { "title": "DSS STARS e-ticketing (official)", "url": "https://dss.andamannicobar.gov.in/eticketing" },
+    { "title": "Cellular Jail entry tickets (official)", "url": "https://eticketcellularjail.andamannicobar.gov.in/" },
+    { "title": "Light and Sound Show tickets (Andaman Tourism)", "url": "https://tourism.andamannicobar.gov.in/etourist/" },
+    { "title": "Kochi to Port Blair flights (Kayak)", "url": "https://www.kayak.co.in/flight-routes/Kochi-COK/Port-Blair-IXZ" },
+    { "title": "Kochi to Port Blair on IndiGo (EaseMyTrip)", "url": "https://www.easemytrip.com/flights/indigo-tickets-kochi-cok-to-port-blair-ixz/" },
+    { "title": "Trivandrum to Port Blair (ixigo)", "url": "https://www.ixigo.com/flights/trivandrum-trv-to-port-blair-ixz-distance" },
+    { "title": "Kozhikode to Port Blair (MakeMyTrip)", "url": "https://www.makemytrip.com/flights/kozhikode-portblair-cheap-airtickets.html" },
+    { "title": "Kannur to Port Blair (ixigo)", "url": "https://www.ixigo.com/cheap-flights/kannur-port-blair-cnn-ixz" },
+    { "title": "Chennai to Port Blair schedule (MakeMyTrip)", "url": "https://www.makemytrip.com/flights/chennai-portblair-flight-schedule.html" },
+    { "title": "Bengaluru to Port Blair schedule (MakeMyTrip)", "url": "https://www.makemytrip.com/flights/bangalore-portblair-flight-schedule.html" },
+    { "title": "Port Blair to Kolkata schedule (MakeMyTrip)", "url": "https://www.makemytrip.com/flights/portblair-kolkata-flight-schedule.html" },
+    { "title": "Port Blair airport: airlines and destinations (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Veer_Savarkar_International_Airport" }
+  ]
+}
