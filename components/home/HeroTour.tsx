@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Kuttan } from "@/components/brand/Kuttan";
-import { HeroScene } from "@/components/scenery/HeroScene";
+import { LazyScene, preloadScene } from "@/components/scenery/LazyScene";
 import { HillEdge } from "@/components/scenery/HillEdge";
 import { Icon } from "@/components/ui/Icon";
 import { Ml } from "@/components/ui/Ml";
@@ -28,12 +28,18 @@ export type Slide = {
  * its own sky and moving scenery. It moves on by itself (the progress bar is the clock), and can be
  * swiped, tapped along or paused. With reduced motion it stays where the visitor puts it.
  */
-export function HeroTour({ slides, total, nav }: { slides: Slide[]; total: number; nav: ReactNode }) {
+export function HeroTour({ slides, total, nav, opening }: { slides: Slide[]; total: number; nav: ReactNode; /** The first slide's scene, drawn on the server so it shows at once. */ opening: ReactNode }) {
   const [{ at, from }, setAt] = useState({ at: 0, from: 0 });
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   const touch = useRef<number | null>(null);
   const slide = slides[at];
+  const upNext = slides[(at + 1) % slides.length].scene;
+  // the next scene is fetched while this one plays, once the page has settled
+  useEffect(() => {
+    const t = window.setTimeout(() => preloadScene(upNext), 2500);
+    return () => window.clearTimeout(t);
+  }, [upNext]);
   // the tea morning is the one pale sky
   const pale = slide.scene === "tea";
   const sky = (s: Slide) => `linear-gradient(180deg, ${s.sky[0]} 0%, ${s.sky[1]} 78%)`;
@@ -54,7 +60,7 @@ export function HeroTour({ slides, total, nav }: { slides: Slide[]; total: numbe
       {/* the new sky washes in over the last one */}
       <div key={`sky-${slide.slug}`} className="tour-sky absolute inset-0" style={{ background: sky(slide) }} aria-hidden="true" />
       <Reveal key={`scene-${slide.slug}`} kind="loop" className="absolute inset-x-0 bottom-0 h-[min(54%,30rem)] md:h-[74%]">
-        <HeroScene scene={slide.scene} />
+        {at === 0 ? opening : <LazyScene scene={slide.scene} />}
       </Reveal>
       {/* keeps the words clear of the scenery */}
       <div className="absolute inset-0 md:w-3/4" style={{ background: `radial-gradient(120% 70% at 0% 18%, color-mix(in oklab, ${slide.sky[0]} 88%, transparent) 30%, transparent 75%)` }} aria-hidden="true" />

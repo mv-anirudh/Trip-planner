@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { rnd, rootBridgeShapes } from "./shapes";
+import { rnd } from "./shapes";
+import { rootBridgeShapes } from "./shapes/meghalaya";
 
 const ROOT = "#6b4a2f";
 const ROOT_LIGHT = "#b48a58";

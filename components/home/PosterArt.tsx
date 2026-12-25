@@ -9,20 +9,32 @@ import { LagoonBoat, Palm, PassengerShip } from "@/components/scenery/Lakshadwee
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
-import { cloudPath, rnd, teaRows, valparaiShapes } from "@/components/scenery/shapes";
+import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
+import { valparaiShapes } from "@/components/scenery/shapes/valparai";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
 import { RiderBike } from "@/components/scenery/Valparai";
 import type { Trip } from "@/lib/schema";
 
+// The sun comes up as the picture arrives; water shimmers and lamps glow. globals.css has the same moves for the hero scenes.
+const MOTION = `@media (prefers-reduced-motion: no-preference) {
+  .poster-sun { animation: up 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+  .glint { animation: glint 4.5s ease-in-out infinite; }
+  .halo { animation: breathe 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes up { from { transform: translateY(80px); } }
+@keyframes glint { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.8; } }
+@keyframes breathe { to { transform: scale(1.06); } }`;
+
 /**
  * One drawing per place, composed for a tall card: 360 × 450, with the top third left to the sky
  * (that is where the name goes) and one landmark large enough to recognise at thumb size.
- * The sky itself is the card's own gradient.
+ * The sky itself is the card's own gradient. Served as /posters/<scene>.svg, so the page's CSS doesn't reach it.
  */
-export function PosterArt({ scene, viewBox = "0 0 360 450", className }: { scene: Trip["scene"]; viewBox?: string; className?: string }) {
+export function PosterArt({ scene }: { scene: Trip["scene"] }) {
   return (
-    <svg viewBox={viewBox} preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450">
+      <style>{MOTION}</style>
       {ART[scene]}
     </svg>
   );
@@ -459,5 +471,8 @@ const valparai: ReactNode = (
     {teaRows({ y: 450, rows: 1, seed: 19, x0: -20, x1: 380 }).map((r) => <path key={r.d} d={r.d} fill="#124c33" />)}
   </>
 );
+
+/** Every scene that has a poster. */
+export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
 const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai };

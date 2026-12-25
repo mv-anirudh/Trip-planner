@@ -4,7 +4,6 @@ import { Ml } from "@/components/ui/Ml";
 import { summarise, thousands } from "@/lib/catalog";
 import type { Trip } from "@/lib/schema";
 import { ev } from "@/lib/track";
-import { PosterArt } from "./PosterArt";
 
 /** The sky colour behind the title, so the words stay readable over any drawing. */
 function sky(trip: Trip) {
@@ -25,7 +24,8 @@ export function PosterCard({ trip, prefetch }: { trip: Trip; prefetch?: boolean 
   return (
     <Link href={`/${trip.slug}`} prefetch={prefetch} {...ev("Open trip", { trip: trip.slug })} className="poster flex h-full flex-col rounded-[22px] bg-paper text-ink">
       <span className={`grain poster-art relative isolate block aspect-[4/5] overflow-hidden rounded-t-[22px] ${look.text}`} style={look.card}>
-        <PosterArt scene={trip.scene} className="poster-scene absolute inset-0 -z-10 h-full w-full" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- a tiny SVG has nothing to optimise */}
+        <img src={`/posters/${trip.scene}.svg`} alt="" width={360} height={450} loading="lazy" decoding="async" className="poster-scene absolute inset-0 -z-10 h-full w-full object-cover object-bottom" />
         <span className="absolute inset-x-0 top-0 -z-10 h-[40%]" style={look.fade} aria-hidden="true" />
         {/* sized from the card's own width, so a long name never breaks mid-word */}
         <h3 className="px-[7cqw] pt-[7cqw]">

@@ -475,10 +475,6 @@
   .tour-pause { display: none; }
 }
 
-@keyframes kk-poster-sun {
-  from { transform: translateY(80px); }
-}
-
 /* ---------- trip posters: the home page and /trips ----------
    Each card has a pale mat round its edge so two dark skies never melt into one.
    Hover or focus lifts the card and brings its scenery a little closer. */
@@ -514,8 +510,6 @@
   .poster:hover .poster-scene { scale: 1.05; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* each card's sun comes up as it arrives */
-  .js [data-reveal="rise"][data-inview] .poster-sun { animation: kk-poster-sun 2.2s var(--ease-out-expo) 0.2s both; }
   .js [data-reveal="rise"]:not([data-inview]) .poster-grid > li { opacity: 0; }
   .js [data-reveal="rise"][data-inview] .poster-grid > li { animation: kk-fade-up 0.7s var(--ease-out-expo) both; }
   .js [data-reveal="rise"][data-inview] .poster-grid > li:nth-child(2) { animation-delay: 70ms; }

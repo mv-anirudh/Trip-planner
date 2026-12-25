@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { nestShapes } from "./shapes";
+import { nestShapes } from "./shapes/bhutan";
 
 const WALL = "#f6eadb";
 const BAND = "#9c2f2a";

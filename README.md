@@ -57,6 +57,15 @@ Node 20.9 or newer.
 | `pdf` | Optional link to the trip's PDF: a Google Drive share link, or a file put in `public/pdf/` and written as `/pdf/<name>.pdf`. The end card shows "Download the PDF"; without it, the button prints the page to PDF (which in-app browsers such as Instagram's cannot do, so give every trip a PDF). |
 | `sources` | Links used to check the facts. Shown in small print at the bottom. |
 
+### Adding a scene
+
+1. Add the name to `scene` in `lib/schema.ts`.
+2. Draw the hero in `components/scenery/scenes/<name>.tsx`, with any computed shapes in `components/scenery/shapes/<name>.ts`.
+3. List it in both `components/scenery/HeroScene.tsx` (drawn on the server) and `components/scenery/LazyScene.tsx` (the home tour, which downloads one scene at a time).
+4. Draw the card picture in `components/home/PosterArt.tsx`. It is served as `/posters/<name>.svg`, so styles from `globals.css` do not reach it.
+
+TypeScript reports a scene that is missing from any of these lists.
+
 ### Budget
 
 ```json

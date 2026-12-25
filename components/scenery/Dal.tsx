@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { DAL_CABLE } from "./shapes";
+import { DAL_CABLE } from "./shapes/dal";
 
 /**
  * A Dal Lake houseboat: a cedar hull, carved walnut trim, a row of warm windows, a snow-loaded roof

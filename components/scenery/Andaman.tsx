@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { sunBands } from "./shapes";
+import { sunBands } from "./shapes/andaman";
 
 /** The setting sun, with the flat bands across its lower half. With motion allowed it sinks into place on load. */
 export function SunsetSun({ cx, cy, r, animate = true }: { cx: number; cy: number; r: number; animate?: boolean }) {

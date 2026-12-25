@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { EventBanner } from "@/components/events/EventBanner";
 import { TreksBanner } from "@/components/treks/TreksBanner";
+import { HeroScene } from "@/components/scenery/HeroScene";
 import { HeroTour } from "@/components/home/HeroTour";
 import { MoodPicker } from "@/components/home/MoodPicker";
 import { PosterCard } from "@/components/home/TripCard";
@@ -56,6 +57,7 @@ export default function Home() {
         slides={slides}
         total={total}
         nav={<SiteHeader tone="inherit" />}
+        opening={<HeroScene scene={slides[0].scene} />}
       />
 
       <main id="trips" className="mx-auto max-w-5xl scroll-mt-4 px-5 pt-4 sm:px-6 sm:pt-10">

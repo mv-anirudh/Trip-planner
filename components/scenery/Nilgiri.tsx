@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ghatAt } from "./shapes";
+import { ghatAt } from "./shapes/nilgiri";
 
 /**
  * A car on the Coonoor ghat, side view, facing right, wheels on (0, 0). With motion allowed it climbs the road

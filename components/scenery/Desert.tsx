@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { fortShapes } from "./shapes";
+import { fortShapes } from "./shapes/desert";
 
 const BRICK = "#8c3338";
 const BRICK_SHADE = "#6c2530";
