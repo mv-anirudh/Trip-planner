@@ -534,6 +534,7 @@
 .laksh-lift, .laksh-sun { transform: translateY(-190px); }
 /* and the Andamans' bay and beach */
 .radha-lift { transform: translateY(-150px); }
+/* Valparai: the falls and the bike in front of them */ .valp-lift { transform: translateY(-235px); } .valp-sun { translate: 0 -150px; }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -555,6 +556,7 @@
   .laksh-sun { translate: 14% 0; }
   /* the Andamans: the ship and the first tree share the narrow view */
   .radha-lift { transform: translateY(-200px); }
+  .valp-lift { transform: translateY(-245px); } .valp-aside { transform: translate(600px, 540px) scale(0.72) translate(-630px, -540px); } .valp-sun { translate: -26% -120px; }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -576,6 +578,8 @@
   /* the Andamans: the ship, the headland and the trees stand to the right of the title */
   .radha-aside { transform: translateX(220px); }
   .radha-ship { transform: translateX(150px); }
+  .valp-aside { transform: translateX(270px); }
+  .valp-sun { translate: 14% -190px; }
   .laksh-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */

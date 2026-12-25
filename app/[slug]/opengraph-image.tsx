@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { publishedTrips, getTrip } from "@/lib/trips";
-import { radhanagarShapes, forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes, bhutanShapes, nestShapes, meghalayaShapes, rootBridgeShapes, pahalgamShapes, lakshadweepShapes, rnd } from "@/components/scenery/shapes";
+import { valparaiShapes, radhanagarShapes, forestRidge, ridgePath, teaRows, snowRange, valleyShapes, himalShapes, dalShapes, nilgiriShapes, andamanShapes, sunBands, summitShapes, desertShapes, fortShapes, bhutanShapes, nestShapes, meghalayaShapes, rootBridgeShapes, pahalgamShapes, lakshadweepShapes, rnd } from "@/components/scenery/shapes";
 
 export const alt = "Trip plan from Kuttante Koode";
 export const size = { width: 1200, height: 630 };
@@ -212,8 +212,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       ...tree(716, 596, 196), ...tree(806, 588, 236), ...tree(900, 594, 184),
     ];
   };
+  const valparai = () => {
+    // the hero's scene, moved right so the falls clear the title
+    const k = valparaiShapes(630), at = "translate(210 0)";
+    return [
+      { d: k.far, fill: "#7fb7ad" }, { d: k.mid, fill: "#4f9484" }, { d: k.hill, fill: "#2f7c5e", t: at },
+      { d: k.road, fill: "none", stroke: "#e9d9ae", width: 8, t: at },
+      { d: k.cliff, fill: "#2b4f47", t: at }, { d: k.cliffShade, fill: "#1f3d38", t: at },
+      ...k.trees.map((c, i) => ({ d: `M${c.x - c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2 * c.r},0a${c.r},${c.r} 0 1,0 ${-2 * c.r},0Z`, fill: i % 3 ? "#1d6b45" : "#2a8a52", t: at })),
+      ...k.falls.map((d) => ({ d, fill: "#f4fbfb", t: at })),
+      { d: k.pool, fill: "#3fa9a6" },
+    ];
+  };
   const layers: { d: string; fill: string; stroke?: string; width?: number; t?: string }[] =
-    trip.scene === "radhanagar"
+    trip.scene === "valparai"
+      ? valparai()
+      : trip.scene === "radhanagar"
       ? radhanagar()
       : trip.scene === "lakshadweep"
       ? lakshadweep()
@@ -260,8 +274,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: `linear-gradient(180deg, ${trip.heroGradient[0]}, ${trip.heroGradient[1]})`, fontFamily: "Noto Sans" }}>
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           {/* Thailand draws its own setting sun */}
-          {trip.scene !== "andaman" && trip.scene !== "desert" && trip.scene !== "lakshadweep" && trip.scene !== "radhanagar" && <circle cx={trip.scene === "meghalaya" ? 760 : trip.scene === "bhutan" ? 780 : trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "meghalaya" ? 280 : trip.scene === "bhutan" ? 300 : trip.scene === "summit" ? 120 : light ? 170 : 380} r={trip.scene === "meghalaya" ? 52 : trip.scene === "bhutan" ? 64 : light ? 46 : 84} fill={trip.scene === "meghalaya" ? "#fff6d6" : trip.scene === "bhutan" ? "#ffe3a3" : light ? "#f3f6ff" : "#fff3b0"} />}
-          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" || trip.scene === "bhutan" || trip.scene === "meghalaya" || trip.scene === "pahalgam" || trip.scene === "lakshadweep" || trip.scene === "radhanagar" ? "translate(0 110)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
+          {trip.scene !== "andaman" && trip.scene !== "desert" && trip.scene !== "lakshadweep" && trip.scene !== "radhanagar" && trip.scene !== "valparai" && <circle cx={trip.scene === "meghalaya" ? 760 : trip.scene === "bhutan" ? 780 : trip.scene === "summit" ? 1060 : 930} cy={trip.scene === "meghalaya" ? 280 : trip.scene === "bhutan" ? 300 : trip.scene === "summit" ? 120 : light ? 170 : 380} r={trip.scene === "meghalaya" ? 52 : trip.scene === "bhutan" ? 64 : light ? 46 : 84} fill={trip.scene === "meghalaya" ? "#fff6d6" : trip.scene === "bhutan" ? "#ffe3a3" : light ? "#f3f6ff" : "#fff3b0"} />}
+          <g transform={trip.scene === "valley" ? "translate(0 150)" : trip.scene === "himal" || trip.scene === "dal" || trip.scene === "nilgiri" || trip.scene === "andaman" || trip.scene === "summit" || trip.scene === "bhutan" || trip.scene === "meghalaya" || trip.scene === "pahalgam" || trip.scene === "lakshadweep" || trip.scene === "radhanagar" ? "translate(0 110)" : trip.scene === "valparai" ? "translate(0 60)" : trip.scene === "desert" ? "translate(0 40)" : undefined}>
             {layers.map((l, i) => (
               <g key={i} transform={l.t}>
                 <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.width} strokeLinecap="round" />

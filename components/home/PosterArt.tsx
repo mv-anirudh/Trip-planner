@@ -3,15 +3,16 @@ import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
 import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
-import { DawkiBoat, Fern, RootBridge } from "@/components/scenery/Meghalaya";
+import { DawkiBoat, FallMist, FallStreaks, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
 import { LagoonBoat, Palm, PassengerShip } from "@/components/scenery/Lakshadweep";
 import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
-import { cloudPath, rnd } from "@/components/scenery/shapes";
+import { cloudPath, rnd, teaRows, valparaiShapes } from "@/components/scenery/shapes";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
+import { RiderBike } from "@/components/scenery/Valparai";
 import type { Trip } from "@/lib/schema";
 
 /**
@@ -434,4 +435,29 @@ const radhanagar: ReactNode = (
   </>
 );
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar };
+/* Valparai: Athirappilly Falls, the hairpins through the tea above it and two friends on a bike. */
+const vp = valparaiShapes(620);
+const valparai: ReactNode = (
+  <>
+    <Orb cx={70} cy={176} r={24} core="#fff6cf" halo="#fde9a0" />
+    <path d="M-10,262 C60,214 120,250 190,222 S310,206 370,240 V460 H-10Z" fill="#7fb7ad" />
+    <g transform="translate(-262 68) scale(0.68)">
+      <path d={vp.hill} fill="#2f7c5e" />
+      {vp.terraces.map((d) => <path key={d} d={d} fill="none" stroke="#4bab7c" strokeWidth="15" strokeLinecap="round" opacity="0.5" />)}
+      <path d={vp.road} fill="none" stroke="#e9d9ae" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={vp.cliff} fill="#2b4f47" />
+      <path d={vp.cliffShade} fill="#1f3d38" />
+      {vp.trees.map((t, i) => <circle key={i} cx={t.x} cy={t.y} r={t.r} fill={i % 3 ? "#1d6b45" : "#2a8a52"} />)}
+      {vp.falls.map((d) => <path key={d} d={d} fill="#f4fbfb" />)}
+      <FallStreaks lines={vp.fallLines} animate={false} />
+      <path d={vp.pool} fill="#3fa9a6" />
+      <FallMist cx={620} cy={530} animate={false} />
+    </g>
+    <path d="M-10,440 V424 H370 V460 H-10Z" fill="#3c4a50" />
+    <path d="M-10,424 H370" stroke="#1a6b45" strokeWidth="8" />
+    <RiderBike transform="translate(128 440) scale(0.95)" still />
+    {teaRows({ y: 450, rows: 1, seed: 19, x0: -20, x1: 380 }).map((r) => <path key={r.d} d={r.d} fill="#124c33" />)}
+  </>
+);
+
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai };

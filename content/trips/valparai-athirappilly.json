@@ -1,0 +1,1704 @@
+{
+  "slug": "valparai-athirappilly",
+  "shortSlugs": [
+    "valparai",
+    "athirappilly"
+  ],
+  "status": "published",
+  "order": 17,
+  "title": "Valparai Bike Ride",
+  "titleMl": "വാൽപ്പാറ",
+  "places": [
+    {
+      "name": "Valparai",
+      "nameMl": "വാൽപ്പാറ"
+    },
+    {
+      "name": "Athirappilly",
+      "nameMl": "അതിരപ്പിള്ളി"
+    }
+  ],
+  "titleSuffix": "by bike",
+  "hook": "Athirappilly Falls, then the forest road to the tea hills of Valparai, and 40 hairpins down to Aliyar the next day.",
+  "tagline": "2 days · from Kochi",
+  "shareText": "ഈ weekend bike എടുത്ത് വാൽപ്പാറ പോയാലോ? കൊച്ചിയിൽ നിന്ന് 2 ദിവസം: അതിരപ്പിള്ളി, forest road, tea estates, 40 hairpins. e-pass + check post timing + budget ഉള്ള full plan.",
+  "scene": "valparai",
+  "heroGradient": [
+    "#0f4a55",
+    "#a5d3c0"
+  ],
+  "accent": "#d9582b",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "2 days · 1 night"
+    },
+    {
+      "icon": "transport",
+      "text": "Bike · about 420 km"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹2,000–3,400 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Reach forest gate before 4 PM"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "route",
+      "label": "Core trip",
+      "value": "Day 1 Kochi → Chalakudy → Athirappilly → forest road → Valparai · Day 2 Valparai → 40 hairpins → Aliyar → Pollachi → Palakkad → Kochi."
+    },
+    {
+      "icon": "trick",
+      "label": "Two-wheelers: enter the forest before 4 PM",
+      "value": "The Vazhachal–Malakkappara road is reported open 6 AM–6 PM for cars, but only 6 AM–4 PM for two-wheelers. Sources differ a little, so aim for 10 AM and call the check post to confirm.",
+      "highlight": true
+    },
+    {
+      "icon": "border",
+      "label": "Tamil Nadu e-pass",
+      "value": "Every vehicle entering Valparai has needed one since 1 Nov 2025. Apply at tnepass.tn.gov.in before you leave home. Bikes without a pass can be turned back."
+    },
+    {
+      "icon": "border",
+      "label": "Weekend vehicle limit",
+      "value": "A May 2026 report says only 750 vehicles are let in on Saturdays and Sundays. I found no notice for the Christmas and New Year days, so get the pass early."
+    },
+    {
+      "icon": "transport",
+      "label": "Fuel",
+      "value": "Fill the tank at Chalakudy. Plan for no petrol pump until Valparai."
+    },
+    {
+      "icon": "route",
+      "label": "Distance",
+      "value": "About 420 km for the full loop: roughly 180 km on day one and 250 km on day two."
+    },
+    {
+      "icon": "cold",
+      "label": "Weather",
+      "value": "Cool nights and mist. Carry a warm layer and a rain jacket."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Kochi",
+        "nameMl": "കൊച്ചി",
+        "lat": 9.9312,
+        "lon": 76.2673
+      },
+      {
+        "name": "Chalakudy",
+        "nameMl": "ചാലക്കുടി",
+        "lat": 10.3011,
+        "lon": 76.3329
+      },
+      {
+        "name": "Athirappilly",
+        "nameMl": "അതിരപ്പിള്ളി",
+        "lat": 10.2851,
+        "lon": 76.5698
+      },
+      {
+        "name": "Malakkappara",
+        "nameMl": "മലക്കപ്പാറ",
+        "lat": 10.2797,
+        "lon": 76.8536
+      },
+      {
+        "name": "Valparai",
+        "nameMl": "വാൽപ്പാറ",
+        "lat": 10.327,
+        "lon": 76.9554
+      },
+      {
+        "name": "Aliyar",
+        "nameMl": "ആളിയാർ",
+        "lat": 10.4745,
+        "lon": 76.9672
+      },
+      {
+        "name": "Pollachi",
+        "nameMl": "പൊള്ളാച്ചി",
+        "lat": 10.6582,
+        "lon": 77.0085
+      },
+      {
+        "name": "Palakkad",
+        "nameMl": "പാലക്കാട്",
+        "lat": 10.7867,
+        "lon": 76.6548
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2673,
+                9.9312
+              ],
+              [
+                76.2716,
+                9.9356
+              ],
+              [
+                76.2879,
+                9.9284
+              ],
+              [
+                76.3088,
+                9.9363
+              ],
+              [
+                76.3179,
+                9.9369
+              ],
+              [
+                76.3171,
+                9.9794
+              ],
+              [
+                76.3106,
+                10.0199
+              ],
+              [
+                76.3079,
+                10.0246
+              ],
+              [
+                76.3159,
+                10.0397
+              ],
+              [
+                76.3226,
+                10.0605
+              ],
+              [
+                76.338,
+                10.0772
+              ],
+              [
+                76.3462,
+                10.0936
+              ],
+              [
+                76.3495,
+                10.1088
+              ],
+              [
+                76.3399,
+                10.1246
+              ],
+              [
+                76.3449,
+                10.13
+              ],
+              [
+                76.3525,
+                10.131
+              ],
+              [
+                76.3547,
+                10.1564
+              ],
+              [
+                76.3619,
+                10.1609
+              ],
+              [
+                76.3695,
+                10.1629
+              ],
+              [
+                76.3818,
+                10.1871
+              ],
+              [
+                76.3866,
+                10.191
+              ],
+              [
+                76.3818,
+                10.2101
+              ],
+              [
+                76.3756,
+                10.2234
+              ],
+              [
+                76.3726,
+                10.2434
+              ],
+              [
+                76.3648,
+                10.2579
+              ],
+              [
+                76.3535,
+                10.2636
+              ],
+              [
+                76.3489,
+                10.2687
+              ],
+              [
+                76.342,
+                10.2857
+              ],
+              [
+                76.3362,
+                10.29
+              ],
+              [
+                76.3369,
+                10.3001
+              ],
+              [
+                76.3326,
+                10.2999
+              ],
+              [
+                76.3339,
+                10.3019
+              ],
+              [
+                76.3371,
+                10.3014
+              ],
+              [
+                76.3362,
+                10.2903
+              ],
+              [
+                76.3421,
+                10.2857
+              ],
+              [
+                76.3491,
+                10.2686
+              ],
+              [
+                76.354,
+                10.2635
+              ],
+              [
+                76.3651,
+                10.2578
+              ],
+              [
+                76.3727,
+                10.2434
+              ],
+              [
+                76.3758,
+                10.2232
+              ],
+              [
+                76.3872,
+                10.1925
+              ],
+              [
+                76.3985,
+                10.1851
+              ],
+              [
+                76.41,
+                10.183
+              ],
+              [
+                76.4299,
+                10.1706
+              ],
+              [
+                76.4359,
+                10.174
+              ],
+              [
+                76.4594,
+                10.1779
+              ],
+              [
+                76.467,
+                10.1846
+              ],
+              [
+                76.4803,
+                10.1876
+              ],
+              [
+                76.506,
+                10.1849
+              ],
+              [
+                76.504,
+                10.199
+              ],
+              [
+                76.5314,
+                10.2018
+              ],
+              [
+                76.5314,
+                10.2036
+              ],
+              [
+                76.5339,
+                10.2039
+              ],
+              [
+                76.5319,
+                10.211
+              ],
+              [
+                76.5332,
+                10.212
+              ],
+              [
+                76.5322,
+                10.2233
+              ],
+              [
+                76.5417,
+                10.2264
+              ],
+              [
+                76.5425,
+                10.2284
+              ],
+              [
+                76.5526,
+                10.2289
+              ],
+              [
+                76.5627,
+                10.2337
+              ],
+              [
+                76.5618,
+                10.2449
+              ],
+              [
+                76.5595,
+                10.2497
+              ],
+              [
+                76.5584,
+                10.2805
+              ],
+              [
+                76.5621,
+                10.2829
+              ],
+              [
+                76.5722,
+                10.2812
+              ],
+              [
+                76.5767,
+                10.2832
+              ],
+              [
+                76.5822,
+                10.2823
+              ],
+              [
+                76.5835,
+                10.2829
+              ],
+              [
+                76.5812,
+                10.2837
+              ],
+              [
+                76.5829,
+                10.2841
+              ],
+              [
+                76.5837,
+                10.2874
+              ],
+              [
+                76.5886,
+                10.2884
+              ],
+              [
+                76.5893,
+                10.2909
+              ],
+              [
+                76.5929,
+                10.2898
+              ],
+              [
+                76.5944,
+                10.2929
+              ],
+              [
+                76.6057,
+                10.2923
+              ],
+              [
+                76.6125,
+                10.2947
+              ],
+              [
+                76.6125,
+                10.301
+              ],
+              [
+                76.6039,
+                10.3013
+              ],
+              [
+                76.6038,
+                10.303
+              ],
+              [
+                76.6003,
+                10.3041
+              ],
+              [
+                76.5936,
+                10.3037
+              ],
+              [
+                76.5898,
+                10.3019
+              ],
+              [
+                76.6003,
+                10.3041
+              ],
+              [
+                76.6091,
+                10.3002
+              ],
+              [
+                76.6143,
+                10.3034
+              ],
+              [
+                76.6191,
+                10.3039
+              ],
+              [
+                76.6188,
+                10.3056
+              ],
+              [
+                76.6231,
+                10.308
+              ],
+              [
+                76.6308,
+                10.3097
+              ],
+              [
+                76.6307,
+                10.3044
+              ],
+              [
+                76.6335,
+                10.3045
+              ],
+              [
+                76.6401,
+                10.2974
+              ],
+              [
+                76.6514,
+                10.2933
+              ],
+              [
+                76.6579,
+                10.2976
+              ],
+              [
+                76.6691,
+                10.2858
+              ],
+              [
+                76.6725,
+                10.2897
+              ],
+              [
+                76.6702,
+                10.2945
+              ],
+              [
+                76.6735,
+                10.2969
+              ],
+              [
+                76.6913,
+                10.2967
+              ],
+              [
+                76.6904,
+                10.2993
+              ],
+              [
+                76.6948,
+                10.3034
+              ],
+              [
+                76.6987,
+                10.3043
+              ],
+              [
+                76.6973,
+                10.3062
+              ],
+              [
+                76.7032,
+                10.3036
+              ],
+              [
+                76.7102,
+                10.3037
+              ],
+              [
+                76.7056,
+                10.3107
+              ],
+              [
+                76.7069,
+                10.3133
+              ],
+              [
+                76.7179,
+                10.3126
+              ],
+              [
+                76.721,
+                10.3111
+              ],
+              [
+                76.7188,
+                10.3088
+              ],
+              [
+                76.7211,
+                10.3084
+              ],
+              [
+                76.7267,
+                10.3113
+              ],
+              [
+                76.7345,
+                10.3113
+              ],
+              [
+                76.7442,
+                10.3077
+              ],
+              [
+                76.7489,
+                10.3018
+              ],
+              [
+                76.7678,
+                10.3029
+              ],
+              [
+                76.7699,
+                10.3045
+              ],
+              [
+                76.772,
+                10.3032
+              ],
+              [
+                76.7731,
+                10.3055
+              ],
+              [
+                76.7765,
+                10.3046
+              ],
+              [
+                76.7757,
+                10.3019
+              ],
+              [
+                76.781,
+                10.3
+              ],
+              [
+                76.7845,
+                10.3026
+              ],
+              [
+                76.7878,
+                10.3017
+              ],
+              [
+                76.8123,
+                10.2886
+              ],
+              [
+                76.815,
+                10.2887
+              ],
+              [
+                76.8138,
+                10.2907
+              ],
+              [
+                76.819,
+                10.2913
+              ],
+              [
+                76.8221,
+                10.2948
+              ],
+              [
+                76.826,
+                10.2952
+              ],
+              [
+                76.8248,
+                10.2964
+              ],
+              [
+                76.8265,
+                10.2977
+              ],
+              [
+                76.8248,
+                10.2988
+              ],
+              [
+                76.8267,
+                10.2994
+              ],
+              [
+                76.8238,
+                10.3014
+              ],
+              [
+                76.8303,
+                10.3008
+              ],
+              [
+                76.8336,
+                10.2973
+              ],
+              [
+                76.8378,
+                10.2993
+              ],
+              [
+                76.8415,
+                10.2942
+              ],
+              [
+                76.8399,
+                10.2933
+              ],
+              [
+                76.8415,
+                10.288
+              ],
+              [
+                76.8517,
+                10.2782
+              ],
+              [
+                76.8521,
+                10.2795
+              ],
+              [
+                76.8546,
+                10.2775
+              ],
+              [
+                76.8617,
+                10.2799
+              ],
+              [
+                76.8632,
+                10.2788
+              ],
+              [
+                76.8722,
+                10.2857
+              ],
+              [
+                76.8775,
+                10.2872
+              ],
+              [
+                76.8754,
+                10.2818
+              ],
+              [
+                76.8768,
+                10.2797
+              ],
+              [
+                76.8844,
+                10.2813
+              ],
+              [
+                76.889,
+                10.2786
+              ],
+              [
+                76.8926,
+                10.2806
+              ],
+              [
+                76.899,
+                10.2778
+              ],
+              [
+                76.9023,
+                10.2796
+              ],
+              [
+                76.901,
+                10.2741
+              ],
+              [
+                76.9087,
+                10.2774
+              ],
+              [
+                76.9152,
+                10.2724
+              ],
+              [
+                76.9205,
+                10.2721
+              ],
+              [
+                76.9306,
+                10.28
+              ],
+              [
+                76.9327,
+                10.2797
+              ],
+              [
+                76.9381,
+                10.2863
+              ],
+              [
+                76.9454,
+                10.2887
+              ],
+              [
+                76.9468,
+                10.3043
+              ],
+              [
+                76.9455,
+                10.3108
+              ],
+              [
+                76.949,
+                10.3204
+              ],
+              [
+                76.9509,
+                10.3211
+              ],
+              [
+                76.9502,
+                10.3235
+              ],
+              [
+                76.9551,
+                10.3271
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.9551,
+                10.3271
+              ],
+              [
+                76.9636,
+                10.3386
+              ],
+              [
+                76.9728,
+                10.3451
+              ],
+              [
+                76.9725,
+                10.3596
+              ],
+              [
+                76.9783,
+                10.3606
+              ],
+              [
+                76.9855,
+                10.3664
+              ],
+              [
+                76.9879,
+                10.365
+              ],
+              [
+                76.9941,
+                10.3675
+              ],
+              [
+                76.9918,
+                10.3698
+              ],
+              [
+                76.9941,
+                10.3682
+              ],
+              [
+                76.9932,
+                10.3724
+              ],
+              [
+                76.994,
+                10.3702
+              ],
+              [
+                76.9981,
+                10.3824
+              ],
+              [
+                76.9965,
+                10.3859
+              ],
+              [
+                76.9946,
+                10.383
+              ],
+              [
+                76.994,
+                10.3863
+              ],
+              [
+                76.9954,
+                10.3899
+              ],
+              [
+                77.0,
+                10.3917
+              ],
+              [
+                76.9946,
+                10.3906
+              ],
+              [
+                76.9917,
+                10.3947
+              ],
+              [
+                76.9915,
+                10.4015
+              ],
+              [
+                76.9984,
+                10.4079
+              ],
+              [
+                76.9958,
+                10.4092
+              ],
+              [
+                76.9971,
+                10.4137
+              ],
+              [
+                76.9925,
+                10.4191
+              ],
+              [
+                76.9932,
+                10.4228
+              ],
+              [
+                76.9896,
+                10.4246
+              ],
+              [
+                76.9866,
+                10.4316
+              ],
+              [
+                76.984,
+                10.4314
+              ],
+              [
+                76.9878,
+                10.432
+              ],
+              [
+                76.9861,
+                10.4342
+              ],
+              [
+                76.9889,
+                10.4318
+              ],
+              [
+                76.9906,
+                10.4351
+              ],
+              [
+                76.9847,
+                10.4375
+              ],
+              [
+                76.9871,
+                10.4375
+              ],
+              [
+                76.9843,
+                10.4473
+              ],
+              [
+                76.9864,
+                10.4463
+              ],
+              [
+                76.9827,
+                10.4488
+              ],
+              [
+                76.9841,
+                10.4508
+              ],
+              [
+                76.9732,
+                10.4491
+              ],
+              [
+                76.9804,
+                10.4545
+              ],
+              [
+                76.9743,
+                10.4524
+              ],
+              [
+                76.9691,
+                10.4543
+              ],
+              [
+                76.9714,
+                10.4573
+              ],
+              [
+                76.9666,
+                10.4613
+              ],
+              [
+                76.9664,
+                10.4664
+              ],
+              [
+                76.9572,
+                10.4693
+              ],
+              [
+                76.9527,
+                10.4775
+              ],
+              [
+                76.9774,
+                10.4867
+              ],
+              [
+                76.9827,
+                10.4817
+              ],
+              [
+                76.9778,
+                10.4874
+              ],
+              [
+                76.9684,
+                10.4839
+              ],
+              [
+                76.9666,
+                10.4857
+              ],
+              [
+                76.985,
+                10.4921
+              ],
+              [
+                76.9961,
+                10.5408
+              ],
+              [
+                77.014,
+                10.5823
+              ],
+              [
+                77.016,
+                10.5929
+              ],
+              [
+                77.0145,
+                10.6236
+              ],
+              [
+                77.0072,
+                10.6352
+              ],
+              [
+                77.0086,
+                10.6568
+              ],
+              [
+                77.0068,
+                10.6617
+              ],
+              [
+                76.9651,
+                10.6742
+              ],
+              [
+                76.9416,
+                10.6775
+              ],
+              [
+                76.905,
+                10.6914
+              ],
+              [
+                76.8715,
+                10.6928
+              ],
+              [
+                76.8654,
+                10.6972
+              ],
+              [
+                76.8578,
+                10.6974
+              ],
+              [
+                76.85,
+                10.7046
+              ],
+              [
+                76.8478,
+                10.7209
+              ],
+              [
+                76.834,
+                10.7413
+              ],
+              [
+                76.8198,
+                10.7508
+              ],
+              [
+                76.8048,
+                10.7502
+              ],
+              [
+                76.7968,
+                10.7553
+              ],
+              [
+                76.7875,
+                10.7561
+              ],
+              [
+                76.7821,
+                10.7607
+              ],
+              [
+                76.7469,
+                10.7571
+              ],
+              [
+                76.7269,
+                10.7618
+              ],
+              [
+                76.7191,
+                10.7586
+              ],
+              [
+                76.7031,
+                10.7603
+              ],
+              [
+                76.69,
+                10.7716
+              ],
+              [
+                76.6736,
+                10.7726
+              ],
+              [
+                76.6714,
+                10.7763
+              ],
+              [
+                76.6599,
+                10.7811
+              ],
+              [
+                76.6528,
+                10.7886
+              ],
+              [
+                76.6562,
+                10.7855
+              ],
+              [
+                76.6527,
+                10.7838
+              ],
+              [
+                76.6581,
+                10.7762
+              ],
+              [
+                76.6588,
+                10.7643
+              ],
+              [
+                76.6583,
+                10.7618
+              ],
+              [
+                76.6521,
+                10.7594
+              ],
+              [
+                76.6494,
+                10.7515
+              ],
+              [
+                76.653,
+                10.7491
+              ],
+              [
+                76.6507,
+                10.7454
+              ],
+              [
+                76.6535,
+                10.7407
+              ],
+              [
+                76.6196,
+                10.7378
+              ],
+              [
+                76.6119,
+                10.7323
+              ],
+              [
+                76.5981,
+                10.7165
+              ],
+              [
+                76.5916,
+                10.7007
+              ],
+              [
+                76.5799,
+                10.6866
+              ],
+              [
+                76.5689,
+                10.6537
+              ],
+              [
+                76.5599,
+                10.6476
+              ],
+              [
+                76.5289,
+                10.6415
+              ],
+              [
+                76.5167,
+                10.6342
+              ],
+              [
+                76.511,
+                10.6221
+              ],
+              [
+                76.4997,
+                10.6142
+              ],
+              [
+                76.4911,
+                10.6015
+              ],
+              [
+                76.4785,
+                10.5913
+              ],
+              [
+                76.4607,
+                10.5921
+              ],
+              [
+                76.4178,
+                10.5791
+              ],
+              [
+                76.3938,
+                10.5765
+              ],
+              [
+                76.3895,
+                10.5725
+              ],
+              [
+                76.3761,
+                10.5709
+              ],
+              [
+                76.3677,
+                10.5641
+              ],
+              [
+                76.3503,
+                10.563
+              ],
+              [
+                76.3419,
+                10.5589
+              ],
+              [
+                76.3214,
+                10.5563
+              ],
+              [
+                76.3013,
+                10.548
+              ],
+              [
+                76.2921,
+                10.5467
+              ],
+              [
+                76.2849,
+                10.5402
+              ],
+              [
+                76.2664,
+                10.5367
+              ],
+              [
+                76.2593,
+                10.5307
+              ],
+              [
+                76.2583,
+                10.4485
+              ],
+              [
+                76.2657,
+                10.4355
+              ],
+              [
+                76.2707,
+                10.4137
+              ],
+              [
+                76.2856,
+                10.3967
+              ],
+              [
+                76.2895,
+                10.3863
+              ],
+              [
+                76.2973,
+                10.3809
+              ],
+              [
+                76.3035,
+                10.3717
+              ],
+              [
+                76.3143,
+                10.3672
+              ],
+              [
+                76.3223,
+                10.3425
+              ],
+              [
+                76.3229,
+                10.3267
+              ],
+              [
+                76.337,
+                10.3015
+              ],
+              [
+                76.336,
+                10.2905
+              ],
+              [
+                76.342,
+                10.286
+              ],
+              [
+                76.3447,
+                10.2766
+              ],
+              [
+                76.3527,
+                10.2645
+              ],
+              [
+                76.366,
+                10.2565
+              ],
+              [
+                76.3729,
+                10.2429
+              ],
+              [
+                76.3757,
+                10.2236
+              ],
+              [
+                76.3869,
+                10.1926
+              ],
+              [
+                76.3696,
+                10.1629
+              ],
+              [
+                76.3548,
+                10.1564
+              ],
+              [
+                76.3528,
+                10.1313
+              ],
+              [
+                76.3449,
+                10.1299
+              ],
+              [
+                76.34,
+                10.1244
+              ],
+              [
+                76.3498,
+                10.1078
+              ],
+              [
+                76.3461,
+                10.093
+              ],
+              [
+                76.338,
+                10.0771
+              ],
+              [
+                76.3228,
+                10.0605
+              ],
+              [
+                76.3083,
+                10.0248
+              ],
+              [
+                76.3174,
+                9.9784
+              ],
+              [
+                76.3182,
+                9.9368
+              ],
+              [
+                76.3088,
+                9.9363
+              ],
+              [
+                76.2879,
+                9.9284
+              ],
+              [
+                76.2716,
+                9.9356
+              ],
+              [
+                76.2673,
+                9.9312
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "25 Dec 2026",
+  "days": [
+    {
+      "day": 1,
+      "title": "Kochi → Athirappilly → forest road → Valparai",
+      "steps": [
+        {
+          "time": "5:30 AM",
+          "text": "Leave Kochi. Breakfast on the way."
+        },
+        {
+          "time": "Chalakudy",
+          "text": "Fill the tank and take cash. There may be no pump until Valparai."
+        },
+        {
+          "time": "8:00 AM",
+          "text": "Athirappilly Falls. The ticket counter opens around 8."
+        },
+        {
+          "time": "10:00 AM",
+          "text": "Vazhachal check post, then the forest road. It is narrow, so ride slow. Expect your plastic bottles to be counted here and again at Malakkappara."
+        },
+        {
+          "time": "On the way",
+          "text": "Sholayar Dam comes into view from the road. Then Malakkappara check post, the state border: show the e-pass."
+        },
+        {
+          "time": "By 4 PM",
+          "text": "Valparai. Chalakudy to Valparai is about 107 km: 2.5 to 3.5 hours of riding, plus stops."
+        },
+        {
+          "time": "Evening",
+          "text": "Tea estate walk, dinner, early sleep."
+        }
+      ],
+      "cards": [
+        {
+          "title": "On the forest road",
+          "points": [
+            "Cross it in about 2 hours. The Forest Department warns against stopping inside.",
+            "Keep the plastic slip from Vazhachal. A bottle missing at Malakkappara can mean a fine.",
+            "Mobile signal is poor or absent. Save offline maps and tell someone at home your plan.",
+            "This is elephant country. In October 2025 one tusker blocked the road for about 18 hours."
+          ]
+        }
+      ],
+      "tips": [
+        "New to forest roads? Go with another bike, or take a car.",
+        "Take back every bottle and wrapper. Tourists are not allowed to bring disposable plastic into Valparai."
+      ],
+      "warnings": [
+        "If you reach Vazhachal late, do not argue for entry. Turn back and take the Pollachi road another day.",
+        "Never stop near elephants or try for photos. Keep a long distance, stay calm and wait."
+      ],
+      "night": {
+        "name": "Valparai",
+        "nameMl": "വാൽപ്പാറ"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Valparai → 40 hairpins → Aliyar → Kochi",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Optional: Nallamudi viewpoint among the tea estates, about 15 km from Valparai. Opening time is listed as anything from 6 AM to 9 AM, so ask your stay the night before. Skip it if you want to reach Kochi early."
+        },
+        {
+          "time": "9:30 AM",
+          "text": "Check brakes and tyres, then start down the Valparai–Pollachi road in a low gear."
+        },
+        {
+          "time": "9th hairpin",
+          "text": "Loam's View Point: Aliyar Dam and the plains below. Park clear of the bend."
+        },
+        {
+          "time": "After the descent",
+          "text": "Monkey Falls and Aliyar Dam, if open. The falls close when the water is too low or too strong."
+        },
+        {
+          "time": "Afternoon",
+          "text": "Pollachi, Palakkad, Kochi. It is a long day, about 250 km."
+        }
+      ],
+      "cards": [
+        {
+          "title": "Riding down 40 hairpins",
+          "points": [
+            "Low gear, and let the engine do the braking. Do not ride the brakes.",
+            "Slow down before the bend, not inside it. Stay fully on your side.",
+            "Horn before blind turns. No overtaking on bends.",
+            "Give way to vehicles coming up.",
+            "Stop now and then in a safe spot so the brakes can cool."
+          ]
+        }
+      ],
+      "tips": [
+        "Two days is tight. With a third day, stay a second night in Valparai and see Nallamudi and Nirar Dam without rushing."
+      ],
+      "warnings": [
+        "This descent is serious. In April 2026 a van from Malappuram went off this road and nine people died; overheated brakes were suspected."
+      ],
+      "night": null
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Nallamudi viewpoint",
+      "from": "Valparai",
+      "text": "About 15 km out, with a walk of around 1 km through a tea estate. Entry is reported between ₹30 and ₹50."
+    },
+    {
+      "name": "Nirar Dam",
+      "from": "Valparai",
+      "text": "About 9 km from Valparai town. Needs extra time."
+    },
+    {
+      "name": "Sholayar Dam",
+      "from": "Valparai",
+      "text": "About 20 km from Valparai, on the Athirappilly road."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 2,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "basisNote": "2 people on one bike, sharing a room",
+    "items": [
+      {
+        "label": "Petrol",
+        "detail": "About 420 km at 40 km/l, about ₹115 a litre, 2 people a bike",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "min": 1200,
+        "max": 1400
+      },
+      {
+        "label": "Stay",
+        "detail": "1 night in a budget homestay in Valparai, 2 per room",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 1200,
+        "max": 3000,
+        "estimate": true
+      },
+      {
+        "label": "Food",
+        "detail": "2 days, local hotels",
+        "basis": "perPerson",
+        "min": 700,
+        "max": 1100,
+        "estimate": true
+      },
+      {
+        "label": "Athirappilly ticket + parking",
+        "detail": "Ticket about ₹50, plus two-wheeler parking",
+        "basis": "perPerson",
+        "min": 70,
+        "max": 100,
+        "estimate": true
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Estimates for planning, not quotes, December 2026.",
+      "Stay prices go up on holidays and weekends.",
+      "Not included: bike rent, Nallamudi (₹30–50) and Monkey Falls (about ₹50)."
+    ],
+    "lastChecked": "25 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Tamil Nadu e-pass at tnepass.tn.gov.in. Keep your vehicle number, phone number and travel dates ready.",
+      "Save the pass on your phone. Registration has also been offered at the Malakkappara and Aliyar check posts, but a weak signal can stop you there.",
+      "Book your Valparai stay early for weekends and holidays.",
+      "Call the forest check post to confirm the two-wheeler timing."
+    ],
+    "money": [
+      "Carry cash for tickets, parking and food.",
+      "Fill up at Chalakudy, and again in Valparai or Pollachi."
+    ],
+    "packing": [
+      "E-pass, licence, RC, insurance and PUC",
+      "Helmets for both riders",
+      "Riding jacket, gloves and shoes with grip",
+      "Warm layer and rain jacket",
+      "Rain cover for bag and phone",
+      "Power bank and phone mount",
+      "Puncture kit",
+      "Basic first aid and medicines",
+      "Steel water bottle and snacks"
+    ],
+    "safety": [
+      "Check brakes, tyres, chain and lights before you leave.",
+      "No riding on the forest road after dark.",
+      "Headlight on in mist. Never stop on a bend.",
+      "Do not feed monkeys. Do not litter.",
+      "The road can close for landslides or repairs. Check its status that morning.",
+      "Emergency number: 112."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/valparai-athirappilly.pdf",
+  "sources": [
+    {
+      "title": "Tamil Nadu e-pass",
+      "url": "https://www.tnepass.tn.gov.in/"
+    },
+    {
+      "title": "DT Next: e-pass made mandatory for Valparai (Nov 2025)",
+      "url": "https://www.dtnext.in/news/tamilnadu/e-pass-made-mandatory-for-vehicles-entering-valparai-851531"
+    },
+    {
+      "title": "SimpliCity: vehicles without e-pass denied entry, weekend limit (May 2026)",
+      "url": "https://simplicity.in/v1/coimbatore/english/news/131823/vehicles-without-e-pass-denied-entry-valparai"
+    },
+    {
+      "title": "Haila Kochi: check post timings and forest road rules (Dec 2026)",
+      "url": "https://www.hailakochi.com/articles/kochi-to-valparai-athirappilly-malakkappara-route-guide"
+    },
+    {
+      "title": "Onmanorama: Valparai road safety (Apr 2026)",
+      "url": "https://www.onmanorama.com/travel/outside-kerala/2026/04/20/valparai-tragedy-safety-tourists.html"
+    }
+  ]
+}
