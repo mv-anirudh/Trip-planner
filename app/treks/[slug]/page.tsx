@@ -87,7 +87,7 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
         </div>
         <header className="hero-copy relative z-[2] [text-shadow:0_1px_12px_rgb(20_50_70/0.55)] mx-auto max-w-5xl px-5 pt-8 pb-44 sm:px-6 sm:pt-12 sm:pb-64">
           {g && (
-            <p className="inline-block -rotate-2 rounded-md bg-sun px-3 py-1 text-sm font-extrabold tracking-wide text-ink uppercase">Full plan 2027</p>
+            <p className="inline-block -rotate-2 rounded-md bg-sun px-3 py-1 text-sm font-extrabold tracking-wide text-ink uppercase">{g.badge}</p>
           )}
           <h1 className={`mt-4 font-poster leading-[0.9] break-words [text-shadow:0_4px_0_#165e3f] ${t.name.length > 11 ? "text-[clamp(1.7rem,9vw,6rem)]" : "text-[clamp(3.2rem,15vw,6.5rem)]"}`}>{t.name}</h1>
           <Ml className="mt-2 block text-xl font-extrabold text-sun sm:text-2xl">{t.hookMl}</Ml>
@@ -216,6 +216,22 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
         </div>
       </section>
 
+      {g.stays && (
+        <section aria-labelledby="stays">
+          <SectionHeading id="stays" en="Where to sleep" ml="താമസം" />
+          <ul className={`${card} !p-0 divide-y divide-line overflow-hidden`}>
+            {g.stays.options.map((s) => (
+              <li key={s.name} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 px-5 py-4">
+                <span className="font-extrabold">{s.name}</span>
+                <span className="text-right font-extrabold tabular-nums">{s.rate}</span>
+                <span className="col-span-2 text-[0.9375rem] leading-snug text-ink-soft">{s.where}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm leading-snug text-ink-soft">{g.stays.note}</p>
+        </section>
+      )}
+
       <section aria-labelledby="route">
         <SectionHeading id="route" en="The route" ml="വഴി" />
         <TrailMap map={map} stops={g.route.stops} marks={marks} />
@@ -228,13 +244,15 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
           <ClimbSketch days={g.days} summit={`${t.name}, ${t.heightM.toLocaleString("en-IN")} m`} />
         </div>
         <ol className="flex flex-col gap-4">
-          <li className={`${card} flex gap-4`}>
-            <DayBadge n={0} />
-            <div className="min-w-0 flex-1">
-              <h3 className="text-xl font-extrabold">{g.dayBefore.title}</h3>
-              <Bullets items={g.dayBefore.points} />
-            </div>
-          </li>
+          {g.dayBefore && (
+            <li className={`${card} flex gap-4`}>
+              <DayBadge n={0} />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-xl font-extrabold">{g.dayBefore.title}</h3>
+                <Bullets items={g.dayBefore.points} />
+              </div>
+            </li>
+          )}
           {g.days.map((d) => (
             <li key={d.day} className={`${card} flex gap-4`}>
               <DayBadge n={d.day} />
@@ -271,7 +289,7 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
         <SectionHeading id="reach" en="Getting to the start" ml="തുടക്കത്തിലേക്ക്" />
         <div className="grid gap-4 md:grid-cols-2">
           {g.reach.map((r, i) => (
-            <ListCard key={r.title} icon={i === 0 ? "car" : "bus"} title={r.title} items={r.points} tint={i === 0 ? "bg-sun text-ink" : "bg-green text-white"} />
+            <ListCard key={r.title} icon={r.icon ?? (i === 0 ? "car" : "bus")} title={r.title} items={r.points} tint={i === 0 ? "bg-sun text-ink" : "bg-green text-white"} />
           ))}
         </div>
       </section>
@@ -318,23 +336,25 @@ function FullGuide({ t, g }: { t: Trek; g: TrekGuide }) {
         </div>
       </section>
 
-      <section aria-labelledby="legs">
-        <SectionHeading id="legs" en="Get your legs ready" ml="കാല് റെഡി ആക്കാം" />
-        <Reveal kind="rise" as="ol" className="training grid gap-3 sm:grid-cols-4">
-          {g.training.map((w, i) => (
-            <li key={w.k} className="flex flex-col rounded-[24px] bg-paper p-4 shadow-[0_18px_40px_-30px_rgb(29_27_24/0.5)]" style={{ "--d": i } as CSSProperties}>
-              <span className="mb-2 flex items-end gap-0.5" aria-hidden="true">
-                {Array.from({ length: g.training.length }, (_, j) => (
-                  <span key={j} className={`w-2.5 rounded-sm ${j <= i ? "bg-green" : "bg-line"}`} style={{ height: 8 + j * 6 }} />
-                ))}
-              </span>
-              <strong className="font-extrabold text-green-deep">{w.k}</strong>
-              <span className="mt-1 leading-snug">{w.v}</span>
-            </li>
-          ))}
-        </Reveal>
-        <p className="mt-3 text-sm leading-snug text-ink-soft">{g.trainingNote}</p>
-      </section>
+      {g.training && (
+        <section aria-labelledby="legs">
+          <SectionHeading id="legs" en="Get your legs ready" ml="കാല് റെഡി ആക്കാം" />
+          <Reveal kind="rise" as="ol" className="training grid gap-3 sm:grid-cols-4">
+            {g.training.weeks.map((w, i) => (
+              <li key={w.k} className="flex flex-col rounded-[24px] bg-paper p-4 shadow-[0_18px_40px_-30px_rgb(29_27_24/0.5)]" style={{ "--d": i } as CSSProperties}>
+                <span className="mb-2 flex items-end gap-0.5" aria-hidden="true">
+                  {Array.from({ length: g.training!.weeks.length }, (_, j) => (
+                    <span key={j} className={`w-2.5 rounded-sm ${j <= i ? "bg-green" : "bg-line"}`} style={{ height: 8 + j * 6 }} />
+                  ))}
+                </span>
+                <strong className="font-extrabold text-green-deep">{w.k}</strong>
+                <span className="mt-1 leading-snug">{w.v}</span>
+              </li>
+            ))}
+          </Reveal>
+          <p className="mt-3 text-sm leading-snug text-ink-soft">{g.training.note}</p>
+        </section>
+      )}
 
       <section aria-labelledby="safe" className="grid gap-4">
         <SectionHeading id="safe" en="Stay safe" ml="സുരക്ഷിതമായി" />

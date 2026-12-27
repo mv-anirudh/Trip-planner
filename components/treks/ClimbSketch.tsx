@@ -6,7 +6,7 @@ type Day = { day: number; title: string; climb: number };
 /**
  * The whole trek as one up-and-down line, day by day: a sketch of where you sleep high and low, not an
  * elevation profile. Each day ends at its `climb` height; a day that tops out and comes back (summit day)
- * peaks at 1 in the middle. The line draws itself when it scrolls into view.
+ * peaks at 1 in the middle; if it is the last day, it goes all the way down. The line draws itself when it scrolls into view.
  */
 export function ClimbSketch({ days, summit }: { days: Day[]; summit: string }) {
   const W = 600;
@@ -22,8 +22,8 @@ export function ClimbSketch({ days, summit }: { days: Day[]; summit: string }) {
   days.forEach((d, i) => {
     const x0 = pad + i * seg;
     if (d.climb === 1) {
-      // up to the top and back down to where the day started
-      pts.push([x0 + seg * 0.5, y(1)], [x0 + seg, y(prev)]);
+      // up to the top and back down to where the day started, or home on the last day
+      pts.push([x0 + seg * 0.5, y(1)], [x0 + seg, y(i === days.length - 1 ? 0 : prev)]);
     } else {
       pts.push([x0 + seg, y(d.climb)]);
       prev = d.climb;

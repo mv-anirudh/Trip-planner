@@ -25,6 +25,7 @@ export function Level({ level, tone = "ink" }: { level: Trek["level"]; tone?: "i
 const CERTAINTY: Record<CertaintyT, { label: string; cls: string }> = {
   verified: { label: "Checked", cls: "bg-green/15 text-green-deep" },
   reported: { label: "Reported, confirm", cls: "bg-orange/25 text-[#7a4a06]" },
+  estimate: { label: "Our estimate", cls: "bg-orange/25 text-[#7a4a06]" },
   unknown: { label: "No current figure", cls: "bg-warn text-red-deep" },
 };
 
@@ -45,7 +46,7 @@ export function TrekCard({ t, href }: { t: Trek; href: string }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-poster text-[2rem] leading-none break-words">{t.name}</h3>
+          <h3 className={`font-poster leading-none break-words ${t.name.length > 11 ? "text-[clamp(1.375rem,7vw,2rem)]" : "text-[2rem]"}`}>{t.name}</h3>
           <Ml className="mt-1 block font-bold text-green-deep">{t.nameMl}</Ml>
         </div>
         <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-sm font-extrabold text-sun tabular-nums">{t.heightM.toLocaleString("en-IN")} m</span>

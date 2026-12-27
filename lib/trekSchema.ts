@@ -9,15 +9,20 @@ import { z } from "zod";
 const Fact = z.object({ k: z.string(), v: z.string() });
 const Source = z.object({ label: z.string(), url: z.url() });
 
-/** How sure we are of a fee or rule: an official or news source, a blog/operator report, or nothing current found. */
-export const Certainty = z.enum(["verified", "reported", "unknown"]);
+/** How sure we are of a fee or rule: an official or news source, a blog/operator report, our own estimate, or nothing current found. */
+export const Certainty = z.enum(["verified", "reported", "estimate", "unknown"]);
 
 const Guide = z.object({
+  /** Yellow tag above the name. */
+  badge: z.string().default("Full plan"),
   /** Red box at the top of the page: what isn't announced yet. */
   notice: z.string(),
   bookSteps: z.array(z.object({ when: z.string(), text: z.string() })).min(1),
   bookNote: z.string(),
-  dayBefore: z.object({ title: z.string(), points: z.array(z.string()) }),
+  /** "Day 0", for treks that start too early to travel on the same morning. */
+  dayBefore: z.object({ title: z.string(), points: z.array(z.string()) }).optional(),
+  /** Places to sleep, when there is a choice. */
+  stays: z.object({ options: z.array(z.object({ name: z.string(), where: z.string(), rate: z.string() })).min(1), note: z.string() }).optional(),
   /** The route map: a small frame of Kerala and its neighbour, trail drawn through the stops. */
   route: z.object({
     bounds: z.tuple([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number()])]),
@@ -39,14 +44,14 @@ const Guide = z.object({
   ),
   documents: z.array(z.string()),
   documentsNote: z.string(),
-  reach: z.array(z.object({ title: z.string(), points: z.array(z.string()) })),
+  reach: z.array(z.object({ title: z.string(), icon: z.enum(["car", "bus", "transport"]).optional(), points: z.array(z.string()) })),
   costs: z.array(z.object({ item: z.string(), what: z.string(), amount: z.string(), status: Certainty })),
   costsNote: z.string(),
   notAllowed: z.array(z.string()),
   packing: z.array(z.string()),
   packingNote: z.string(),
-  training: z.array(Fact),
-  trainingNote: z.string(),
+  /** Week-by-week preparation; leave out to hide the section. */
+  training: z.object({ weeks: z.array(Fact).min(1), note: z.string() }).optional(),
   safety: z.array(z.string()),
   contacts: z.array(Fact),
   todo: z.string(),

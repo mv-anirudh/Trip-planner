@@ -109,6 +109,10 @@ Event guides (New Year's Eve, a festival week) are not trips: they live in `cont
 
 `npm test` checks every guide file and that every pin sits on its map.
 
+## Add a trek
+
+Trek guides live in `content/treks/<slug>.json`, are checked against `lib/trekSchema.ts`, show at `/treks/<slug>` and are listed at `/treks`. The highest `order` is the featured trek there and on the home page. Set `tripSlug` instead of `guide` if the trek already has a full trip page. Inside `guide`, `dayBefore`, `stays` and `training` are optional; leave them out to hide those sections.
+
 ## Information pages
 
 `/faq`, `/contact`, `/privacy` and `/terms` use `components/info/InfoPage.tsx`. Update `/privacy` whenever the site starts collecting anything or changes a third-party service (for example when the host moves to Cloudflare or an interest form is added). Listing and information pages share `components/brand/SiteHeader.tsx`.

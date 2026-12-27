@@ -1,0 +1,128 @@
+{
+  "slug": "meesapulimala",
+  "status": "published",
+  "order": 95,
+  "shortSlugs": ["meesapulimala", "meeshapulimala", "meesappulimala"],
+  "name": "Meesapulimala",
+  "nameMl": "മീശപ്പുലിമല",
+  "region": "Munnar, Idukki, Kerala",
+  "pin": "Meesapulimala",
+  "labelSide": "left",
+  "lat": 10.0876,
+  "lon": 77.2044,
+  "heightM": 2640,
+  "length": "2 days, 1 night from Kochi",
+  "distance": "About 8 to 10 km on foot",
+  "level": "hard",
+  "season": "September to February",
+  "seasonShort": "Sep – Feb",
+  "fee": { "text": "₹4,000 for 2, with tent and food", "status": "verified" },
+  "booking": "Through KFDC Ecotourism, Munnar, before you travel",
+  "hook": "A night in a tent above Munnar, a jeep to Rhodo Valley, then a guided climb to 2,640 m. If the weather is kind, the clouds are below you.",
+  "hookMl": "മീശപ്പുലിമല: മേഘങ്ങൾക്കും മുകളിൽ",
+  "checked": "27 Dec 2026",
+  "facts": [
+    { "k": "Who runs it", "v": "KFDC (Kerala Forest Development Corporation) Ecotourism, Munnar. You can't trek without a KFDC booking and guide." },
+    { "k": "Check-in", "v": "Between 12 noon and 2 PM at base camp" },
+    { "k": "Walking time", "v": "6 to 8 hours to the summit and back, from Rhodo Valley" },
+    { "k": "How hard", "v": "Kerala Tourism calls it a hard trek that needs basic preparation." },
+    { "k": "Closures", "v": "Treks may stop in the monsoon (June to August) and in fire season (March to May)." },
+    { "k": "Budget", "v": "About ₹3,350 per person from Kochi, for 4 people in one car" }
+  ],
+  "sources": [
+    { "label": "Kerala Tourism: Meesapulimala trek, stays, rates and KFDC contacts", "url": "https://www.keralatourism.org/ecotourism/trekking-programs/trekking-munnar/36" },
+    { "label": "KFDC Ecotourism, Munnar (booking)", "url": "https://munnar.kfdcecotourism.com/" },
+    { "label": "OpenStreetMap: summit, base camp and jeep track positions", "url": "https://www.openstreetmap.org/node/649248791" }
+  ],
+  "guide": {
+    "notice": "Book with KFDC before you leave home. You can't trek without their booking and guide, and they can stop treks for weather or fire risk. Confirm that your date is open.",
+    "bookSteps": [
+      { "when": "First", "text": "Pick your date and stay, then check availability at munnar.kfdcecotourism.com or call +91 8289821408." },
+      { "when": "Before you pay", "text": "Ask KFDC: Is the trek open on my date? Are the trek and guide included? What does the jeep cost, and from where? What time does the trek start?" },
+      { "when": "After booking", "text": "Save a copy of the booking. The phone network is weak or absent from base camp onwards." },
+      { "when": "Before you leave", "text": "Call once more to confirm the trek is running and where your jeep starts." }
+    ],
+    "bookNote": "KFDC doesn't publish a jeep rate, and guides disagree on whether the jeep is included. Settle this before you pay.",
+    "stays": {
+      "options": [
+        { "name": "Base Camp tent", "where": "24 km from Munnar, at about 6,000 ft. Up to 40 people a night.", "rate": "₹4,000 for 2" },
+        { "name": "Rhodo Mansion room", "where": "In Rhodo Valley, 4 km above base camp.", "rate": "₹6,000 for 2" },
+        { "name": "Sky Cottage", "where": "A cottage on the edge of a cliff.", "rate": "₹9,000 for 3" }
+      ],
+      "note": "Food is included in all three. The tent stay covers breakfast, lunch, evening tea, dinner and a campfire. Rates are from Kerala Tourism, checked on 27 December 2026."
+    },
+    "route": {
+      "bounds": [[77.145, 10.068], [77.235, 10.116]],
+      "stops": [
+        { "name": "Base camp", "note": "Night, then jeep", "lat": 10.0922, "lon": 77.1694, "labelSide": "left" },
+        { "name": "Rhodo Valley", "note": "Jeeps stop here", "lat": 10.0974, "lon": 77.1859, "labelSide": "right" },
+        { "name": "Meesapulimala", "note": "2,640 m", "lat": 10.0876, "lon": 77.2044, "labelSide": "right" }
+      ],
+      "marks": [
+        { "text": "KERALA", "lat": 10.077, "lon": 77.17 },
+        { "text": "TAMIL NADU", "lat": 10.107, "lon": 77.22 }
+      ],
+      "note": "Base camp to Rhodo Valley is 4 km by jeep. You walk from there. The line is a sketch, not for navigation. Published walking distances differ, so ask your guide about the day's route."
+    },
+    "days": [
+      {
+        "day": 1,
+        "title": "Kochi → Munnar → base camp",
+        "points": [
+          "Leave Kochi early. Munnar is about 125 km from Ernakulam.",
+          "Go on through Mattupetty and Aruvikkad estate to base camp, 24 km from Munnar. The last stretch is rough, so take a jeep.",
+          "Reach base camp before 2 PM. Then it's tea, campfire and dinner."
+        ],
+        "night": "Base camp tent",
+        "climb": 0.5
+      },
+      {
+        "day": 2,
+        "title": "Base camp → summit → Kochi",
+        "points": [
+          "Take the early morning jeep to Rhodo Valley, 4 km up. No vehicles go beyond this point.",
+          "Walk with the KFDC guide to the summit and back: about 8 to 10 km, 6 to 8 hours.",
+          "Return to base camp, then Munnar and Kochi."
+        ],
+        "note": "The sea of clouds depends on the weather that morning. It isn't guaranteed.",
+        "climb": 1
+      }
+    ],
+    "documents": ["Original photo ID", "Copy of your KFDC booking"],
+    "documentsNote": "Keep the booking on paper or saved on your phone. Don't count on opening it online at base camp.",
+    "reach": [
+      {
+        "title": "Kochi to Munnar",
+        "points": ["About 125 km by road from Ernakulam.", "About 250 km for the round trip. Fuel is cheapest with four in the car."]
+      },
+      {
+        "title": "Munnar to base camp",
+        "icon": "transport",
+        "points": ["24 km through Mattupetty and Aruvikkad estate.", "Go by jeep, because the last stretch is rough.", "Leave Munnar with enough time to check in before 2 PM."]
+      }
+    ],
+    "costs": [
+      { "item": "Base camp tent and food", "what": "₹4,000 for 2 people.", "amount": "₹2,000", "status": "verified" },
+      { "item": "Jeep, Munnar to Rhodo Valley and back", "what": "One trek operator's shared-jeep rate, October 2026.", "amount": "₹550", "status": "reported" },
+      { "item": "Fuel, Kochi to Munnar and back", "what": "About 250 km, shared by 4.", "amount": "₹450", "status": "estimate" },
+      { "item": "Food on the road", "what": "Meals outside the camp.", "amount": "₹350", "status": "estimate" },
+      { "item": "Total", "what": "Per person, for 4 people in one car.", "amount": "≈ ₹3,350", "status": "estimate" }
+    ],
+    "costsNote": "The jeep can change this total. Hiring a full jeep for a small group costs more per person.",
+    "notAllowed": ["Trekking without a KFDC booking", "Leaving your guide or the trail", "Alcohol", "Smoking", "Loud music in the forest", "Leaving plastic behind"],
+    "packing": ["Windproof jacket", "Warm layer", "Cap", "Trekking shoes with good grip", "2 litres of water", "Torch", "Cash", "Bag to bring your plastic back"],
+    "packingNote": "Tell someone at home your plan and return time before you leave Munnar. You may have no network after that.",
+    "safety": [
+      "Stay with the guide and on the trail. Elephants and gaur live in these hills.",
+      "If the guide turns back because of the weather, turn back too.",
+      "If you feel dizzy, breathless or have chest pain, stop and tell the guide at once."
+    ],
+    "contacts": [
+      { "k": "KFDC Ecotourism, Mattupatty Road, Munnar", "v": "+91 8289821408, +91 4865 230332" },
+      { "k": "Emergency", "v": "112" }
+    ],
+    "todo": "Your to-do today: pick a date, count your friends, and call KFDC to ask if it's open.",
+    "pdf": "/pdf/meesapulimala.pdf"
+  },
+  "disclaimer": "This is a sample plan for reference only, prepared on 27 December 2026. It is not an official KFDC document. Rates, timings and access can change, so confirm with KFDC before you book or travel. Pictures are illustrations. Plan for your own health and fitness, and travel at your own risk."
+}

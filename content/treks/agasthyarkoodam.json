@@ -35,6 +35,7 @@
     { "label": "Kerala Forest Department (links to the portal and posts the season's order)", "url": "https://forest.kerala.gov.in/" }
   ],
   "guide": {
+    "badge": "Full plan 2027",
     "notice": "We found no 2027 dates, fee or rules as of 23 December 2026. Everything marked 2026 is last season's figure and can change. Follow the 2027 government order when it comes out.",
     "bookSteps": [
       { "when": "Now", "text": "Create your account on the portal. Only registered applicants can book." },
@@ -153,13 +154,15 @@
       "Cloth bag to bring waste back"
     ],
     "packingNote": "Don't depend on your phone. Reports on signal at the camp differ, so tell your family the plan and your return day before you start.",
-    "training": [
-      { "k": "Week 1", "v": "Walk 5 km on four days. Climb stairs for 15 minutes on two days. Wear your trek shoes." },
-      { "k": "Week 2", "v": "Walk 8 km on four days with a 4 to 5 kg bag. Climb stairs for 20 to 25 minutes on two days." },
-      { "k": "Week 3", "v": "One 12 to 15 km hill walk, then an easy walk the next day." },
-      { "k": "Trek week", "v": "Short walks only. Sleep well. Get the certificate." }
-    ],
-    "trainingNote": "This is our general suggestion for someone already active. If you're starting from zero, take six weeks or more and choose a later date. If you have a heart, breathing, blood pressure or knee problem, are pregnant, or had recent surgery, speak to your doctor before you book.",
+    "training": {
+      "weeks": [
+        { "k": "Week 1", "v": "Walk 5 km on four days. Climb stairs for 15 minutes on two days. Wear your trek shoes." },
+        { "k": "Week 2", "v": "Walk 8 km on four days with a 4 to 5 kg bag. Climb stairs for 20 to 25 minutes on two days." },
+        { "k": "Week 3", "v": "One 12 to 15 km hill walk, then an easy walk the next day." },
+        { "k": "Trek week", "v": "Short walks only. Sleep well. Get the certificate." }
+      ],
+      "note": "This is our general suggestion for someone already active. If you're starting from zero, take six weeks or more and choose a later date. If you have a heart, breathing, blood pressure or knee problem, are pregnant, or had recent surgery, speak to your doctor before you book."
+    },
     "safety": [
       "This is wild elephant and bear country. Stay with the guide, walk quietly and never go off alone.",
       "On the ropes, go one at a time and keep three points of contact. If the rock is wet, listen to the guide.",
