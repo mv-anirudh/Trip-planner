@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { preload } from "react-dom";
 import { SITE, siteUrl, umamiId } from "@/lib/site";
+import { KEEP_UTM_SCRIPT } from "@/lib/track";
 import "./globals.css";
 
 // Latin carries the width axis so English headlines go condensed like the reels' posters.
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Lets CSS hide reveal-on-scroll starting states only when JS is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {umami && <script dangerouslySetInnerHTML={{ __html: KEEP_UTM_SCRIPT }} />}
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-sun">
@@ -63,7 +65,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         {/* Visitor stats (Umami Cloud, no cookies). The budget planner keeps its choices in the
-            ?query, so ignore the query and hash or every tap would count as a new page view. */}
+            ?query, so ignore the query and hash or every tap would count as a new page view. kkKeepUtm
+            puts back the utm_ tags of the link they came from. */}
         {umami && (
           <Script
             src="https://cloud.umami.is/script.js"
@@ -71,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             data-domains={siteUrl().hostname}
             data-exclude-search="true"
             data-exclude-hash="true"
+            data-before-send="kkKeepUtm"
             strategy="afterInteractive"
           />
         )}

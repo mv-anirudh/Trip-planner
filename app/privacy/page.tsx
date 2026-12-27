@@ -20,7 +20,7 @@ export default function Privacy() {
         <ul className={infoList}>
           <li>
             <strong>Visitor counts.</strong> Umami counts page views and taps, such as opening a trip or sharing a plan, with your device type, browser, language, rough
-            location and the page you came from. We use this to see which plans help. It doesn&apos;t tell us who you are.
+            location and the page or link you came from. We use this to see which plans help. It doesn&apos;t tell us who you are.
           </li>
           <li>
             <strong>Messages.</strong> If you send us a DM, we see your Instagram profile and what you wrote. We use it to reply.

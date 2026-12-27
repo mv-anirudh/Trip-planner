@@ -26,3 +26,10 @@ export function track(name: string, props: Record<string, string | number> = {})
     /* analytics must never break the page */
   }
 }
+
+/**
+ * Umami is told to ignore the ?query, because the budget planner writes to it on every tap. This puts
+ * back only the utm_ tags the visitor arrived with, on the page they landed on, so links from a reel or
+ * an auto-DM show up in Umami's UTM report. Runs in <head>, before the planner can change the address.
+ */
+export const KEEP_UTM_SCRIPT = `(function(){var q=new URLSearchParams();new URLSearchParams(location.search).forEach(function(v,k){if(k.indexOf("utm_")===0)q.append(k,v)});var u=q.toString(),l=location.origin+location.pathname;window.kkKeepUtm=function(t,p){return u&&p&&p.url===l?Object.assign({},p,{url:l+"?"+u}):p}})()`;
