@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
 import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
+import { CoffeeBranch, HillJeep, SunriseWatchers } from "@/components/scenery/Coorg";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, FallMist, FallStreaks, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
@@ -10,6 +11,7 @@ import { PedalSwan } from "@/components/scenery/Nilgiri";
 import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
+import { coorgShapes } from "@/components/scenery/shapes/coorg";
 import { valparaiShapes } from "@/components/scenery/shapes/valparai";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
@@ -472,7 +474,31 @@ const valparai: ReactNode = (
   </>
 );
 
+/* Coorg: sunrise over Mandalpatti's sea of clouds, the jeep below and coffee in front. */
+const cg = coorgShapes(700);
+const coorg: ReactNode = (
+  <>
+    <Orb cx={104} cy={214} r={40} core="#fff3b0" halo="#ffe27a" />
+    <g transform="translate(-250 22) scale(0.62)">
+      <path d={cg.far} fill="#b9614c" />
+      <path d={`${cg.cloudsFar} ${cg.sea(408)}`} fill="#ffdcb8" />
+      <path d={cg.mid} fill="#8d4a45" />
+      <path d={`${cg.cloudsMid} ${cg.sea(468)}`} fill="#ffead2" />
+      <path d={cg.hill} fill="#6f8f3f" />
+      <path d={cg.hillShade} fill="#4d7a3e" />
+      <path d={cg.track} fill="none" stroke="#a8683f" strokeWidth="9" strokeLinecap="round" />
+      <SunriseWatchers transform="translate(700 283) scale(1.5)" />
+      <path d={`${cg.cloudsNear} ${cg.sea(546)}`} fill="#fff6e8" />
+    </g>
+    <path d="M-10,376 C80,368 240,382 370,374 V460 H-10Z" fill="#2f6b45" />
+    <path d="M-10,386 C80,380 240,392 370,385 V460 H-10Z" fill="#a8683f" />
+    <HillJeep transform="translate(176 404) scale(0.98)" still />
+    {teaRows({ y: 424, rows: 1, seed: 27, x0: -20, x1: 380 }).map((r) => <path key={r.d} d={r.d} fill="#143d2b" />)}
+    {[14, 128, 244, 350].map((x, i) => <CoffeeBranch key={x} seed={i + 1} joints={i % 2 ? 1 : 2} still transform={`translate(${x} 468) rotate(${i * 6 - 9}) scale(0.72)`} />)}
+  </>
+);
+
 /** Every scene that has a poster. */
 export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai };
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg };

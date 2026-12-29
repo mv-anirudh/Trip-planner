@@ -162,10 +162,11 @@ export const Trip = z.object({
    *  pahalgam: heavy snowfall over Betaab Valley, the Lidder running between white banks and a union taxi (Pahalgam).
    *  lakshadweep: sunrise over the lagoon, the passenger ship on the horizon, palms on a sand islet and a tour boat on turquoise water (Lakshadweep).
    *  radhanagar: a clear day in the Andamans, the ship from Chennai crossing a turquoise bay, a rainforest headland, a white beach and the flight home overhead (Andaman).
-   *  valparai: a misty morning at Athirappilly Falls, a tea hill with a hairpin road behind and two friends riding past (Valparai). */
+   *  valparai: a misty morning at Athirappilly Falls, a tea hill with a hairpin road behind and two friends riding past (Valparai).
+   *  coorg: sunrise at Mandalpatti, hills rising out of a sea of clouds, a jeep full of friends and ripe coffee beside the road (Coorg). */
   /** Outside India: listed under the "Abroad" filter. */
   abroad: z.boolean().default(false),
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep", "radhanagar", "valparai"]),
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep", "radhanagar", "valparai", "coorg"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),

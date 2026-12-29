@@ -8,7 +8,7 @@ describe("trip moods", () => {
   const tagged = (tag: string) => trips.filter((t) => (t.tags as string[]).includes(tag)).map((t) => t.slug).sort();
 
   it("knows the short trips and the ones abroad", () => {
-    expect(tagged("short")).toEqual(["kashmir-winter", "kolukkumalai-vattavada", "ooty-weekend", "valparai-athirappilly"]);
+    expect(tagged("short")).toEqual(["coorg-from-kannur", "kashmir-winter", "kolukkumalai-vattavada", "ooty-weekend", "valparai-athirappilly"]);
     expect(tagged("abroad")).toEqual(["bhutan-by-train", "nepal-from-kerala", "thailand-from-kochi"]);
   });
 

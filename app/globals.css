@@ -529,6 +529,8 @@
 /* and the Andamans' bay and beach */
 .radha-lift { transform: translateY(-150px); }
 /* Valparai: the falls and the bike in front of them */ .valp-lift { transform: translateY(-235px); } .valp-sun { translate: 0 -150px; }
+/* Coorg: the cloud sea, the jeep and the coffee in front */
+.coorg-lift, .coorg-sun { transform: translateY(-262px); }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -551,6 +553,12 @@
   /* the Andamans: the ship and the first tree share the narrow view */
   .radha-lift { transform: translateY(-200px); }
   .valp-lift { transform: translateY(-245px); } .valp-aside { transform: translate(600px, 540px) scale(0.72) translate(-630px, -540px); } .valp-sun { translate: -26% -120px; }
+  .coorg-lift { transform: translateY(-276px); }
+  .coorg-aside { transform: translate(56px, 34px); }
+  .coorg-sun { transform: translateY(-225px); translate: 34% 0; }
+  /* on the home hero the viewpoint and the sun sit below the two buttons */
+  .tour .coorg-lift { transform: translateY(-130px); }
+  .tour .coorg-sun { transform: translateY(-75px); translate: -18% 0; }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -574,6 +582,16 @@
   .radha-ship { transform: translateX(150px); }
   .valp-aside { transform: translateX(270px); }
   .valp-sun { translate: 14% -190px; }
+  /* Coorg: the sun and the viewpoint hill stand to the right of the title */
+  .coorg-aside { transform: translateX(260px); }
+  /* the far clouds stay below the intro line, which is light text */
+  .coorg-far { transform: translateY(-170px); }
+  .coorg-sun { transform: translateY(-225px); translate: 14% 0; }
+  /* the home hero is shorter: keep the viewpoint below its menu and the clouds below its small text, with its progress bar on the road */
+  .tour .coorg-lift { transform: translateY(-118px); }
+  .tour .coorg-far { transform: translateY(36px); }
+  .tour .coorg-near { transform: translateY(34px); }
+  .tour .coorg-sun { transform: translateY(-50px); translate: 14% 0; }
   .laksh-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */
