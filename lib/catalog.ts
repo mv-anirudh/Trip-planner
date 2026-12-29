@@ -2,7 +2,7 @@
 import { total } from "./budget";
 import type { Trip } from "./schema";
 
-const SNOW: Trip["scene"][] = ["snow", "pine", "valley", "dal", "summit", "pahalgam"];
+const SNOW: Trip["scene"][] = ["snow", "pine", "valley", "dal", "summit", "pahalgam", "tawang"];
 
 export const FILTERS = [
   { id: "short", label: "Weekend മതി" },

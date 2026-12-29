@@ -12,7 +12,9 @@ import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
 import { coorgShapes } from "@/components/scenery/shapes/coorg";
+import { tawangShapes } from "@/components/scenery/shapes/tawang";
 import { valparaiShapes } from "@/components/scenery/shapes/valparai";
+import { HillCab, TawangMonastery } from "@/components/scenery/Tawang";
 import { Stupa } from "@/components/scenery/Stupa";
 import { Headlamps, SummitFlag, Tent } from "@/components/scenery/Summit";
 import { RiderBike } from "@/components/scenery/Valparai";
@@ -498,7 +500,31 @@ const coorg: ReactNode = (
   </>
 );
 
+/* Tawang: the monastery lit on its snow ridge, prayer flags and the cab from Sela. */
+const tw = tawangShapes(700);
+const tawang: ReactNode = (
+  <>
+    <Orb cx={286} cy={92} r={17} core="#fff6d6" halo="#ffd9b0" />
+    <g transform="translate(-196 6) scale(0.62)">
+      <path d={tw.far.d} fill="#6a6394" />
+      {tw.far.caps.map((c) => <path key={c} d={c} fill="#ffe4d6" />)}
+      <path d={tw.mid.d} fill="#4b4a7c" />
+      {tw.mid.caps.map((c) => <path key={c} d={c} fill="#dcd9f0" />)}
+      <path d={tw.ridge} fill="#e6e9f8" />
+      <path d={tw.ridgeShade} fill="#c3c8e6" />
+      <path d={tw.path} fill="none" stroke="#a9a6cc" strokeWidth="7" strokeLinecap="round" />
+      <TawangMonastery transform="translate(602 384)" still />
+      <path d={tw.field} fill="#f3f5fd" />
+      <path d={tw.road} fill="#7f83ab" />
+      <path d={tw.bank} fill="#fbfcff" />
+    </g>
+    <path d="M22,404 V286 M340,404 V282" stroke="#2a1d2e" strokeWidth="4" strokeLinecap="round" />
+    <FlagLine from={[22, 288]} to={[340, 284]} sag={16} n={14} still />
+    <HillCab transform="translate(168 366) scale(0.8)" />
+  </>
+);
+
 /** Every scene that has a poster. */
 export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg };
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang };

@@ -8,7 +8,7 @@ import { RouteCloseUp } from "./RouteCloseUp";
 import { RouteMapLive } from "./RouteMapLive";
 import { RoutePlayer } from "./RoutePlayer";
 
-export const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", Thailand: "#e7f0d2", "Andaman & Nicobar Island": "#cfe3ae" };
+export const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", "Arunanchal Pradesh": "#cfe3ae", Thailand: "#e7f0d2", "Andaman & Nicobar Island": "#cfe3ae" };
 /** Outlines from data/countries.geojson; everything else is an Indian state. */
 const COUNTRIES = new Set(["Malaysia", "Bhutan", "Vietnam", "Cambodia", "Laos", "Thailand", "Myanmar"]);
 /** Where a pin's name sits around it. */

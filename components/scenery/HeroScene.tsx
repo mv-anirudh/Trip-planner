@@ -17,6 +17,7 @@ import Lakshadweep from "./scenes/lakshadweep";
 import Radhanagar from "./scenes/radhanagar";
 import Valparai from "./scenes/valparai";
 import Coorg from "./scenes/coorg";
+import Tawang from "./scenes/tawang";
 import Home from "./scenes/home";
 
 const SCENES: Record<Trip["scene"] | "home", ComponentType> = {
@@ -37,6 +38,7 @@ const SCENES: Record<Trip["scene"] | "home", ComponentType> = {
   radhanagar: Radhanagar,
   valparai: Valparai,
   coorg: Coorg,
+  tawang: Tawang,
   home: Home,
 };
 

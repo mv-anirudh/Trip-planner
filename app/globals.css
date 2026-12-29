@@ -531,6 +531,8 @@
 /* Valparai: the falls and the bike in front of them */ .valp-lift { transform: translateY(-235px); } .valp-sun { translate: 0 -150px; }
 /* Coorg: the cloud sea, the jeep and the coffee in front */
 .coorg-lift, .coorg-sun { transform: translateY(-262px); }
+/* Tawang: the road, the cab and the prayer flags in front */
+.tawang-lift { transform: translateY(-205px); }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -559,6 +561,12 @@
   /* on the home hero the viewpoint and the sun sit below the two buttons */
   .tour .coorg-lift { transform: translateY(-130px); }
   .tour .coorg-sun { transform: translateY(-75px); translate: -18% 0; }
+  .tawang-lift { transform: translateY(-226px); }
+  .tawang-moon { translate: 6% -14%; }
+  /* on the home hero the monastery sits below the two buttons */
+  .tour .tawang-lift { transform: translateY(-146px); }
+  .tour .tawang-moon { translate: 6% -1%; }
+  .tawang-aside { transform: translate(600px, 384px) scale(0.72) translate(-602px, -384px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
 @media (min-width: 48rem) {
@@ -592,6 +600,16 @@
   .tour .coorg-far { transform: translateY(36px); }
   .tour .coorg-near { transform: translateY(34px); }
   .tour .coorg-sun { transform: translateY(-50px); translate: 14% 0; }
+  /* Tawang: the monastery, the flags and the moon stand to the right of the title */
+  .tawang-aside { transform: translateX(270px); }
+  .tawang-flags { transform: translateX(270px); }
+  .tawang-moon { translate: 23% -34%; }
+  /* the far peaks stay below the intro line, which is light text */
+  .tawang-far { transform: translateY(-55px); }
+  /* the home hero is shorter: the monastery stays below its menu and the pale peaks below its text */
+  .tour .tawang-lift { transform: translateY(-56px); }
+  .tour .tawang-far { transform: translateY(105px); }
+  .tour .tawang-moon { translate: 23% -14%; }
   .laksh-sun { translate: 19% 0; }
 }
 /* without motion the plane rests in the sky, part way across */
