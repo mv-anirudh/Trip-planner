@@ -3,6 +3,7 @@ import { Longtail, SunsetSun, WatArun } from "@/components/scenery/Andaman";
 import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { CoffeeBranch, HillJeep, SunriseWatchers } from "@/components/scenery/Coorg";
+import { BeachedBoat, ChurchRuin, EndPillar, RoadFriends, SeaTrain } from "@/components/scenery/Dhanushkodi";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, FallMist, FallStreaks, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
@@ -12,6 +13,7 @@ import { Boulder, UnionTaxi } from "@/components/scenery/Pahalgam";
 import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
 import { coorgShapes } from "@/components/scenery/shapes/coorg";
+import { dhanushkodiShapes } from "@/components/scenery/shapes/dhanushkodi";
 import { tawangShapes } from "@/components/scenery/shapes/tawang";
 import { valparaiShapes } from "@/components/scenery/shapes/valparai";
 import { HillCab, TawangMonastery } from "@/components/scenery/Tawang";
@@ -524,7 +526,36 @@ const tawang: ReactNode = (
   </>
 );
 
+/* Dhanushkodi: the road between two seas, the pillar where it stops, the ruined church and the train on the Pamban bridge. */
+const dk = dhanushkodiShapes(700);
+const dhanushkodi: ReactNode = (
+  <>
+    <Orb cx={284} cy={176} r={20} core="#fff8de" halo="#fff0bd" />
+    <path d={cloudPath(86, 214, 0.45)} fill="#fff6e2" opacity="0.75" />
+    <g transform="translate(-318 -32) scale(0.83)">
+      <path d={dk.sea} fill="#11708f" />
+      <SeaTrain transform="translate(724 367)" />
+      <path d={dk.piers} fill="#d9c7a4" />
+      <path d={dk.deck} fill="#f3e6c8" />
+      <path d={dk.girder} fill="none" stroke="#5c7480" strokeWidth="3" strokeLinejoin="round" />
+      <path d={dk.towers} fill="#5c7480" />
+      <path d={dk.seaNear} fill="#168fa6" />
+      <path d={dk.ripples} stroke="#d2f3ee" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity="0.55" className="glint" />
+      <path d={dk.shallows} fill="#5cc9c4" />
+      <path d={dk.foam} fill="#fff" />
+      <path d={dk.sand} fill="#f4dca8" />
+      <path d={dk.circle} fill="#4c5563" />
+      <path d={dk.road} fill="#4c5563" />
+      <path d={dk.dashes} fill="#ffd43b" />
+      <EndPillar transform="translate(600 453)" />
+      <BeachedBoat transform="translate(484 536) scale(0.82)" />
+      <ChurchRuin transform="translate(712 538)" />
+      <RoadFriends transform="translate(600 520)" />
+    </g>
+  </>
+);
+
 /** Every scene that has a poster. */
 export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang };
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang, dhanushkodi };

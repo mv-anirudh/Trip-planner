@@ -1,0 +1,1320 @@
+{
+  "slug": "dhanushkodi-by-train",
+  "shortSlugs": [
+    "dhanushkodi",
+    "danushkodi",
+    "rameswaram",
+    "pamban"
+  ],
+  "status": "published",
+  "order": 20,
+  "title": "Dhanushkodi by Train",
+  "titleMl": "ധനുഷ്കോടി, ട്രെയിനിൽ",
+  "places": [
+    {
+      "name": "Dhanushkodi",
+      "nameMl": "ധനുഷ്കോടി"
+    }
+  ],
+  "titleSuffix": "by train",
+  "hook": "Over the Pamban sea bridge by train, through a town the sea took in 1964, to a road that ends in the water.",
+  "tagline": "2 days · from Ernakulam",
+  "shareText": "Window seat ആർക്ക്? എറണാകുളത്തു നിന്ന് ഒറ്റ train-ൽ ധനുഷ്കോടി: Pamban sea bridge, 1964-ൽ കടലെടുത്ത town, കടലിൽ അവസാനിക്കുന്ന road. 2 ദിവസത്തെ full plan + budget.",
+  "scene": "dhanushkodi",
+  "heroGradient": [
+    "#0b4d72",
+    "#93c6c2"
+  ],
+  "accent": "#0f7690",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "2 days · 1 night"
+    },
+    {
+      "icon": "transport",
+      "text": "1 direct train, daily"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹1,800–2,600 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Start back before 5 PM"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Book the right date",
+      "value": "The train leaves Ernakulam Town at 12:35 AM. For a trip that starts late on Friday night, book the ticket for Saturday.",
+      "highlight": true
+    },
+    {
+      "icon": "transport",
+      "label": "Going",
+      "value": "16343 Amritha Express, daily. Ernakulam Town 12:35 AM → Rameswaram 12:15 PM."
+    },
+    {
+      "icon": "transport",
+      "label": "Coming back",
+      "value": "16344 Amritha Express, daily. Rameswaram 1:30 PM → Ernakulam Town 12:02 AM."
+    },
+    {
+      "icon": "route",
+      "label": "Other stations",
+      "value": "The same train also stops at Thiruvananthapuram, Kollam, Kottayam, Aluva, Thrissur, Ottappalam and Palakkad."
+    },
+    {
+      "icon": "route",
+      "label": "Dhanushkodi",
+      "value": "About 20 km from Rameswaram. The church and station ruins come first. Arichal Munai, where the road ends, is about 5 km further."
+    },
+    {
+      "icon": "border",
+      "label": "Road hours",
+      "value": "Vehicles are generally let in from about 6 AM to 5 PM. We found no official fixed timetable, so ask locally."
+    },
+    {
+      "icon": "border",
+      "label": "The last 5 km may change",
+      "value": "A new plan will stop all visitor vehicles, government buses included, at Kambipadu. Forest Department buses would run from there to Arichal Munai. On 18 December 2026 it was reported as coming soon, and we could not confirm that it has started. Rameswaram tourist office: 04573 221371."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Ernakulam Town",
+        "nameMl": "എറണാകുളം ടൗൺ",
+        "lat": 9.9911,
+        "lon": 76.2868
+      },
+      {
+        "name": "Madurai",
+        "nameMl": "മധുര",
+        "lat": 9.9193,
+        "lon": 78.1102
+      },
+      {
+        "name": "Pamban",
+        "nameMl": "പാമ്പൻ",
+        "lat": 9.2821,
+        "lon": 79.2115
+      },
+      {
+        "name": "Rameswaram",
+        "nameMl": "രാമേശ്വരം",
+        "lat": 9.2815,
+        "lon": 79.303
+      },
+      {
+        "name": "Dhanushkodi",
+        "nameMl": "ധനുഷ്കോടി",
+        "lat": 9.1765,
+        "lon": 79.4196
+      },
+      {
+        "name": "Arichal Munai",
+        "nameMl": "അരിച്ചൽമുനൈ",
+        "lat": 9.1527,
+        "lon": 79.4465
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2868,
+                9.9911
+              ],
+              [
+                76.279,
+                10.0042
+              ],
+              [
+                76.2776,
+                10.0151
+              ],
+              [
+                76.2963,
+                10.0338
+              ],
+              [
+                76.3111,
+                10.0389
+              ],
+              [
+                76.3181,
+                10.052
+              ],
+              [
+                76.3438,
+                10.0853
+              ],
+              [
+                76.3474,
+                10.0982
+              ],
+              [
+                76.3589,
+                10.111
+              ],
+              [
+                76.3802,
+                10.1474
+              ],
+              [
+                76.3802,
+                10.1739
+              ],
+              [
+                76.3723,
+                10.207
+              ],
+              [
+                76.3751,
+                10.2197
+              ],
+              [
+                76.3672,
+                10.252
+              ],
+              [
+                76.3476,
+                10.2692
+              ],
+              [
+                76.3306,
+                10.2954
+              ],
+              [
+                76.3137,
+                10.3082
+              ],
+              [
+                76.2987,
+                10.3267
+              ],
+              [
+                76.2838,
+                10.3373
+              ],
+              [
+                76.2704,
+                10.3531
+              ],
+              [
+                76.2699,
+                10.3686
+              ],
+              [
+                76.2752,
+                10.3784
+              ],
+              [
+                76.2763,
+                10.3852
+              ],
+              [
+                76.2747,
+                10.4049
+              ],
+              [
+                76.2705,
+                10.4118
+              ],
+              [
+                76.2648,
+                10.415
+              ],
+              [
+                76.2619,
+                10.4199
+              ],
+              [
+                76.2461,
+                10.4311
+              ],
+              [
+                76.2426,
+                10.4524
+              ],
+              [
+                76.2434,
+                10.466
+              ],
+              [
+                76.234,
+                10.4792
+              ],
+              [
+                76.224,
+                10.4842
+              ],
+              [
+                76.2154,
+                10.4853
+              ],
+              [
+                76.2061,
+                10.4969
+              ],
+              [
+                76.2056,
+                10.5037
+              ],
+              [
+                76.2081,
+                10.5155
+              ],
+              [
+                76.2088,
+                10.5716
+              ],
+              [
+                76.2047,
+                10.5902
+              ],
+              [
+                76.2124,
+                10.6091
+              ],
+              [
+                76.2144,
+                10.6201
+              ],
+              [
+                76.2274,
+                10.63
+              ],
+              [
+                76.238,
+                10.6502
+              ],
+              [
+                76.2472,
+                10.6554
+              ],
+              [
+                76.2631,
+                10.6711
+              ],
+              [
+                76.2682,
+                10.6795
+              ],
+              [
+                76.268,
+                10.6867
+              ],
+              [
+                76.2639,
+                10.6933
+              ],
+              [
+                76.2638,
+                10.7033
+              ],
+              [
+                76.2848,
+                10.7116
+              ],
+              [
+                76.2855,
+                10.7173
+              ],
+              [
+                76.2813,
+                10.7247
+              ],
+              [
+                76.2819,
+                10.7303
+              ],
+              [
+                76.2761,
+                10.7387
+              ],
+              [
+                76.2804,
+                10.7455
+              ],
+              [
+                76.2808,
+                10.7554
+              ],
+              [
+                76.2833,
+                10.7584
+              ],
+              [
+                76.2925,
+                10.7579
+              ],
+              [
+                76.3207,
+                10.7493
+              ],
+              [
+                76.338,
+                10.7513
+              ],
+              [
+                76.351,
+                10.7494
+              ],
+              [
+                76.3568,
+                10.7519
+              ],
+              [
+                76.361,
+                10.7617
+              ],
+              [
+                76.3657,
+                10.7665
+              ],
+              [
+                76.3848,
+                10.7706
+              ],
+              [
+                76.3905,
+                10.7677
+              ],
+              [
+                76.3943,
+                10.7551
+              ],
+              [
+                76.4008,
+                10.7509
+              ],
+              [
+                76.4369,
+                10.7534
+              ],
+              [
+                76.4512,
+                10.7567
+              ],
+              [
+                76.4697,
+                10.7556
+              ],
+              [
+                76.4796,
+                10.759
+              ],
+              [
+                76.4905,
+                10.7672
+              ],
+              [
+                76.5018,
+                10.7726
+              ],
+              [
+                76.5244,
+                10.7912
+              ],
+              [
+                76.5372,
+                10.7932
+              ],
+              [
+                76.5489,
+                10.7983
+              ],
+              [
+                76.573,
+                10.8041
+              ],
+              [
+                76.5878,
+                10.8037
+              ],
+              [
+                76.6244,
+                10.7978
+              ],
+              [
+                76.6361,
+                10.7991
+              ],
+              [
+                76.6332,
+                10.7968
+              ],
+              [
+                76.6337,
+                10.7935
+              ],
+              [
+                76.6413,
+                10.7881
+              ],
+              [
+                76.6468,
+                10.7868
+              ],
+              [
+                76.6546,
+                10.7702
+              ],
+              [
+                76.6528,
+                10.7615
+              ],
+              [
+                76.6554,
+                10.7519
+              ],
+              [
+                76.6548,
+                10.7354
+              ],
+              [
+                76.6758,
+                10.7076
+              ],
+              [
+                76.6836,
+                10.6914
+              ],
+              [
+                76.6852,
+                10.6804
+              ],
+              [
+                76.6825,
+                10.6641
+              ],
+              [
+                76.6885,
+                10.6301
+              ],
+              [
+                76.6919,
+                10.6264
+              ],
+              [
+                76.7304,
+                10.6318
+              ],
+              [
+                76.7665,
+                10.6264
+              ],
+              [
+                76.7795,
+                10.629
+              ],
+              [
+                76.7864,
+                10.6277
+              ],
+              [
+                76.8078,
+                10.636
+              ],
+              [
+                76.8275,
+                10.6337
+              ],
+              [
+                76.8335,
+                10.6359
+              ],
+              [
+                76.8413,
+                10.6342
+              ],
+              [
+                76.8503,
+                10.6355
+              ],
+              [
+                76.8604,
+                10.6314
+              ],
+              [
+                76.8735,
+                10.6309
+              ],
+              [
+                76.8876,
+                10.6222
+              ],
+              [
+                76.8954,
+                10.6208
+              ],
+              [
+                76.9075,
+                10.6247
+              ],
+              [
+                76.9188,
+                10.6234
+              ],
+              [
+                76.9514,
+                10.6264
+              ],
+              [
+                76.967,
+                10.6398
+              ],
+              [
+                76.9766,
+                10.6444
+              ],
+              [
+                76.991,
+                10.6549
+              ],
+              [
+                76.9951,
+                10.6553
+              ],
+              [
+                77.0046,
+                10.6515
+              ],
+              [
+                77.0186,
+                10.6514
+              ],
+              [
+                77.0465,
+                10.6436
+              ],
+              [
+                77.0811,
+                10.6404
+              ],
+              [
+                77.0902,
+                10.6376
+              ],
+              [
+                77.1137,
+                10.619
+              ],
+              [
+                77.1604,
+                10.5949
+              ],
+              [
+                77.2048,
+                10.5827
+              ],
+              [
+                77.2328,
+                10.5821
+              ],
+              [
+                77.245,
+                10.5786
+              ],
+              [
+                77.258,
+                10.5791
+              ],
+              [
+                77.3146,
+                10.5646
+              ],
+              [
+                77.3395,
+                10.5634
+              ],
+              [
+                77.3535,
+                10.5605
+              ],
+              [
+                77.4061,
+                10.5388
+              ],
+              [
+                77.4307,
+                10.5176
+              ],
+              [
+                77.4435,
+                10.4989
+              ],
+              [
+                77.4682,
+                10.4878
+              ],
+              [
+                77.4782,
+                10.4768
+              ],
+              [
+                77.4998,
+                10.4707
+              ],
+              [
+                77.5145,
+                10.4642
+              ],
+              [
+                77.5274,
+                10.4527
+              ],
+              [
+                77.543,
+                10.4522
+              ],
+              [
+                77.5607,
+                10.4606
+              ],
+              [
+                77.668,
+                10.4799
+              ],
+              [
+                77.7233,
+                10.4773
+              ],
+              [
+                77.7515,
+                10.4863
+              ],
+              [
+                77.7897,
+                10.4805
+              ],
+              [
+                77.8253,
+                10.4596
+              ],
+              [
+                77.845,
+                10.4416
+              ],
+              [
+                77.9042,
+                10.4162
+              ],
+              [
+                77.9351,
+                10.3904
+              ],
+              [
+                77.977,
+                10.3775
+              ],
+              [
+                77.9933,
+                10.3651
+              ],
+              [
+                77.9925,
+                10.359
+              ],
+              [
+                77.9862,
+                10.3545
+              ],
+              [
+                77.9552,
+                10.3251
+              ],
+              [
+                77.946,
+                10.3056
+              ],
+              [
+                77.921,
+                10.2661
+              ],
+              [
+                77.9053,
+                10.2214
+              ],
+              [
+                77.9122,
+                10.1653
+              ],
+              [
+                77.9224,
+                10.1347
+              ],
+              [
+                77.9453,
+                10.0958
+              ],
+              [
+                77.9455,
+                10.0514
+              ],
+              [
+                77.9615,
+                10.0262
+              ],
+              [
+                78.0207,
+                9.9888
+              ],
+              [
+                78.0592,
+                9.9682
+              ],
+              [
+                78.114,
+                9.9422
+              ],
+              [
+                78.1167,
+                9.9361
+              ],
+              [
+                78.1102,
+                9.9193
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                78.1102,
+                9.9193
+              ],
+              [
+                78.1089,
+                9.9146
+              ],
+              [
+                78.1133,
+                9.9095
+              ],
+              [
+                78.1404,
+                9.9081
+              ],
+              [
+                78.1692,
+                9.8846
+              ],
+              [
+                78.1893,
+                9.872
+              ],
+              [
+                78.2056,
+                9.8654
+              ],
+              [
+                78.2165,
+                9.8552
+              ],
+              [
+                78.2363,
+                9.8437
+              ],
+              [
+                78.2535,
+                9.8254
+              ],
+              [
+                78.274,
+                9.8113
+              ],
+              [
+                78.3277,
+                9.7867
+              ],
+              [
+                78.3488,
+                9.7708
+              ],
+              [
+                78.3766,
+                9.7561
+              ],
+              [
+                78.3918,
+                9.7446
+              ],
+              [
+                78.4031,
+                9.7296
+              ],
+              [
+                78.4313,
+                9.7048
+              ],
+              [
+                78.446,
+                9.6994
+              ],
+              [
+                78.4505,
+                9.6906
+              ],
+              [
+                78.45,
+                9.6949
+              ],
+              [
+                78.457,
+                9.6999
+              ],
+              [
+                78.4496,
+                9.6932
+              ],
+              [
+                78.4571,
+                9.6742
+              ],
+              [
+                78.4582,
+                9.6404
+              ],
+              [
+                78.4692,
+                9.6148
+              ],
+              [
+                78.5156,
+                9.5749
+              ],
+              [
+                78.5615,
+                9.5633
+              ],
+              [
+                78.5862,
+                9.5439
+              ],
+              [
+                78.6046,
+                9.5261
+              ],
+              [
+                78.6108,
+                9.5154
+              ],
+              [
+                78.6202,
+                9.5084
+              ],
+              [
+                78.6925,
+                9.4102
+              ],
+              [
+                78.7457,
+                9.3712
+              ],
+              [
+                78.8083,
+                9.3668
+              ],
+              [
+                78.8323,
+                9.3601
+              ],
+              [
+                79.1129,
+                9.2799
+              ],
+              [
+                79.1407,
+                9.2817
+              ],
+              [
+                79.1501,
+                9.2804
+              ],
+              [
+                79.1946,
+                9.2833
+              ],
+              [
+                79.2115,
+                9.2821
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                79.2115,
+                9.2821
+              ],
+              [
+                79.2189,
+                9.2766
+              ],
+              [
+                79.2409,
+                9.2836
+              ],
+              [
+                79.2581,
+                9.2817
+              ],
+              [
+                79.2686,
+                9.2861
+              ],
+              [
+                79.2798,
+                9.285
+              ],
+              [
+                79.295,
+                9.2797
+              ],
+              [
+                79.3023,
+                9.2804
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                79.303,
+                9.2815
+              ],
+              [
+                79.3104,
+                9.2827
+              ],
+              [
+                79.31,
+                9.2817
+              ],
+              [
+                79.3119,
+                9.2806
+              ],
+              [
+                79.3127,
+                9.2785
+              ],
+              [
+                79.3125,
+                9.2773
+              ],
+              [
+                79.3088,
+                9.2747
+              ],
+              [
+                79.3072,
+                9.2718
+              ],
+              [
+                79.3062,
+                9.2612
+              ],
+              [
+                79.3065,
+                9.2569
+              ],
+              [
+                79.3057,
+                9.2538
+              ],
+              [
+                79.312,
+                9.2507
+              ],
+              [
+                79.3799,
+                9.2003
+              ],
+              [
+                79.4196,
+                9.1765
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                79.4196,
+                9.1765
+              ],
+              [
+                79.4465,
+                9.1527
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true,
+    "closeUp": {
+      "fromStop": 3,
+      "title": "The end of the line",
+      "text": "The train crosses the sea to Pamban and stops at Rameswaram. From there one road runs about 24 km down the sand spit to Arichal Munai."
+    }
+  },
+  "infoChecked": "30 Dec 2026",
+  "days": [
+    {
+      "day": 1,
+      "title": "Pamban bridge → Rameswaram → Dhanushkodi",
+      "steps": [
+        {
+          "time": "12:35 AM",
+          "text": "Board at Ernakulam Town and sleep."
+        },
+        {
+          "time": "Late morning",
+          "text": "Be at the window after Ramanathapuram (10:50 AM). The Pamban sea bridge comes just before Rameswaram."
+        },
+        {
+          "time": "12:15 PM",
+          "text": "Reach Rameswaram. Drop your bags and have a quick lunch."
+        },
+        {
+          "time": "By about 1:30 PM",
+          "text": "Take the TNSTC town bus towards Dhanushkodi. Reports say one runs every 30–90 minutes, and the ride takes about an hour."
+        },
+        {
+          "time": "Dhanushkodi",
+          "text": "See the ruins of the church and the railway station. A cyclone destroyed the town on the night of 22–23 December 1964, and it was never rebuilt."
+        },
+        {
+          "time": "Arichal Munai",
+          "text": "Sea on both sides, and the road stops in front of you."
+        },
+        {
+          "time": "Before 5 PM",
+          "text": "Start back. Ask the conductor for the last bus time on the way in."
+        }
+      ],
+      "tips": [
+        "Ask the conductor how far the bus goes today: only to the ruins, to Kambipadu, or all the way to Arichal Munai."
+      ],
+      "warnings": [
+        "Do not enter the sea at Dhanushkodi. Strong currents have caused drownings.",
+        "Police close this road when the sea is rough, sometimes with little notice. In August 2026 they turned visitors back during a swell alert."
+      ],
+      "night": {
+        "name": "Rameswaram",
+        "nameMl": "രാമേശ്വരം"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Ramanathaswamy Temple → train home",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Ramanathaswamy Temple, listed as open 5 AM–1 PM and 3–9 PM. General darshan is free, but queues can take hours, so go early."
+        },
+        {
+          "time": "From 5:30 AM",
+          "text": "Optional: the 22 Theertham bath, ₹25 a person. Carry a dry set of clothes."
+        },
+        {
+          "time": "12:45 PM",
+          "text": "Be at the station."
+        },
+        {
+          "time": "1:30 PM",
+          "text": "Train home. You cross the Pamban bridge again soon after leaving."
+        }
+      ],
+      "cards": [
+        {
+          "title": "Temple rules",
+          "points": [
+            "Wear traditional clothes: dhoti, saree or salwar.",
+            "Jeans, shorts and sleeveless tops are generally not allowed.",
+            "Phones are not allowed inside, so use the cloakroom."
+          ]
+        }
+      ],
+      "tips": [
+        "Not visiting the temple? Go back to Dhanushkodi for the early light instead."
+      ],
+      "warnings": [],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 2,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "basisNote": "Sleeper class, a budget lodge and two to a room",
+    "items": [
+      {
+        "label": "Train, both ways",
+        "detail": "Sleeper, Ernakulam Town ↔ Rameswaram. Sites list ₹315–325 each way; booking charges extra",
+        "basis": "perPerson",
+        "min": 630,
+        "max": 650
+      },
+      {
+        "label": "Stay, 1 night",
+        "detail": "Budget lodge or homestay near the temple, ₹1,100–1,700 a room with tax",
+        "basis": "perVehicle",
+        "capacity": 2,
+        "unit": "room",
+        "min": 1100,
+        "max": 1700
+      },
+      {
+        "label": "Bus to Dhanushkodi",
+        "detail": "₹30–50 each way",
+        "basis": "perPerson",
+        "min": 60,
+        "max": 100,
+        "estimate": true
+      },
+      {
+        "label": "Local auto",
+        "detail": "Station, lodge and temple, your share",
+        "basis": "perPerson",
+        "min": 100,
+        "max": 200,
+        "estimate": true
+      },
+      {
+        "label": "Food",
+        "detail": "Simple meals, 2 days",
+        "basis": "perPerson",
+        "min": 500,
+        "max": 800,
+        "estimate": true
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Prices found online on 30 December 2026. Check IRCTC for the exact fare.",
+      "Third AC is listed at ₹865–885 each way.",
+      "An auto to Dhanushkodi and back is reported at ₹700–1,000 for the vehicle.",
+      "Rooms cost more on weekends and holidays."
+    ],
+    "lastChecked": "30 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Book both trains early. This is the only direct train on this route.",
+      "Check the train status before leaving. Bad weather can change services to Rameswaram.",
+      "The Dhanushkodi road can close in rough seas or bad weather. Ask at your lodge before you set out."
+    ],
+    "money": [],
+    "packing": [
+      "ID proof and train tickets",
+      "Cash and small change",
+      "Water and snacks",
+      "Cap, sunglasses, sunscreen",
+      "Sandals for the sand",
+      "Bedsheet for the sleeper",
+      "Traditional clothes for the temple",
+      "Towel and dry clothes",
+      "Power bank",
+      "Bag for your waste"
+    ],
+    "safety": [
+      "Do not enter the sea at Dhanushkodi.",
+      "Do not climb on the ruins.",
+      "No overnight stay is allowed at Dhanushkodi.",
+      "Carry your plastic and waste back."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/dhanushkodi-by-train.pdf",
+  "sources": [
+    {
+      "title": "16343 Amritha Express timetable (ConfirmTkt)",
+      "url": "https://www.confirmtkt.com/train-schedule/16343"
+    },
+    {
+      "title": "16344 Amritha Express timetable (ConfirmTkt)",
+      "url": "https://www.confirmtkt.com/train-schedule/16344"
+    },
+    {
+      "title": "Vehicles to stop at Kambipadu (Daily Thanthi, 18 Dec 2026, Tamil)",
+      "url": "https://www.dailythanthi.com/news/tamilnadu/putting-an-end-to-traffic-congestion-at-arichalmunai-in-dhanushkodi-a-new-plan-to-be-implemented-soon"
+    },
+    {
+      "title": "Tourists barred from Dhanushkodi in a swell alert (DT Next, 20 Aug 2026)",
+      "url": "https://www.pressreader.com/india/dt-next/20260820/281522232926500"
+    },
+    {
+      "title": "Rameswaram to Dhanushkodi: ruins, bus and road (AllBlogs)",
+      "url": "https://allblogs.in/post/rameswaram-to-dhanushkodi-old-church-arichal-munai"
+    },
+    {
+      "title": "Rameswaram to Arichal Munai bus (Ticket to Get Lost)",
+      "url": "https://www.tickettogetlost.com/?p=15674"
+    },
+    {
+      "title": "Rameswaram to Dhanushkodi: distance, fares, timings (Trip Saffron)",
+      "url": "https://tripsaffron.com/blog/rameshwaram/rameswaram-to-dhanushkodi-distance-taxi-fare-timings"
+    },
+    {
+      "title": "Ramanathaswamy Temple darshan guide (Gokshetra)",
+      "url": "https://gokshetra.com/rameshwar-mandir-darshan-guide-timings-entry-fee-online-booking"
+    },
+    {
+      "title": "The 1964 Rameswaram cyclone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone"
+    }
+  ]
+}

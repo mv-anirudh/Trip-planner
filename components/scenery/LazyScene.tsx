@@ -23,6 +23,7 @@ const LOAD: Record<Trip["scene"], () => Promise<{ default: ComponentType }>> = {
   valparai: () => import("./scenes/valparai"),
   coorg: () => import("./scenes/coorg"),
   tawang: () => import("./scenes/tawang"),
+  dhanushkodi: () => import("./scenes/dhanushkodi"),
 };
 
 const SCENES: Record<string, ComponentType> = Object.fromEntries(

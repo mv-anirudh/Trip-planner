@@ -297,8 +297,11 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number; /** Keep 
   const placed: [number, number, number, number][] = [];
   groups.forEach(({ x, y }) => placed.push([x * k - 14, y * k - 14, x * k + 14, y * k + 14]));
   const Hpx = H * k;
-  placed.push([rw - 170, Hpx - 60, rw, Hpx]); // "Open live map" button
-  placed.push([0, Hpx - 60, 60, Hpx]); // replay button
+  // the still close-up (frameAll) has no buttons, so its labels can use the bottom edge
+  if (!opts.frameAll) {
+    placed.push([rw - 170, Hpx - 60, rw, Hpx]); // "Open live map" button
+    placed.push([0, Hpx - 60, 60, Hpx]); // replay button
+  }
   if (locator) placed.push([rw - 92, 0, rw, 92]); // locator map, top right
   stops.forEach((s, i) => {
     if (!far.has(i)) return;
