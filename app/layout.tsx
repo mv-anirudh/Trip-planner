@@ -5,6 +5,7 @@ import Script from "next/script";
 import { preload } from "react-dom";
 import { SITE, siteUrl, umamiId } from "@/lib/site";
 import { KEEP_UTM_SCRIPT } from "@/lib/track";
+import { NewYear } from "@/components/newyear/NewYear";
 import "./globals.css";
 
 // Latin carries the width axis so English headlines go condensed like the reels' posters.
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <NewYear />
         {/* Visitor stats (Umami Cloud, no cookies). The budget planner keeps its choices in the
             ?query, so ignore the query and hash or every tap would count as a new page view. kkKeepUtm
             puts back the utm_ tags of the link they came from. */}

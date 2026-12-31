@@ -792,3 +792,49 @@
   .js .training[data-reveal="rise"]:not([data-inview]) > li { opacity: 0; }
   .js .training[data-reveal="rise"][data-inview] > li { animation: kk-fade-up 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0) * 100ms); }
 }
+
+/* New Year surprise (components/newyear): Fort Kochi beach at night. The fireworks draw the year, and once
+   it's midnight the Pappanji in the old year's shirt catches fire. Without motion it's a still picture that
+   opens from the button and stays until closed. */
+.ny-show { background: linear-gradient(#0f1033, #251d52 34%, #6b2f57 54%, #c65a3f 72%); }
+/* wide screens: greeting on the left, Pappanji on the right */
+@media (min-aspect-ratio: 1/1) {
+  .ny-copy { left: 0; right: 32%; }
+  .ny-man { transform: translateX(190px); }
+  .ny-far-net { display: none; }
+  .ny-nets { transform: translateY(150px) scaleY(0.7); }
+}
+.ny-glow, .ny-flames { opacity: 0; }
+[data-burning] :is(.ny-glow, .ny-flames) { opacity: 1; }
+@keyframes ny-lift {
+  to { opacity: 0; }
+}
+@keyframes ny-words {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+}
+@keyframes ny-kuttan {
+  from { transform: translateY(110%); }
+}
+@keyframes ny-tick {
+  from { opacity: 0; transform: scale(1.7); filter: blur(8px); }
+}
+@keyframes ny-catch {
+  from { opacity: 0; clip-path: inset(100% 0 0); }
+  to { opacity: 1; clip-path: inset(-20% 0 0); }
+}
+@keyframes ny-char {
+  to { filter: brightness(0.5) saturate(0.8); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-year { visibility: hidden; }
+  .ny-show { animation: kk-appear 0.5s ease-out both; }
+  .ny-show:has(.ny-words) { animation: kk-appear 0.5s ease-out both, ny-lift 0.6s ease-in 8.4s forwards; }
+  .ny-words { animation: ny-words 0.7s var(--ease-out-expo) 1.9s both; }
+  .ny-kuttan { animation: ny-kuttan 0.8s var(--ease-out-expo) 0.3s both; }
+  .ny-tick { animation: ny-tick 0.5s var(--ease-out-expo) both; }
+  .ny-launch { animation: kk-pop 0.55s var(--ease-pop) both; }
+  /* he goes up when the big rocket bursts */
+  [data-burning] .ny-flames { animation: ny-catch 2.2s var(--ease-out-expo) 1s both; }
+  [data-burning] .ny-glow { animation: kk-appear 1.4s ease-out 1s both; }
+  [data-burning] .ny-pappanji { animation: ny-char 5s ease-in 2s both; }
+}
