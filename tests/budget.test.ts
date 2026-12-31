@@ -22,6 +22,7 @@ describe("budget maths", () => {
     expect(total([jeep, fuel, stay], 4)).toEqual({ min: 775 + 800 + 750, max: 875 + 800 + 1100 });
     expect(formatRange({ min: 4675, max: 6125 }, 100)).toBe("₹4,700–6,100");
     expect(formatRange({ min: 100, max: 100 })).toBe("₹100");
+    expect(formatRange({ min: 20, max: 75 })).toBe("₹20–80");
   });
 });
 

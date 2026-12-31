@@ -1,0 +1,1541 @@
+{
+  "slug": "gokarna-beach-walk",
+  "shortSlugs": [
+    "gokarna",
+    "om-beach",
+    "kudle"
+  ],
+  "status": "published",
+  "order": 21,
+  "title": "Gokarna 5-Beach Walk",
+  "titleMl": "ഗോകർണം, 5 ബീച്ച് നടത്തം",
+  "places": [
+    {
+      "name": "Gokarna",
+      "nameMl": "ഗോകർണം"
+    }
+  ],
+  "titleSuffix": "5-beach walk",
+  "hook": "One morning on foot over red cliffs, five beaches in a row, and a walk that ends at the temple of the Ravana legend.",
+  "tagline": "2 days · from Ernakulam",
+  "shareText": "നടക്കാൻ ready ആണോ? ഗോകർണത്തിൽ ഒറ്റ നടത്തത്തിൽ 5 beaches: Paradise, Half Moon, Om, Kudle, Main Beach. ഞായറാഴ്ച രാത്രി train കയറാം. 2 ദിവസത്തെ full plan + budget.",
+  "scene": "gokarna",
+  "heroGradient": [
+    "#343f7c",
+    "#fbb58c"
+  ],
+  "accent": "#b0432a",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "2 days · 1 night"
+    },
+    {
+      "icon": "transport",
+      "text": "Direct train, Sundays only"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹2,200–4,000 / person"
+    },
+    {
+      "icon": "difficulty",
+      "text": "8.2 km walk, 4–5.5 hours"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Leave on a Sunday",
+      "value": "The direct train runs only on Sundays. Leave on Sunday evening, walk on Tuesday morning and reach Kochi on Wednesday morning.",
+      "highlight": true
+    },
+    {
+      "icon": "transport",
+      "label": "Going",
+      "value": "12977 Marusagar Express, Sundays only. Ernakulam Jn → Gokarna Road, about 12 hours, arriving on Monday morning."
+    },
+    {
+      "icon": "transport",
+      "label": "Check this train's time",
+      "value": "Sites show two timings: Ernakulam 8:25 PM, reaching 8:28 AM, or Ernakulam 6:50 PM, reaching 6:20 AM. Trust only the time on IRCTC for your date."
+    },
+    {
+      "icon": "route",
+      "label": "Other stations",
+      "value": "The same train also stops at Aluva, Thrissur, Shoranur, Tirur, Kozhikode, Kannur and Kasaragod."
+    },
+    {
+      "icon": "transport",
+      "label": "Coming back",
+      "value": "12618 Mangala Lakshadweep Express, daily, from Kumta and not Gokarna Road. Kumta 6:02 PM → Ernakulam Jn 7:30 AM."
+    },
+    {
+      "icon": "route",
+      "label": "The walk",
+      "value": "About 8.2 km and 4 to 5.5 hours with stops, from Belekan to Gokarna Main Beach. No trek permit is needed."
+    },
+    {
+      "icon": "transport",
+      "label": "Not free on a Sunday?",
+      "value": "16346 Netravati Express leaves Ernakulam daily at 1:15 PM. It stops at Kumta, about 31 km from Gokarna, and gets there after 1 AM, so fix your pickup first."
+    },
+    {
+      "icon": "season",
+      "label": "Best months",
+      "value": "October to March. December is the busiest month."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Ernakulam Jn",
+        "nameMl": "എറണാകുളം ജംഗ്ഷൻ",
+        "lat": 9.9692,
+        "lon": 76.2902
+      },
+      {
+        "name": "Gokarna Road",
+        "nameMl": "ഗോകർണ റോഡ്",
+        "lat": 14.5838,
+        "lon": 74.3677
+      },
+      {
+        "name": "Belekan",
+        "nameMl": "ബെളെകൻ",
+        "lat": 14.5206,
+        "lon": 74.3442
+      },
+      {
+        "name": "Paradise Beach",
+        "nameMl": "പാരഡൈസ് ബീച്ച്",
+        "lat": 14.5184,
+        "lon": 74.3374
+      },
+      {
+        "name": "Half Moon Beach",
+        "nameMl": "ഹാഫ് മൂൺ ബീച്ച്",
+        "lat": 14.5181,
+        "lon": 74.3311
+      },
+      {
+        "name": "Om Beach",
+        "nameMl": "ഓം ബീച്ച്",
+        "lat": 14.5194,
+        "lon": 74.3222
+      },
+      {
+        "name": "Kudle Beach",
+        "nameMl": "കുഡ്‌ലെ ബീച്ച്",
+        "lat": 14.529,
+        "lon": 74.3158
+      },
+      {
+        "name": "Gokarna",
+        "nameMl": "ഗോകർണം",
+        "lat": 14.5438,
+        "lon": 74.315
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "train",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.2902,
+                9.9692
+              ],
+              [
+                76.2775,
+                10.0149
+              ],
+              [
+                76.296,
+                10.0336
+              ],
+              [
+                76.3111,
+                10.039
+              ],
+              [
+                76.3438,
+                10.0853
+              ],
+              [
+                76.3474,
+                10.0982
+              ],
+              [
+                76.3809,
+                10.153
+              ],
+              [
+                76.3723,
+                10.207
+              ],
+              [
+                76.3751,
+                10.2197
+              ],
+              [
+                76.3676,
+                10.2513
+              ],
+              [
+                76.3476,
+                10.2692
+              ],
+              [
+                76.3306,
+                10.2954
+              ],
+              [
+                76.2706,
+                10.3528
+              ],
+              [
+                76.2699,
+                10.3686
+              ],
+              [
+                76.2763,
+                10.3852
+              ],
+              [
+                76.2747,
+                10.4049
+              ],
+              [
+                76.2461,
+                10.4311
+              ],
+              [
+                76.2428,
+                10.4673
+              ],
+              [
+                76.2332,
+                10.4801
+              ],
+              [
+                76.2148,
+                10.4856
+              ],
+              [
+                76.2056,
+                10.4984
+              ],
+              [
+                76.209,
+                10.5638
+              ],
+              [
+                76.2047,
+                10.5902
+              ],
+              [
+                76.2144,
+                10.6201
+              ],
+              [
+                76.2274,
+                10.63
+              ],
+              [
+                76.2384,
+                10.6505
+              ],
+              [
+                76.2682,
+                10.6795
+              ],
+              [
+                76.2639,
+                10.7035
+              ],
+              [
+                76.2848,
+                10.7116
+              ],
+              [
+                76.2761,
+                10.7387
+              ],
+              [
+                76.2803,
+                10.7557
+              ],
+              [
+                76.2658,
+                10.7613
+              ],
+              [
+                76.2518,
+                10.7739
+              ],
+              [
+                76.1978,
+                10.7876
+              ],
+              [
+                76.1831,
+                10.8017
+              ],
+              [
+                76.1534,
+                10.8067
+              ],
+              [
+                76.1349,
+                10.8265
+              ],
+              [
+                76.1097,
+                10.8431
+              ],
+              [
+                76.0664,
+                10.8408
+              ],
+              [
+                76.0483,
+                10.8512
+              ],
+              [
+                76.0327,
+                10.8461
+              ],
+              [
+                76.0139,
+                10.8649
+              ],
+              [
+                75.9605,
+                10.883
+              ],
+              [
+                75.9296,
+                10.9067
+              ],
+              [
+                75.8794,
+                10.9823
+              ],
+              [
+                75.8688,
+                11.0291
+              ],
+              [
+                75.8567,
+                11.0552
+              ],
+              [
+                75.8534,
+                11.0878
+              ],
+              [
+                75.8267,
+                11.1373
+              ],
+              [
+                75.8306,
+                11.1699
+              ],
+              [
+                75.8277,
+                11.1842
+              ],
+              [
+                75.7945,
+                11.2153
+              ],
+              [
+                75.7417,
+                11.3414
+              ],
+              [
+                75.741,
+                11.3675
+              ],
+              [
+                75.7005,
+                11.4385
+              ],
+              [
+                75.6819,
+                11.4587
+              ],
+              [
+                75.6607,
+                11.4712
+              ],
+              [
+                75.6394,
+                11.4734
+              ],
+              [
+                75.6272,
+                11.4884
+              ],
+              [
+                75.6078,
+                11.5539
+              ],
+              [
+                75.6081,
+                11.5656
+              ],
+              [
+                75.5785,
+                11.6079
+              ],
+              [
+                75.5793,
+                11.625
+              ],
+              [
+                75.573,
+                11.6496
+              ],
+              [
+                75.5509,
+                11.6816
+              ],
+              [
+                75.5438,
+                11.7115
+              ],
+              [
+                75.5152,
+                11.7224
+              ],
+              [
+                75.5077,
+                11.7396
+              ],
+              [
+                75.4871,
+                11.7637
+              ],
+              [
+                75.4577,
+                11.7829
+              ],
+              [
+                75.4331,
+                11.8191
+              ],
+              [
+                75.425,
+                11.8489
+              ],
+              [
+                75.4121,
+                11.8616
+              ],
+              [
+                75.3991,
+                11.8671
+              ],
+              [
+                75.3784,
+                11.865
+              ],
+              [
+                75.3661,
+                11.8737
+              ],
+              [
+                75.3462,
+                11.9215
+              ],
+              [
+                75.3434,
+                11.9499
+              ],
+              [
+                75.3065,
+                11.993
+              ],
+              [
+                75.29,
+                11.9999
+              ],
+              [
+                75.2729,
+                12.0197
+              ],
+              [
+                75.2487,
+                12.0261
+              ],
+              [
+                75.24,
+                12.0408
+              ],
+              [
+                75.2402,
+                12.0574
+              ],
+              [
+                75.2353,
+                12.0661
+              ],
+              [
+                75.1982,
+                12.084
+              ],
+              [
+                75.1861,
+                12.1054
+              ],
+              [
+                75.1761,
+                12.1383
+              ],
+              [
+                75.1733,
+                12.1711
+              ],
+              [
+                75.1598,
+                12.192
+              ],
+              [
+                75.1457,
+                12.2423
+              ],
+              [
+                75.1305,
+                12.2623
+              ],
+              [
+                75.1108,
+                12.2718
+              ],
+              [
+                75.0734,
+                12.3456
+              ],
+              [
+                75.0395,
+                12.3943
+              ],
+              [
+                75.0256,
+                12.4069
+              ],
+              [
+                75.0245,
+                12.4436
+              ],
+              [
+                75.0202,
+                12.4501
+              ],
+              [
+                75.0015,
+                12.4581
+              ],
+              [
+                74.9801,
+                12.5096
+              ],
+              [
+                74.9701,
+                12.5185
+              ],
+              [
+                74.9365,
+                12.6096
+              ],
+              [
+                74.9033,
+                12.6787
+              ],
+              [
+                74.9016,
+                12.7095
+              ],
+              [
+                74.8802,
+                12.7306
+              ],
+              [
+                74.8544,
+                12.794
+              ],
+              [
+                74.856,
+                12.8451
+              ],
+              [
+                74.8434,
+                12.863
+              ],
+              [
+                74.8459,
+                12.8555
+              ],
+              [
+                74.8557,
+                12.8499
+              ],
+              [
+                74.8755,
+                12.8661
+              ],
+              [
+                74.8884,
+                12.8666
+              ],
+              [
+                74.8919,
+                12.8733
+              ],
+              [
+                74.8852,
+                12.8884
+              ],
+              [
+                74.8878,
+                12.9024
+              ],
+              [
+                74.8754,
+                12.9175
+              ],
+              [
+                74.8749,
+                12.9433
+              ],
+              [
+                74.8661,
+                12.9486
+              ],
+              [
+                74.8626,
+                12.9574
+              ],
+              [
+                74.8226,
+                12.9656
+              ],
+              [
+                74.8067,
+                12.9833
+              ],
+              [
+                74.8037,
+                13.0029
+              ],
+              [
+                74.8076,
+                13.0183
+              ],
+              [
+                74.8014,
+                13.0592
+              ],
+              [
+                74.8125,
+                13.1089
+              ],
+              [
+                74.8012,
+                13.1477
+              ],
+              [
+                74.7809,
+                13.158
+              ],
+              [
+                74.7689,
+                13.1719
+              ],
+              [
+                74.7613,
+                13.2266
+              ],
+              [
+                74.7636,
+                13.2451
+              ],
+              [
+                74.7549,
+                13.2908
+              ],
+              [
+                74.7562,
+                13.305
+              ],
+              [
+                74.771,
+                13.333
+              ],
+              [
+                74.761,
+                13.3732
+              ],
+              [
+                74.7699,
+                13.4186
+              ],
+              [
+                74.7653,
+                13.4456
+              ],
+              [
+                74.7675,
+                13.4637
+              ],
+              [
+                74.7471,
+                13.5008
+              ],
+              [
+                74.716,
+                13.6998
+              ],
+              [
+                74.7087,
+                13.7087
+              ],
+              [
+                74.6739,
+                13.723
+              ],
+              [
+                74.6616,
+                13.7425
+              ],
+              [
+                74.6433,
+                13.7559
+              ],
+              [
+                74.6394,
+                13.7791
+              ],
+              [
+                74.6444,
+                13.8117
+              ],
+              [
+                74.6398,
+                13.8627
+              ],
+              [
+                74.5983,
+                13.9116
+              ],
+              [
+                74.5898,
+                13.95
+              ],
+              [
+                74.5527,
+                14.0131
+              ],
+              [
+                74.5312,
+                14.0424
+              ],
+              [
+                74.508,
+                14.0627
+              ],
+              [
+                74.5026,
+                14.1555
+              ],
+              [
+                74.4622,
+                14.2386
+              ],
+              [
+                74.4612,
+                14.2753
+              ],
+              [
+                74.4374,
+                14.2982
+              ],
+              [
+                74.4327,
+                14.3102
+              ],
+              [
+                74.4287,
+                14.3429
+              ],
+              [
+                74.4332,
+                14.3809
+              ],
+              [
+                74.4256,
+                14.4283
+              ],
+              [
+                74.4185,
+                14.444
+              ],
+              [
+                74.4267,
+                14.4596
+              ],
+              [
+                74.431,
+                14.488
+              ],
+              [
+                74.4186,
+                14.5136
+              ],
+              [
+                74.4072,
+                14.5215
+              ],
+              [
+                74.3887,
+                14.5456
+              ],
+              [
+                74.382,
+                14.5682
+              ],
+              [
+                74.3677,
+                14.5838
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "car",
+            "approx": false
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3677,
+                14.5838
+              ],
+              [
+                74.3717,
+                14.5769
+              ],
+              [
+                74.368,
+                14.5746
+              ],
+              [
+                74.366,
+                14.5722
+              ],
+              [
+                74.3613,
+                14.5722
+              ],
+              [
+                74.3559,
+                14.5678
+              ],
+              [
+                74.3547,
+                14.5661
+              ],
+              [
+                74.3533,
+                14.5592
+              ],
+              [
+                74.3513,
+                14.5573
+              ],
+              [
+                74.3474,
+                14.5553
+              ],
+              [
+                74.3487,
+                14.5485
+              ],
+              [
+                74.3441,
+                14.546
+              ],
+              [
+                74.3387,
+                14.5489
+              ],
+              [
+                74.3374,
+                14.5491
+              ],
+              [
+                74.3355,
+                14.5482
+              ],
+              [
+                74.3316,
+                14.5505
+              ],
+              [
+                74.3238,
+                14.5495
+              ],
+              [
+                74.3201,
+                14.5466
+              ],
+              [
+                74.3203,
+                14.5435
+              ],
+              [
+                74.3188,
+                14.5436
+              ],
+              [
+                74.3191,
+                14.5484
+              ],
+              [
+                74.3185,
+                14.5506
+              ],
+              [
+                74.3198,
+                14.5504
+              ],
+              [
+                74.3214,
+                14.552
+              ],
+              [
+                74.3224,
+                14.5519
+              ],
+              [
+                74.3238,
+                14.5502
+              ],
+              [
+                74.3252,
+                14.5496
+              ],
+              [
+                74.3259,
+                14.5481
+              ],
+              [
+                74.3272,
+                14.5482
+              ],
+              [
+                74.3277,
+                14.5469
+              ],
+              [
+                74.3303,
+                14.5447
+              ],
+              [
+                74.3307,
+                14.5426
+              ],
+              [
+                74.3337,
+                14.5429
+              ],
+              [
+                74.3358,
+                14.5421
+              ],
+              [
+                74.3379,
+                14.5394
+              ],
+              [
+                74.3377,
+                14.5387
+              ],
+              [
+                74.337,
+                14.5387
+              ],
+              [
+                74.3382,
+                14.537
+              ],
+              [
+                74.3413,
+                14.5361
+              ],
+              [
+                74.3427,
+                14.5325
+              ],
+              [
+                74.3415,
+                14.5309
+              ],
+              [
+                74.3412,
+                14.5293
+              ],
+              [
+                74.3422,
+                14.5283
+              ],
+              [
+                74.3437,
+                14.5285
+              ],
+              [
+                74.3453,
+                14.527
+              ],
+              [
+                74.346,
+                14.5248
+              ],
+              [
+                74.3455,
+                14.5238
+              ],
+              [
+                74.3461,
+                14.5221
+              ],
+              [
+                74.3442,
+                14.5206
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3442,
+                14.5206
+              ],
+              [
+                74.3433,
+                14.5214
+              ],
+              [
+                74.3409,
+                14.5215
+              ],
+              [
+                74.3382,
+                14.521
+              ],
+              [
+                74.3373,
+                14.5196
+              ],
+              [
+                74.3374,
+                14.5184
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3374,
+                14.5184
+              ],
+              [
+                74.3372,
+                14.5183
+              ],
+              [
+                74.3366,
+                14.5185
+              ],
+              [
+                74.3361,
+                14.5188
+              ],
+              [
+                74.3353,
+                14.5183
+              ],
+              [
+                74.3347,
+                14.5183
+              ],
+              [
+                74.3345,
+                14.5182
+              ],
+              [
+                74.334,
+                14.5185
+              ],
+              [
+                74.3335,
+                14.5186
+              ],
+              [
+                74.3329,
+                14.5183
+              ],
+              [
+                74.3327,
+                14.5178
+              ],
+              [
+                74.3324,
+                14.5178
+              ],
+              [
+                74.3319,
+                14.5181
+              ],
+              [
+                74.3311,
+                14.5181
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3311,
+                14.5181
+              ],
+              [
+                74.3303,
+                14.5179
+              ],
+              [
+                74.3294,
+                14.5171
+              ],
+              [
+                74.3283,
+                14.5168
+              ],
+              [
+                74.3269,
+                14.5174
+              ],
+              [
+                74.3258,
+                14.518
+              ],
+              [
+                74.324,
+                14.5187
+              ],
+              [
+                74.3222,
+                14.5194
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3222,
+                14.5194
+              ],
+              [
+                74.3205,
+                14.5196
+              ],
+              [
+                74.3184,
+                14.5194
+              ],
+              [
+                74.3182,
+                14.5213
+              ],
+              [
+                74.3189,
+                14.523
+              ],
+              [
+                74.3178,
+                14.525
+              ],
+              [
+                74.3163,
+                14.5262
+              ],
+              [
+                74.3158,
+                14.529
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "walk",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                74.3158,
+                14.529
+              ],
+              [
+                74.3156,
+                14.5316
+              ],
+              [
+                74.3151,
+                14.5345
+              ],
+              [
+                74.3142,
+                14.5363
+              ],
+              [
+                74.3136,
+                14.5398
+              ],
+              [
+                74.3138,
+                14.543
+              ],
+              [
+                74.315,
+                14.5438
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true,
+    "closeUp": {
+      "fromStop": 3,
+      "title": "Five beaches, one path",
+      "text": "Start at Belekan while it is cool and walk back towards town. The path is approximate, so save an offline map before you go."
+    }
+  },
+  "infoChecked": "31 Dec 2026",
+  "days": [
+    {
+      "day": "Night 0",
+      "title": "Sunday: Kerala → Gokarna Road",
+      "steps": [
+        {
+          "time": "Evening",
+          "text": "Board the overnight train at your nearest stop. Carry dinner and water."
+        },
+        {
+          "time": "Before you sleep",
+          "text": "Set an alarm for the morning. The train stops at Gokarna Road for only about 2 minutes."
+        }
+      ],
+      "night": null
+    },
+    {
+      "day": 1,
+      "title": "Monday: town, temple, sunset",
+      "steps": [
+        {
+          "time": "Morning",
+          "text": "Take an auto from Gokarna Road station to town, about 10 km. Agree the fare before you get in."
+        },
+        {
+          "time": "Daytime",
+          "text": "Drop your bags, eat and rest."
+        },
+        {
+          "time": "Sunset",
+          "text": "Main Beach, next to the temple."
+        },
+        {
+          "time": "Until 8:00 PM",
+          "text": "Evening darshan at Mahabaleshwar Temple. In the legend, Ravana set his Shiva linga down here and could never lift it again."
+        }
+      ],
+      "cards": [
+        {
+          "title": "Temple dress code (strict)",
+          "points": [
+            "Men: dhoti, with no shirt inside.",
+            "Women: saree or salwar suit.",
+            "Jeans and shorts are not allowed.",
+            "Entry to the inner sanctum is restricted to Hindus."
+          ]
+        },
+        {
+          "title": "Darshan times",
+          "points": [
+            "6:00 AM to 12:30 PM, and 5:00 PM to 8:00 PM.",
+            "Entry is free.",
+            "Timings can shift on Mondays and festival days."
+          ]
+        }
+      ],
+      "night": {
+        "name": "Gokarna town or Kudle",
+        "nameMl": "ഗോകർണം / കുഡ്‌ലെ"
+      }
+    },
+    {
+      "day": 2,
+      "title": "Tuesday: five beaches in one walk",
+      "steps": [
+        {
+          "time": "6:30 AM",
+          "text": "Auto to Belekan, about 15 minutes. The first bus from the town stand is listed at 6:45 AM."
+        },
+        {
+          "time": "Belekan → Paradise",
+          "text": "1.5 km, 25–30 minutes. No road reaches this beach."
+        },
+        {
+          "time": "Paradise → Half Moon",
+          "text": "1.2 km, 30–40 minutes over boulders. This is the hardest part, so do it while it is cool."
+        },
+        {
+          "time": "Half Moon → Om",
+          "text": "2.2 km, 40–45 minutes on the cliff path past Dolphin Point. Dolphins are possible, never promised."
+        },
+        {
+          "time": "Om → Kudle",
+          "text": "1.5 km, 25–30 minutes. Eat and refill water at Om first. There are toilets too."
+        },
+        {
+          "time": "Kudle → Main Beach",
+          "text": "1.8 km, 20–25 minutes. You finish beside the temple."
+        },
+        {
+          "time": "By 3:30 PM",
+          "text": "Leave for Kumta station, about 31 km away."
+        },
+        {
+          "time": "6:02 PM",
+          "text": "Train home from Kumta."
+        }
+      ],
+      "tips": [
+        "Tired at Half Moon? A boat to Om is reported at about ₹300–500 a person. Boats stop at 6 PM."
+      ],
+      "warnings": [
+        "Do not swim at Paradise Beach. It has rip currents, hidden rocks and no lifeguards.",
+        "Turn back if the rocks are wet or the sea is rough. High tide makes the rocks near Paradise slippery."
+      ],
+      "night": null
+    },
+    {
+      "day": "Home",
+      "title": "Wednesday: back in Kerala",
+      "steps": [
+        {
+          "time": "On the way",
+          "text": "Kasaragod 11:18 PM on Tuesday, then Kannur 12:37 AM, Kozhikode 2:02 AM, Shoranur 4:10 AM, Thrissur 5:00 AM and Aluva 5:58 AM. Check your own station on IRCTC."
+        },
+        {
+          "time": "7:30 AM",
+          "text": "Ernakulam Jn."
+        }
+      ],
+      "night": null
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "basisNote": "Sleeper class, a dorm bed or shared basic room, and autos shared by 4",
+    "items": [
+      {
+        "label": "Train to Gokarna Road",
+        "detail": "Sleeper, listed at ₹440 from Ernakulam",
+        "basis": "perPerson",
+        "min": 440,
+        "max": 440
+      },
+      {
+        "label": "Train back from Kumta",
+        "detail": "Sleeper. Sites show ₹365 and ₹400",
+        "basis": "perPerson",
+        "min": 365,
+        "max": 400
+      },
+      {
+        "label": "Auto from station to town",
+        "detail": "₹200–350 per auto",
+        "basis": "perVehicle",
+        "capacity": 4,
+        "unit": "vehicle",
+        "min": 200,
+        "max": 350,
+        "estimate": true
+      },
+      {
+        "label": "Stay, 1 night",
+        "detail": "Dorm bed or a shared basic room, per person",
+        "basis": "perPerson",
+        "min": 500,
+        "max": 1200
+      },
+      {
+        "label": "Food",
+        "detail": "Simple meals, 2 days",
+        "basis": "perPerson",
+        "min": 700,
+        "max": 1200,
+        "estimate": true
+      },
+      {
+        "label": "To Belekan",
+        "detail": "Bus ₹17–20, or an auto at ₹250–300 shared by 4",
+        "basis": "perPerson",
+        "min": 20,
+        "max": 75,
+        "estimate": true
+      },
+      {
+        "label": "Water and snacks on the walk",
+        "detail": "Buy it in town before you start",
+        "basis": "perPerson",
+        "min": 100,
+        "max": 250,
+        "estimate": true
+      },
+      {
+        "label": "Gokarna → Kumta",
+        "detail": "Bus, or a taxi shared by 4",
+        "basis": "perPerson",
+        "min": 50,
+        "max": 300,
+        "estimate": true
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "Prices found online on 31 December 2026. Check IRCTC for the exact fare.",
+      "Rooms cost much more from about 24 December to 1 January.",
+      "Shopping, water sports and the optional boat are not included."
+    ],
+    "lastChecked": "31 Dec 2026"
+  },
+  "beforeYouGo": {
+    "book": [
+      "Train to Gokarna Road for a Sunday, on IRCTC.",
+      "Return train from Kumta for Tuesday evening.",
+      "One night's stay in Gokarna town or Kudle for Monday.",
+      "Ask your stay to arrange the 6:30 AM auto and the ride to Kumta."
+    ],
+    "money": [
+      "Carry cash in small notes. UPI may not work past Om Beach."
+    ],
+    "packing": [
+      "ID proof and train tickets",
+      "Closed shoes with grip",
+      "2-litre water bottle",
+      "Cap and sunscreen",
+      "Dhoti, or saree / salwar suit",
+      "Small towel",
+      "Power bank and torch",
+      "Your own medicines",
+      "A bag to carry your waste back"
+    ],
+    "safety": [
+      "At any beach, enter the water only if a lifeguard is on duty and says it is safe. Main Beach has strong currents too.",
+      "Three young tourists drowned near Gokarna on 1 November 2026.",
+      "Do not walk the trail after dark.",
+      "Carry at least 2 litres of water each.",
+      "Phone signal drops after Om Beach, so save your map offline.",
+      "Do not camp on the beach."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/gokarna-beach-walk.pdf",
+  "sources": [
+    {
+      "title": "12977 Marusagar Express timetable (ConfirmTkt)",
+      "url": "https://www.confirmtkt.com/train-schedule/12977-Marusagar-Sf-Exp"
+    },
+    {
+      "title": "Ernakulam to Gokarna trains, with the other timing (ixigo)",
+      "url": "https://www.ixigo.com/by-train-rail/ernakulam-to-gokarna-by-train"
+    },
+    {
+      "title": "12618 Mangala Lakshadweep Express timetable (ConfirmTkt)",
+      "url": "https://www.confirmtkt.com/train-schedule/12618-MANGLADWEEP-EXP"
+    },
+    {
+      "title": "Gokarna beach trek: distances, boats and buses (Brief Voy)",
+      "url": "https://briefvoy.com/gokarna-beach-trek/"
+    },
+    {
+      "title": "Mahabaleshwar Temple: timings and dress code (Karnataka Tourism)",
+      "url": "https://karnatakatourism.org/attractions/mahabaleshwar-temple-gokarna"
+    },
+    {
+      "title": "Gokarna beaches (Karnataka Tourism)",
+      "url": "https://karnatakatourism.org/en/blogs/gokarna-beaches"
+    },
+    {
+      "title": "Three tourists drown near Gokarna (News Karnataka, 3 Nov 2026)",
+      "url": "https://newskarnataka.com/mangaluru/three-bengaluru-tourists-die-in-gokarna-beach-tragedy/03112026/"
+    }
+  ]
+}

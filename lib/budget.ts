@@ -32,6 +32,8 @@ const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 export const rupees = (v: number) => inr.format(v);
 
 export function formatRange(r: Range, step = 50): string {
+  // a small cost such as a ₹20 bus would round away to ₹0, so it goes to the nearest 10 instead
+  if (r.min > 0 && r.min < step / 2) step = 10;
   const a = roundTo(r.min, step), b = roundTo(r.max, step);
   return a === b ? `₹${inr.format(a)}` : `₹${inr.format(a)}–${inr.format(b)}`;
 }

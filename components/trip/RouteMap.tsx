@@ -8,7 +8,7 @@ import { RouteCloseUp } from "./RouteCloseUp";
 import { RouteMapLive } from "./RouteMapLive";
 import { RoutePlayer } from "./RoutePlayer";
 
-export const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", "Arunanchal Pradesh": "#cfe3ae", Thailand: "#e7f0d2", "Andaman & Nicobar Island": "#cfe3ae" };
+export const STATE_FILL: Record<string, string> = { Kerala: "#e7f0d2", Karnataka: "#e3e8c4", "Tamil Nadu": "#f6e3c0", "Himachal Pradesh": "#eef1e4", "Arunanchal Pradesh": "#cfe3ae", Thailand: "#e7f0d2", "Andaman & Nicobar Island": "#cfe3ae" };
 /** Outlines from data/countries.geojson; everything else is an Indian state. */
 const COUNTRIES = new Set(["Malaysia", "Bhutan", "Vietnam", "Cambodia", "Laos", "Thailand", "Myanmar"]);
 /** Where a pin's name sits around it. */
@@ -23,7 +23,7 @@ export const PIN_LABEL = {
 };
 const VEHICLE: Record<string, IconName> = { car: "car", jeep: "transport", walk: "walk", train: "train", toytrain: "train", bus: "bus", boat: "boat", flight: "flight" };
 /** Legs that aren't on a road are dashed: footsteps and boat wakes dotted, flights in long dashes. */
-const DASH: Record<string, string> = { walk: "0.1 16", boat: "0.1 16", flight: "20 18" };
+export const DASH: Record<string, string> = { walk: "0.1 16", boat: "0.1 16", flight: "20 18" };
 
 const ms = (v: number) => `${v}ms`;
 
@@ -116,7 +116,7 @@ export function RouteMap({ trip }: { trip: Trip }) {
           ))}
 
           {pv.locator && (
-            <svg viewBox="0 0 100 100" className="absolute top-2 right-2 size-[84px] overflow-hidden rounded-2xl border-2 border-white bg-[#e4dcc6] shadow-[0_4px_10px_-4px_rgb(0_0_0/0.45)]" aria-hidden="true">
+            <svg viewBox="0 0 100 100" className={`absolute top-2 ${pv.locator.left ? "left-2" : "right-2"} size-[84px] overflow-hidden rounded-2xl border-2 border-white bg-[#e4dcc6] shadow-[0_4px_10px_-4px_rgb(0_0_0/0.45)]`} aria-hidden="true">
               {pv.locator.states.map((s) => (
                 <path key={s.name} d={s.d} fill={s.name === pv.locator!.home ? "#eef1e4" : "#d9cfb3"} stroke="#b8a77a" strokeWidth={0.8} strokeLinejoin="round" />
               ))}

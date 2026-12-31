@@ -1,7 +1,7 @@
 import { Ml } from "@/components/ui/Ml";
 import { routePreview } from "@/lib/geo";
 import type { Trip } from "@/lib/schema";
-import { PIN_LABEL, STATE_FILL } from "./RouteMap";
+import { DASH, PIN_LABEL, STATE_FILL } from "./RouteMap";
 
 /** A second, still map for stops that share one pin on the main map (islands an hour apart at the end of a long crossing). */
 export function RouteCloseUp({ trip }: { trip: Trip }) {
@@ -23,7 +23,7 @@ export function RouteCloseUp({ trip }: { trip: Trip }) {
             <path key={s.name} d={s.d} fill={STATE_FILL[s.name] ?? "#efe7d4"} stroke="#8fb06a" strokeWidth={2} strokeLinejoin="round" />
           ))}
           {pv.legs.map((l, i) => <path key={`c${i}`} d={l.d} fill="none" stroke="#fff" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />)}
-          {pv.legs.map((l, i) => <path key={i} d={l.d} fill="none" stroke="#e2452f" strokeWidth={8} strokeLinecap="round" strokeDasharray="0.1 16" />)}
+          {pv.legs.map((l, i) => <path key={i} d={l.d} fill="none" stroke="#e2452f" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={DASH[l.mode]} />)}
         </svg>
         {pv.pins.map((p) => (
           <div key={p.nums.join()} className="absolute" style={{ left: `${p.x}%`, top: `${p.y}%` }}>

@@ -108,7 +108,7 @@ export type RoutePreview = {
   /** Whether the frame is near the coast; inland maps get a land background, not sea. */
   coastal: boolean;
   /** Small "where is this" map for close-ups that sit inside one state; 0–100 units, frame as x, y, w, h. */
-  locator: { states: { name: string; d: string }[]; frame: [number, number, number, number]; home: string | null } | null;
+  locator: { states: { name: string; d: string }[]; frame: [number, number, number, number]; home: string | null; /** Moved to the top left, because a pin sits in the top right. */ left: boolean } | null;
   /** The stops the preview frames (without a far-away start), as [[west, south], [east, north]]: the live map opens on these. */
   focusBounds: [LonLat, LonLat];
 };
@@ -226,7 +226,7 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number; /** Keep 
       if (d) shapes.push({ name: f.properties.ST_NM, d });
     }
     const [fx0, fy0] = L([minX, maxY]), [fx1, fy1] = L([maxX, minY]);
-    locator = { states: shapes, frame: [fx0, fy0, Math.max(fx1 - fx0, 3), Math.max(fy1 - fy0, 3)], home: stateAt(cx, cy) };
+    locator = { states: shapes, frame: [fx0, fy0, Math.max(fx1 - fx0, 3), Math.max(fy1 - fy0, 3)], home: stateAt(cx, cy), left: false };
   }
 
   // ---- the trail: legs trimmed to the frame, timed so the vehicle rides the drawing head ----
@@ -302,7 +302,10 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number; /** Keep 
     placed.push([rw - 170, Hpx - 60, rw, Hpx]); // "Open live map" button
     placed.push([0, Hpx - 60, 60, Hpx]); // replay button
   }
-  if (locator) placed.push([rw - 92, 0, rw, 92]); // locator map, top right
+  if (locator) {
+    locator.left = groups.some((g) => g.x * k > rw - 106 && g.y * k < 106) && !groups.some((g) => g.x * k < 106 && g.y * k < 106);
+    placed.push(locator.left ? [0, 0, 92, 92] : [rw - 92, 0, rw, 92]);
+  }
   stops.forEach((s, i) => {
     if (!far.has(i)) return;
     const [x, y] = P([s.lon, s.lat]);

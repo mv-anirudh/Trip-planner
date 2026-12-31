@@ -319,6 +319,11 @@
   from { transform: translateX(-1150px); }
   to { transform: translateX(1000px); }
 }
+/* Gokarna: the dolphin arcs over the waterline, then stays under for the rest of the loop */
+@keyframes kk-leap {
+  0% { transform: rotate(78deg); }
+  26%, 100% { transform: rotate(-78deg); }
+}
 @keyframes kk-wave {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -395,8 +400,9 @@
   .js .current { animation: kk-current 1.5s linear infinite; }
   .js .taxi-run { animation: kk-taxi 26s linear -12s infinite; }
   .js .pamban-run { animation: kk-pamban 48s linear -24s infinite; }
+  .js .dolphin-leap { animation: kk-leap 8s cubic-bezier(0.45, 0.2, 0.55, 0.8) infinite; }
   .js .flame { animation: kk-flame 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame, .fall, .sway, .rain, .flurry, .flake-sway, .crystal, .current, .taxi-run, .pamban-run) { animation-play-state: paused; }
+  [data-offscreen] :is(.drift, .halo, .snowfall, .smoke, .cabin, .bob, .paddle, .glint, .ghat-car, .ribbon, .flight, .headlamps, .caravan, .plod, .flame, .fall, .sway, .rain, .flurry, .flake-sway, .crystal, .current, .taxi-run, .pamban-run, .dolphin-leap) { animation-play-state: paused; }
 
   /* timeline: the dotted route fills in as you scroll through the days */
   @supports (animation-timeline: view()) {
@@ -541,6 +547,10 @@
 .tawang-lift { transform: translateY(-205px); }
 /* Dhanushkodi: the bridge, the ruins and the end of the road */
 .dhanu-lift { transform: translateY(-170px); }
+/* Gokarna: the coves, the cliff and its walkers */
+.gok-lift { transform: translateY(-212px); }
+.gok-sun { transform: translateY(-252px); }
+.dolphin-leap { transform-origin: 474px 548px; }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -578,6 +588,8 @@
   .dhanu-sun { translate: 14% -31%; }
   /* on the home hero the buttons fill the sky, so the sun would sit behind the bridge */
   .tour .dhanu-sun { display: none; }
+  .gok-lift { transform: translateY(-300px); }
+  .gok-sun { transform: translateY(-158px); }
   .tawang-aside { transform: translate(600px, 384px) scale(0.72) translate(-602px, -384px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
@@ -625,6 +637,12 @@
   /* Dhanushkodi: the road and everything beside it stand to the right of the title */
   .dhanu-aside { transform: translateX(270px); }
   .dhanu-sun { translate: 24% -36%; }
+  /* Gokarna: the coast stands to the right of the title */
+  .gok-aside { transform: translateX(250px); }
+  .gok-sun { translate: 20% 0; }
+  /* the home hero is shorter: the sun and the far beaches stay below its menu */
+  .tour .gok-lift { transform: translateY(-196px); }
+  .tour .gok-sun { transform: translateY(-232px); }
   /* the home hero is shorter: the bridge stays below its title, and the church clear of Kuttan */
   .tour .dhanu-lift { transform: translateY(-14px); }
   .tour .dhanu-aside { transform: translateX(170px); }

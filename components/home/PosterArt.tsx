@@ -4,6 +4,7 @@ import { FlagLine, Pilgrims, TigersNest } from "@/components/scenery/Bhutan";
 import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/scenery/Desert";
 import { CoffeeBranch, HillJeep, SunriseWatchers } from "@/components/scenery/Coorg";
 import { BeachedBoat, ChurchRuin, EndPillar, RoadFriends, SeaTrain } from "@/components/scenery/Dhanushkodi";
+import { CliffWalkers, FiveBeaches } from "@/components/scenery/Gokarna";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, FallMist, FallStreaks, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
@@ -14,6 +15,7 @@ import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
 import { coorgShapes } from "@/components/scenery/shapes/coorg";
 import { dhanushkodiShapes } from "@/components/scenery/shapes/dhanushkodi";
+import { gokarnaShapes } from "@/components/scenery/shapes/gokarna";
 import { tawangShapes } from "@/components/scenery/shapes/tawang";
 import { valparaiShapes } from "@/components/scenery/shapes/valparai";
 import { HillCab, TawangMonastery } from "@/components/scenery/Tawang";
@@ -555,7 +557,27 @@ const dhanushkodi: ReactNode = (
   </>
 );
 
+/* Gokarna: the five coves from the cliff above Paradise Beach, two walkers on the path and the sun just up. */
+const gk = gokarnaShapes(720);
+const gokarna: ReactNode = (
+  <>
+    <Orb cx={262} cy={176} r={20} core="#fff3c9" halo="#ffe2a0" />
+    <path d={cloudPath(92, 196, 0.45)} fill="#ffe9d2" opacity="0.65" />
+    <g transform="translate(-486 -180) scale(0.94)">
+      <path d={gk.sea} fill="#1b7196" />
+      <path d={gk.seaNear} fill="#1f86a6" />
+      <path d={gk.ripples} stroke="#d6f1ee" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity="0.55" className="glint" />
+      <FiveBeaches k={gk} />
+      <Palm transform="translate(812 660)" h={140} lean={-1} still />
+      <path d={gk.front} fill="#2f7d4c" />
+      <path d={gk.frontRed} fill="#a94a31" />
+      <path d={gk.path} fill="#cf7650" />
+      <CliffWalkers transform="translate(656 672)" />
+    </g>
+  </>
+);
+
 /** Every scene that has a poster. */
 export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang, dhanushkodi };
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang, dhanushkodi, gokarna };
