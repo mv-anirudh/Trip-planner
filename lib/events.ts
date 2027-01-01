@@ -41,8 +41,3 @@ export function publishedEvents(): EventGuide[] {
 export function getEvent(slug: string): EventGuide | undefined {
   return publishedEvents().find((g) => g.slug === slug);
 }
-
-/** Guides whose night hasn't passed yet, as of build time; the home banner also re-checks in the browser. */
-export function upcomingEvents(now = Date.now()): EventGuide[] {
-  return publishedEvents().filter((g) => Date.parse(g.endsAt) > now);
-}

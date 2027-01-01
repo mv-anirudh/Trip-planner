@@ -19,7 +19,11 @@ function shortLinks() {
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return shortLinks();
+    return [
+      ...shortLinks(),
+      // the leave calendar took the place of the events list; the New Year guide keeps its own address
+      ...["/events", "/leave", "/calendar"].map((source) => ({ source, destination: "/holidays", permanent: false })),
+    ];
   },
   // The Malayalam cuts in public/fonts never change under the same name: cache them for a year.
   // Make a new file name if they are ever regenerated.

@@ -27,7 +27,7 @@ export function SiteFooter({ stickyGap = false, coffee = true }: { stickyGap?: b
         <nav aria-label="Footer" className="-mx-3 flex flex-wrap gap-x-1 text-[0.9375rem] font-bold sm:mx-0">
           <Link href="/trips" className={link}>All trips</Link>
           <Link href="/treks" className={link}>Treks</Link>
-          <Link href="/events" className={link}>Events</Link>
+          <Link href="/holidays" className={link}>Holidays</Link>
           <Link href="/about" className={link}>About</Link>
           <Link href="/faq" className={link}>FAQ</Link>
           <Link href="/contact" className={link}>Contact</Link>

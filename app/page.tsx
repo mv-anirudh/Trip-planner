@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Kuttan } from "@/components/brand/Kuttan";
 import { SiteHeader } from "@/components/brand/SiteHeader";
 import { SiteFooter } from "@/components/brand/SiteFooter";
-import { EventBanner } from "@/components/events/EventBanner";
+import { HolidaysBanner } from "@/components/holidays/HolidaysBanner";
 import { TreksBanner } from "@/components/treks/TreksBanner";
 import { HeroScene } from "@/components/scenery/HeroScene";
 import { HeroTour } from "@/components/home/HeroTour";
@@ -13,7 +13,6 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { summarise, thousands } from "@/lib/catalog";
-import { upcomingEvents } from "@/lib/events";
 import { SITE, siteUrl } from "@/lib/site";
 import { ev } from "@/lib/track";
 import { publishedTreks } from "@/lib/treks";
@@ -47,8 +46,6 @@ export default function Home() {
       url: new URL(`/${trip.slug}`, siteUrl()).toString(),
     };
   });
-  // what's on soon: shown above the trips until its night is over
-  const events = upcomingEvents();
   const treks = publishedTreks();
   return (
     <>
@@ -62,14 +59,10 @@ export default function Home() {
 
       <main id="trips" className="mx-auto max-w-5xl scroll-mt-4 px-5 pt-4 sm:px-6 sm:pt-10">
         <span id="main" tabIndex={-1} />
-        {events.length > 0 && (
-          <section aria-label="Coming up" className="mb-10 flex flex-col gap-4">
-            {events.map((g) => (
-              <EventBanner key={g.slug} g={{ slug: g.slug, title: g.title, stampMl: g.stampMl, hook: g.hook, startsOn: g.startsOn, endsAt: g.endsAt, count: g.places.length }} />
-            ))}
-          </section>
-        )}
-        <TreksBanner lead={treks[0]} />
+        <div className="grid gap-4">
+          <HolidaysBanner />
+          <TreksBanner lead={treks[0]} />
+        </div>
         <div className="mt-10">
           <MoodPicker picks={picks}>
             <Kuttan pose="idle" className="h-20 w-auto shrink-0" />

@@ -7,7 +7,7 @@ import { LogoLink } from "./Logo";
 const LINKS = [
   { href: "/trips", label: "Trips" },
   { href: "/treks", label: "Treks" },
-  { href: "/events", label: "Events" },
+  { href: "/holidays", label: "Holidays" },
   { href: "/about", label: "About" },
 ];
 

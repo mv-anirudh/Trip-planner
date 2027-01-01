@@ -838,3 +838,18 @@
   [data-burning] .ny-glow { animation: kk-appear 1.4s ease-out 1s both; }
   [data-burning] .ny-pappanji { animation: ny-char 5s ease-in 2s both; }
 }
+
+/* ---------- leave calendar: the bus drives in, then idles along ---------- */
+.road-dashes { background: repeating-linear-gradient(90deg, var(--color-sun) 0 44px, transparent 44px 80px); }
+.bus-body, .bus-wheel { transform-box: fill-box; transform-origin: center; }
+@keyframes kk-bus-in { from { transform: translateX(-45vw); } }
+@keyframes kk-bus-bounce { to { transform: translateY(-2px); } }
+@keyframes kk-road { to { background-position-x: -80px; } }
+@keyframes kk-wheel { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .bus-arrive { animation: kk-bus-in 1.8s var(--ease-out-expo) both; }
+  .js .bus-arrive .bus-body { animation: kk-bus-bounce 0.35s ease-in-out infinite alternate; }
+  .js .bus-arrive .bus-wheel { animation: kk-wheel 0.9s linear infinite; }
+  .js .road-dashes { animation: kk-road 0.7s linear infinite; }
+  [data-offscreen] :is(.bus-body, .bus-wheel, .road-dashes) { animation-play-state: paused !important; }
+}

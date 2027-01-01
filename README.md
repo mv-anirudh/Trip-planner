@@ -102,12 +102,16 @@ Each argument is `<leg in the JSON>:<mode>[:approx]`. The script simplifies the 
 
 ## Add an event guide or a place
 
-Event guides (New Year's Eve, a festival week) are not trips: they live in `content/events/<slug>.json`, show at `/events/<slug>`, are listed at `/events`, and sit in a banner at the top of the home page until `endsAt`. `shortSlugs` become short links (`/newyear`).
+Event guides (New Year's Eve, a festival week) are not trips: they live in `content/events/<slug>.json`, and show at `/events/<slug>`. Nothing on the site lists them any more: the leave calendar at `/holidays` took their place, and `/events` redirects there. `shortSlugs` become short links (`/newyear`).
 
 - **Add a place** to a guide: add an entry to `places` with `lat`/`lon` (the pin), `pin` (its map label), the card text and a `link`. Where a site blocks visitors who arrive from a link (BookMyShow does), leave `link` out and say where to book in `bookHint` instead. Tags must be ids from the guide's `filters`. If a label would collide with its neighbour, set `"labelSide": "left"`. If the place is outside the map, widen `bounds`.
 - **Add a guide**: copy an existing file, give it a new `slug` (matching the file name), `countdownTo`, `endsAt`, `bounds` and `home` (the state to light up, named as in `data/india-states.geojson`).
 
 `npm test` checks every guide file and that every pin sits on its map.
+
+## Leave calendar
+
+`/holidays` (short links `/leave`, `/calendar`) is built from `content/holidays/2027.json`: the public holidays, and the long weekends with the leave to take and trips that fit. `npm test` checks that every break is made only of weekends, holidays and the listed leave, and that the suggested trips fit in it. The PDF is `public/pdf/leave-calendar-2027.pdf`.
 
 ## Add a trek
 

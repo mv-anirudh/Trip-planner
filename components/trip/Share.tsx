@@ -55,7 +55,7 @@ export function ShareButton({ title, text, path, fallbackUrl, className, childre
 }
 
 /** End-card row: native share (when the browser has it), WhatsApp, copy link, and the trip's PDF (or print). */
-export function ShareRow({ title, text, path, fallbackUrl, pdf, trip }: ShareProps & { pdf: PdfInfo | null; trip: string }) {
+export function ShareRow({ title, text, path, fallbackUrl, pdf, pdfLabel = PDF_LABEL, trip }: ShareProps & { pdf: PdfInfo | null; pdfLabel?: string; trip: string }) {
   const url = usePageUrl(path, fallbackUrl);
   const native = useSyncExternalStore(noSubscribe, canNativeShare, () => false);
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -103,7 +103,7 @@ export function ShareRow({ title, text, path, fallbackUrl, pdf, trip }: SharePro
         </button>
         {pdf ? (
           <a {...pdfAttrs(pdf, "end card", trip)} className={`${btn} no-print bg-paper text-ink hover:bg-white`}>
-            <Icon name="download" /> {PDF_LABEL}
+            <Icon name="download" /> {pdfLabel}
           </a>
         ) : (
           <button type="button" className={`${btn} no-print border-2 border-paper/70 text-paper hover:bg-paper/10`} onClick={() => window.print()} {...ev("Save as PDF")}>
