@@ -20,6 +20,7 @@ import Coorg from "./scenes/coorg";
 import Tawang from "./scenes/tawang";
 import Dhanushkodi from "./scenes/dhanushkodi";
 import Gokarna from "./scenes/gokarna";
+import Gavi from "./scenes/gavi";
 import Home from "./scenes/home";
 
 const SCENES: Record<Trip["scene"] | "home", ComponentType> = {
@@ -43,6 +44,7 @@ const SCENES: Record<Trip["scene"] | "home", ComponentType> = {
   tawang: Tawang,
   dhanushkodi: Dhanushkodi,
   gokarna: Gokarna,
+  gavi: Gavi,
   home: Home,
 };
 

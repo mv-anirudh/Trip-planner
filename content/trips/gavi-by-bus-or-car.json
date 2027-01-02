@@ -1,0 +1,1133 @@
+{
+  "slug": "gavi-by-bus-or-car",
+  "shortSlugs": [
+    "gavi",
+    "gavi-bus",
+    "kakki"
+  ],
+  "status": "published",
+  "order": 22,
+  "title": "Gavi by Bus or Car",
+  "titleMl": "ഗവി",
+  "places": [
+    {
+      "name": "Gavi",
+      "nameMl": "ഗവി"
+    }
+  ],
+  "titleSuffix": "by bus or car",
+  "hook": "One forest road past the Sabarigiri dams. Take the 5:30 AM KSRTC bus for ₹208, or book one of 30 car passes a day.",
+  "tagline": "1 day · from Pathanamthitta",
+  "shareText": "ഗവി പോകാൻ KSRTC ബസ്സിലോ, സ്വന്തം കാറിലോ? രണ്ടിനും full plan: bus timing, car pass, budget, phone numbers. Window seat-ന് തല്ലുണ്ടാക്കുന്ന കൂട്ടുകാരന് അയച്ചേക്ക്!",
+  "scene": "gavi",
+  "heroGradient": [
+    "#0d3f3d",
+    "#d8ae72"
+  ],
+  "accent": "#c62f20",
+  "chips": [
+    {
+      "icon": "days",
+      "text": "1 day"
+    },
+    {
+      "icon": "transport",
+      "text": "KSRTC bus or own car"
+    },
+    {
+      "icon": "budget",
+      "text": "~₹700–800 / person"
+    },
+    {
+      "icon": "season",
+      "text": "Avoid 11–17 January 2027"
+    }
+  ],
+  "atAGlance": [
+    {
+      "icon": "trick",
+      "label": "Don't go from 11 to 17 January",
+      "value": "Gavi closes each year for Makaravilakku at Sabarimala. The tiger reserve has closed its Gavi safari for 11 to 17 January 2027. No 2027 notice was found yet for the Kochandi check post, where cars enter. Last year it stopped tourists from 12 to 15 January, so call before you fix a date near then.",
+      "highlight": true
+    },
+    {
+      "icon": "transport",
+      "label": "By KSRTC bus",
+      "value": "₹208 one way, and no forest pass. First come, first served, and often crowded. It stops only at bus stops."
+    },
+    {
+      "icon": "transport",
+      "label": "Free for women",
+      "value": "Women and transgender passengers travel free on these ordinary buses. Ask the conductor for the zero-fare ticket. Reports differ on ID, so carry one."
+    },
+    {
+      "icon": "border",
+      "label": "By your own car",
+      "value": "You need a forest pass, and only 30 vehicles are let in each day. Enter at Angamoozhy and leave at Vallakkadavu before 5 PM. No bikes or three-wheelers."
+    },
+    {
+      "icon": "route",
+      "label": "The road",
+      "value": "Pathanamthitta → Angamoozhy → Moozhiyar → Kakki → Kochu Pamba → Gavi → Vallakkadavu → Kumily. About 134 km."
+    },
+    {
+      "icon": "altitude",
+      "label": "Height",
+      "value": "Gavi is above 3,000 feet. Carry a light jacket and a rain cover."
+    }
+  ],
+  "route": {
+    "stops": [
+      {
+        "name": "Pathanamthitta",
+        "nameMl": "പത്തനംതിട്ട",
+        "lat": 9.2648,
+        "lon": 76.787
+      },
+      {
+        "name": "Angamoozhy",
+        "nameMl": "ആങ്ങമൂഴി",
+        "lat": 9.3518,
+        "lon": 76.9859
+      },
+      {
+        "name": "Moozhiyar",
+        "nameMl": "മൂഴിയാർ",
+        "lat": 9.3077,
+        "lon": 77.0657
+      },
+      {
+        "name": "Kakki Dam",
+        "nameMl": "കക്കി ഡാം",
+        "lat": 9.3253,
+        "lon": 77.1415
+      },
+      {
+        "name": "Gavi",
+        "nameMl": "ഗവി",
+        "lat": 9.4359,
+        "lon": 77.1658
+      },
+      {
+        "name": "Vallakkadavu",
+        "nameMl": "വള്ളക്കടവ്",
+        "lat": 9.529,
+        "lon": 77.1107
+      },
+      {
+        "name": "Kumily",
+        "nameMl": "കുമളി",
+        "lat": 9.6037,
+        "lon": 77.1675
+      }
+    ],
+    "lineGeoJSON": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mode": "bus",
+            "approx": true
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                76.787,
+                9.2648
+              ],
+              [
+                76.7901,
+                9.2649
+              ],
+              [
+                76.7911,
+                9.2726
+              ],
+              [
+                76.794,
+                9.2743
+              ],
+              [
+                76.7978,
+                9.2807
+              ],
+              [
+                76.798,
+                9.29
+              ],
+              [
+                76.804,
+                9.303
+              ],
+              [
+                76.803,
+                9.3109
+              ],
+              [
+                76.8048,
+                9.3117
+              ],
+              [
+                76.8042,
+                9.3136
+              ],
+              [
+                76.8076,
+                9.3147
+              ],
+              [
+                76.8151,
+                9.3256
+              ],
+              [
+                76.8311,
+                9.3416
+              ],
+              [
+                76.8346,
+                9.3481
+              ],
+              [
+                76.8337,
+                9.3498
+              ],
+              [
+                76.8359,
+                9.3559
+              ],
+              [
+                76.8376,
+                9.356
+              ],
+              [
+                76.8389,
+                9.3593
+              ],
+              [
+                76.8386,
+                9.3639
+              ],
+              [
+                76.8404,
+                9.3667
+              ],
+              [
+                76.8417,
+                9.3656
+              ],
+              [
+                76.8435,
+                9.3672
+              ],
+              [
+                76.8542,
+                9.3657
+              ],
+              [
+                76.8632,
+                9.3605
+              ],
+              [
+                76.8626,
+                9.3626
+              ],
+              [
+                76.865,
+                9.363
+              ],
+              [
+                76.884,
+                9.3601
+              ],
+              [
+                76.8851,
+                9.3629
+              ],
+              [
+                76.888,
+                9.362
+              ],
+              [
+                76.8883,
+                9.3643
+              ],
+              [
+                76.893,
+                9.3625
+              ],
+              [
+                76.8999,
+                9.3543
+              ],
+              [
+                76.9233,
+                9.3439
+              ],
+              [
+                76.9328,
+                9.3336
+              ],
+              [
+                76.9346,
+                9.333
+              ],
+              [
+                76.9393,
+                9.3364
+              ],
+              [
+                76.9549,
+                9.3314
+              ],
+              [
+                76.9593,
+                9.3328
+              ],
+              [
+                76.9647,
+                9.331
+              ],
+              [
+                76.9655,
+                9.3271
+              ],
+              [
+                76.9701,
+                9.3246
+              ],
+              [
+                76.972,
+                9.3304
+              ],
+              [
+                76.9774,
+                9.3292
+              ],
+              [
+                76.9783,
+                9.3315
+              ],
+              [
+                76.9863,
+                9.3348
+              ],
+              [
+                76.9892,
+                9.3378
+              ],
+              [
+                76.9891,
+                9.3394
+              ],
+              [
+                76.9835,
+                9.3428
+              ],
+              [
+                76.983,
+                9.3463
+              ],
+              [
+                76.9855,
+                9.3487
+              ],
+              [
+                76.9867,
+                9.3583
+              ],
+              [
+                76.9883,
+                9.3584
+              ],
+              [
+                77.0065,
+                9.3472
+              ],
+              [
+                77.0122,
+                9.3394
+              ],
+              [
+                77.0122,
+                9.3369
+              ],
+              [
+                77.0171,
+                9.3356
+              ],
+              [
+                77.0217,
+                9.3298
+              ],
+              [
+                77.0255,
+                9.3301
+              ],
+              [
+                77.0265,
+                9.3279
+              ],
+              [
+                77.0272,
+                9.3294
+              ],
+              [
+                77.0317,
+                9.3275
+              ],
+              [
+                77.0336,
+                9.3201
+              ],
+              [
+                77.0466,
+                9.3118
+              ],
+              [
+                77.0476,
+                9.3081
+              ],
+              [
+                77.0524,
+                9.3086
+              ],
+              [
+                77.0539,
+                9.3047
+              ],
+              [
+                77.0582,
+                9.3072
+              ],
+              [
+                77.0652,
+                9.3066
+              ],
+              [
+                77.0675,
+                9.3108
+              ],
+              [
+                77.0715,
+                9.3082
+              ],
+              [
+                77.0671,
+                9.312
+              ],
+              [
+                77.0712,
+                9.311
+              ],
+              [
+                77.0713,
+                9.3148
+              ],
+              [
+                77.0751,
+                9.313
+              ],
+              [
+                77.079,
+                9.3172
+              ],
+              [
+                77.0826,
+                9.3179
+              ],
+              [
+                77.0813,
+                9.3188
+              ],
+              [
+                77.103,
+                9.3142
+              ],
+              [
+                77.1061,
+                9.3181
+              ],
+              [
+                77.1145,
+                9.3218
+              ],
+              [
+                77.114,
+                9.3201
+              ],
+              [
+                77.1206,
+                9.322
+              ],
+              [
+                77.1229,
+                9.3183
+              ],
+              [
+                77.1229,
+                9.3167
+              ],
+              [
+                77.12,
+                9.317
+              ],
+              [
+                77.1236,
+                9.3141
+              ],
+              [
+                77.1226,
+                9.3111
+              ],
+              [
+                77.1265,
+                9.3143
+              ],
+              [
+                77.1318,
+                9.312
+              ],
+              [
+                77.1348,
+                9.3142
+              ],
+              [
+                77.138,
+                9.3114
+              ],
+              [
+                77.1404,
+                9.3131
+              ],
+              [
+                77.139,
+                9.3144
+              ],
+              [
+                77.1424,
+                9.3174
+              ],
+              [
+                77.1406,
+                9.3175
+              ],
+              [
+                77.1419,
+                9.3198
+              ],
+              [
+                77.1409,
+                9.3253
+              ],
+              [
+                77.1443,
+                9.3243
+              ],
+              [
+                77.1456,
+                9.3256
+              ],
+              [
+                77.1452,
+                9.3377
+              ],
+              [
+                77.1507,
+                9.3367
+              ],
+              [
+                77.149,
+                9.3395
+              ],
+              [
+                77.1507,
+                9.3384
+              ],
+              [
+                77.1495,
+                9.34
+              ],
+              [
+                77.1506,
+                9.3437
+              ],
+              [
+                77.1536,
+                9.3472
+              ],
+              [
+                77.1564,
+                9.3457
+              ],
+              [
+                77.1559,
+                9.3478
+              ],
+              [
+                77.1577,
+                9.3462
+              ],
+              [
+                77.1564,
+                9.3482
+              ],
+              [
+                77.1577,
+                9.3521
+              ],
+              [
+                77.1536,
+                9.3598
+              ],
+              [
+                77.1571,
+                9.3681
+              ],
+              [
+                77.1576,
+                9.3763
+              ],
+              [
+                77.1556,
+                9.3759
+              ],
+              [
+                77.1544,
+                9.3816
+              ],
+              [
+                77.1482,
+                9.3863
+              ],
+              [
+                77.1557,
+                9.3888
+              ],
+              [
+                77.1575,
+                9.3869
+              ],
+              [
+                77.1584,
+                9.3904
+              ],
+              [
+                77.1565,
+                9.3958
+              ],
+              [
+                77.1505,
+                9.3993
+              ],
+              [
+                77.1495,
+                9.4017
+              ],
+              [
+                77.1464,
+                9.4015
+              ],
+              [
+                77.1446,
+                9.4042
+              ],
+              [
+                77.1481,
+                9.4076
+              ],
+              [
+                77.1476,
+                9.4107
+              ],
+              [
+                77.1539,
+                9.4113
+              ],
+              [
+                77.1553,
+                9.4136
+              ],
+              [
+                77.1613,
+                9.415
+              ],
+              [
+                77.159,
+                9.4179
+              ],
+              [
+                77.1598,
+                9.4205
+              ],
+              [
+                77.1629,
+                9.4213
+              ],
+              [
+                77.1597,
+                9.429
+              ],
+              [
+                77.1592,
+                9.4403
+              ],
+              [
+                77.1606,
+                9.4425
+              ],
+              [
+                77.1599,
+                9.4442
+              ],
+              [
+                77.1531,
+                9.4466
+              ],
+              [
+                77.1516,
+                9.4497
+              ],
+              [
+                77.1471,
+                9.4502
+              ],
+              [
+                77.1505,
+                9.4519
+              ],
+              [
+                77.1469,
+                9.4517
+              ],
+              [
+                77.146,
+                9.4539
+              ],
+              [
+                77.143,
+                9.4541
+              ],
+              [
+                77.1406,
+                9.4589
+              ],
+              [
+                77.1426,
+                9.4586
+              ],
+              [
+                77.144,
+                9.4645
+              ],
+              [
+                77.1412,
+                9.4718
+              ],
+              [
+                77.1462,
+                9.4778
+              ],
+              [
+                77.1445,
+                9.4807
+              ],
+              [
+                77.1446,
+                9.4881
+              ],
+              [
+                77.1418,
+                9.4914
+              ],
+              [
+                77.141,
+                9.4881
+              ],
+              [
+                77.1345,
+                9.4919
+              ],
+              [
+                77.1308,
+                9.4907
+              ],
+              [
+                77.1223,
+                9.4962
+              ],
+              [
+                77.1227,
+                9.5008
+              ],
+              [
+                77.1173,
+                9.5067
+              ],
+              [
+                77.1164,
+                9.512
+              ],
+              [
+                77.1188,
+                9.5132
+              ],
+              [
+                77.1156,
+                9.5242
+              ],
+              [
+                77.1123,
+                9.5243
+              ],
+              [
+                77.1105,
+                9.5306
+              ],
+              [
+                77.1067,
+                9.5355
+              ],
+              [
+                77.095,
+                9.5416
+              ],
+              [
+                77.0953,
+                9.5499
+              ],
+              [
+                77.0932,
+                9.5497
+              ],
+              [
+                77.0917,
+                9.5519
+              ],
+              [
+                77.0963,
+                9.5585
+              ],
+              [
+                77.0943,
+                9.5641
+              ],
+              [
+                77.099,
+                9.577
+              ],
+              [
+                77.0971,
+                9.578
+              ],
+              [
+                77.0903,
+                9.5725
+              ],
+              [
+                77.1036,
+                9.5844
+              ],
+              [
+                77.1089,
+                9.5824
+              ],
+              [
+                77.1194,
+                9.5836
+              ],
+              [
+                77.1209,
+                9.5863
+              ],
+              [
+                77.12,
+                9.5881
+              ],
+              [
+                77.1228,
+                9.5878
+              ],
+              [
+                77.1215,
+                9.589
+              ],
+              [
+                77.1234,
+                9.5916
+              ],
+              [
+                77.1218,
+                9.5932
+              ],
+              [
+                77.1235,
+                9.5952
+              ],
+              [
+                77.1289,
+                9.5961
+              ],
+              [
+                77.1281,
+                9.5992
+              ],
+              [
+                77.13,
+                9.6004
+              ],
+              [
+                77.1344,
+                9.5989
+              ],
+              [
+                77.1383,
+                9.6002
+              ],
+              [
+                77.1347,
+                9.6015
+              ],
+              [
+                77.1417,
+                9.6041
+              ],
+              [
+                77.1473,
+                9.6107
+              ],
+              [
+                77.1535,
+                9.6143
+              ],
+              [
+                77.1566,
+                9.6136
+              ],
+              [
+                77.1579,
+                9.6102
+              ],
+              [
+                77.1629,
+                9.6068
+              ],
+              [
+                77.1673,
+                9.6064
+              ],
+              [
+                77.1675,
+                9.6037
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "approx": true
+  },
+  "infoChecked": "2 Jan 2027",
+  "days": [
+    {
+      "day": "Bus",
+      "title": "Pathanamthitta → Gavi → Kumily and back",
+      "steps": [
+        {
+          "time": "4:45 AM",
+          "text": "Reach the Pathanamthitta KSRTC stand early for a window seat. From far away, sleep in town the night before."
+        },
+        {
+          "time": "5:30 AM",
+          "text": "The bus leaves through Vadasserikkara, Chittar and Seethathode. Ask the conductor if it stops for breakfast at Angamoozhy, and carry food in case it doesn't."
+        },
+        {
+          "time": "Morning",
+          "text": "The forest stretch: Moozhiyar Dam, the giant penstock pipes, then Kakki and Anathode dams. Branches come very close, so keep your hands inside."
+        },
+        {
+          "time": "About 10:00 AM",
+          "text": "Gavi. Stay on the bus for the day trip. Get down only if you have a KFDC (Kerala Forest Development Corporation) booking, because the next bus may be full."
+        },
+        {
+          "time": "11:30 AM",
+          "text": "Kumily. Have lunch."
+        },
+        {
+          "time": "12:30 PM",
+          "text": "Take the Gavi bus back through the forest and reach Pathanamthitta by about 6:30 PM. A normal bus by the main road is quicker."
+        }
+      ],
+      "cards": [
+        {
+          "title": "All the Gavi buses",
+          "points": [
+            "Pathanamthitta → Kumily: 5:30 AM, 6:30 AM and 12:30 PM. At Gavi about 10:00 AM, 11:00 AM and 5:00 PM.",
+            "Kumily → Pathanamthitta: 5:30 AM, 12:30 PM and 1:00 PM. At Gavi about 7:00 AM, 2:00 PM and 2:30 PM.",
+            "These are published times, not live ones. Buses do get cancelled, so call the depot the day before."
+          ]
+        }
+      ],
+      "tips": [
+        "Don't want to fight for a seat? KSRTC Budget Tourism runs Gavi day trips from many depots, from about ₹1,400. Ask what the fare includes."
+      ],
+      "warnings": [],
+      "night": null
+    },
+    {
+      "day": "Car",
+      "title": "Angamoozhy → Gavi → Vallakkadavu",
+      "steps": [
+        {
+          "time": "6:30 AM",
+          "text": "Leave Pathanamthitta with a full tank. Don't count on a pump inside the forest."
+        },
+        {
+          "time": "8:00 AM",
+          "text": "Angamoozhy. Eat, pack lunch and water, and collect your pass at the Goodrical Forest Range Office."
+        },
+        {
+          "time": "8:30 AM",
+          "text": "Enter at the Kochandi check post. Entry is reported as 8:30 to 11:00 AM only."
+        },
+        {
+          "time": "On the way",
+          "text": "Moozhiyar Dam, the penstock viewpoint, Kakki Dam, Echo Point (a sound comes back three times) and Anathode Dam."
+        },
+        {
+          "time": "About 1:30 PM",
+          "text": "Gavi. Trekking, boating and safaris are only through a KFDC booking."
+        },
+        {
+          "time": "Before 5 PM",
+          "text": "Be out through the Vallakkadavu check post. You can't drive back to Angamoozhy through the forest. Stay in Kumily, or take the main road home."
+        }
+      ],
+      "cards": [
+        {
+          "title": "Get the car pass",
+          "points": [
+            "Book Gavi-Kakki at ecotourism.forest.kerala.gov.in before you plan anything else.",
+            "Call the forest office to confirm your date, the fee and the entry time: 85476 00897 or 85476 00900.",
+            "Entry is ₹120 for an Indian adult and ₹240 for a foreign adult. Children under 13 are free. Older reports add ₹50 for the vehicle and ₹25 for a camera."
+          ]
+        }
+      ],
+      "tips": [],
+      "warnings": [
+        "Main road only. Vehicles taken onto side paths are seized, and trekking or off-roading on your own is not allowed.",
+        "On a red alert day, the Kochandi check post stops entry."
+      ],
+      "night": null
+    }
+  ],
+  "moreDays": [
+    {
+      "name": "Tiger reserve bus safari",
+      "from": "Vallakkadavu",
+      "text": "Periyar Tiger Reserve runs a 3-hour bus safari at 6:30 AM, 10:30 AM and 2:30 PM. ₹275 each, plus park entry. It needs 10 people, or you pay the balance. Closed 11 to 17 January 2027."
+    },
+    {
+      "name": "Boating",
+      "from": "Kochu Pamba",
+      "text": "Run by KFDC, if you book first. Listed at ₹300 for 2 people and ₹600 for 4."
+    },
+    {
+      "name": "A night in the forest",
+      "from": "Gavi",
+      "text": "KFDC stays are listed at ₹3,000 per person in Green Mansion and ₹3,500 in a Swiss tent. A full-day programme is ₹1,500. These are a travel site's prices, so confirm with KFDC."
+    }
+  ],
+  "budget": {
+    "status": "ready",
+    "partial": false,
+    "groupDefault": 4,
+    "groupOptions": [
+      2,
+      4,
+      6
+    ],
+    "basisNote": "The KSRTC bus from Pathanamthitta to Kumily and back",
+    "items": [
+      {
+        "label": "Bus ticket, both ways",
+        "detail": "₹208 each way through Gavi. Free for women, so switch it off",
+        "basis": "perPerson",
+        "min": 416,
+        "max": 416
+      },
+      {
+        "label": "Food and tea",
+        "detail": "Breakfast, lunch in Kumily and snacks",
+        "basis": "perPerson",
+        "min": 250,
+        "max": 350,
+        "estimate": true
+      }
+    ],
+    "midRange": null,
+    "notes": [
+      "By car from Pathanamthitta: about ₹950–1,050 each for 4 people, with petrol, forest entry and food (245 km round trip).",
+      "By car from Kochi: about ₹1,220–1,320 each for 4 people (375 km round trip).",
+      "Car costs use petrol at ₹115 a litre and 14 km a litre. Stay is not included."
+    ],
+    "lastChecked": "2 Jan 2027"
+  },
+  "beforeYouGo": {
+    "book": [
+      "By car: the Gavi-Kakki pass on the forest department's ecotourism site.",
+      "Forest office, for passes and closure dates: 85476 00897, 85476 00900.",
+      "Pathanamthitta KSRTC depot: 0468 2222366. Ask if the 5:30 AM bus is running and if the fare is still ₹208.",
+      "KFDC Gavi, for stays and boating: 99474 92399, 82898 21306."
+    ],
+    "money": [
+      "Carry cash for the bus, food and forest fees.",
+      "There are no shops inside the forest, so buy food and water before Angamoozhy ends."
+    ],
+    "packing": [
+      "ID",
+      "Food and water for the day",
+      "Booking and phone numbers, saved offline",
+      "Light jacket and rain cover",
+      "Motion sickness tablets, if you need them",
+      "Steel bottle, and a bag for your waste"
+    ],
+    "safety": [
+      "If an animal is on the road, stop, keep your distance and let it cross first. Stay in the vehicle.",
+      "No horn, no flash, no loud music, and never feed animals.",
+      "Littering plastic is an offence. Carry everything back.",
+      "Be out of the forest before dark.",
+      "Check for a rain red alert in Pathanamthitta the day before.",
+      "Emergency number: 112."
+    ]
+  },
+  "reels": [],
+  "pdf": "/pdf/gavi-by-bus-or-car.pdf",
+  "sources": [
+    {
+      "title": "Periyar Tiger Reserve: Gavi bus safari and January 2027 closure",
+      "url": "https://www.periyartigerreserve.org/program/jungle-safari-to-gavi-from-vallakkadavu-1"
+    },
+    {
+      "title": "Onmanorama: fare, morning buses and free travel for women (Jun 2026)",
+      "url": "https://www.onmanorama.com/travel/kerala/2026/06/16/women-ride-free-to-gavi-on-ksrtc-buses.html"
+    },
+    {
+      "title": "Onmanorama: Makaravilakku closure and road rules (Jan 2026)",
+      "url": "https://www.onmanorama.com/travel/kerala/2026/01/10/gavi-closed-for-sabarimala-makaravilakku.html"
+    },
+    {
+      "title": "Ticket to Get Lost: Gavi bus timetable",
+      "url": "https://www.tickettogetlost.com/2023/08/17/ksrtc-rnc869-pathanamthitta-to-kumily-via-gavi-bus-timings/"
+    },
+    {
+      "title": "Kerala Forest Ecotourism: Gavi-Kakki booking",
+      "url": "https://ecotourism.forest.kerala.gov.in/"
+    },
+    {
+      "title": "OpenStreetMap contributors: the road on the map",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

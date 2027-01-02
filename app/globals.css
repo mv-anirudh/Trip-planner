@@ -551,6 +551,11 @@
 .gok-lift { transform: translateY(-212px); }
 .gok-sun { transform: translateY(-252px); }
 .dolphin-leap { transform-origin: 474px 548px; }
+/* Gavi: the dam, its bus and the elephants below */
+.gavi-lift { transform: translateY(-238px); }
+.gavi-sun { transform: translateY(-250px); }
+/* on the home hero the herd steps to the water, clear of Kuttan */
+.tour .gavi-herd { transform: translateX(-150px); }
 /* phones: Thailand's horizon sits higher, so the longtail clears the "See the plan" button */
 @media (max-width: 47.99rem) {
   .andaman-lift { transform: translateY(-72px); }
@@ -590,6 +595,11 @@
   .tour .dhanu-sun { display: none; }
   .gok-lift { transform: translateY(-300px); }
   .gok-sun { transform: translateY(-158px); }
+  .gavi-lift { transform: translateY(-262px); }
+  .gavi-sun { transform: translateY(-160px); }
+  /* on the home hero the bus and the dam sit below the two buttons */
+  .tour .gavi-lift { transform: translateY(-124px); }
+  .tour .gavi-sun { display: none; }
   .tawang-aside { transform: translate(600px, 384px) scale(0.72) translate(-602px, -384px); }
 }
 /* wide screens: the peak, its camp and the moon stand to the right, clear of the title and buttons */
@@ -643,6 +653,11 @@
   /* the home hero is shorter: the sun and the far beaches stay below its menu */
   .tour .gok-lift { transform: translateY(-196px); }
   .tour .gok-sun { transform: translateY(-232px); }
+  /* Gavi: the dam stands to the right of the title */
+  .gavi-aside { transform: translateX(250px); }
+  .gavi-sun { translate: 20% 0; }
+  .tour .gavi-lift { transform: translateY(-190px); }
+  .tour .gavi-sun { transform: translateY(-200px); }
   /* the home hero is shorter: the bridge stays below its title, and the church clear of Kuttan */
   .tour .dhanu-lift { transform: translateY(-14px); }
   .tour .dhanu-aside { transform: translateX(170px); }

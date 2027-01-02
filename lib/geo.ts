@@ -326,8 +326,9 @@ export function routePreview(trip: Trip, opts: { renderWidth?: number; /** Keep 
   const hit = (r: [number, number, number, number]) =>
     r[0] < 2 || r[1] < 2 || r[2] > rw - 2 || r[3] > Hpx - 2 || placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
 
-  // label the busiest pins first: they have the least room
-  const labelOrder = groups.map((_, i) => i).sort((a, b) => groups[b].idx.length - groups[a].idx.length || a - b);
+  // label the place the trip is named after first, then the busiest pins: they have the least room
+  const named = (gi: number) => Number(groups[gi].idx.some((i) => stops[i].name === trip.places[0].name));
+  const labelOrder = groups.map((_, i) => i).sort((a, b) => named(b) - named(a) || groups[b].idx.length - groups[a].idx.length || a - b);
   const labels = new Map<number, PreviewPin["label"]>();
   for (const gi of labelOrder) {
     const g = groups[gi];

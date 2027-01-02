@@ -10,6 +10,11 @@ describe("trip maps", () => {
     expect(kerala?.d.length ?? 0).toBeGreaterThan(300);
   });
 
+  it("labels Gavi on its own map", () => {
+    const gavi = allTrips().find((t) => t.slug === "gavi-by-bus-or-car")!;
+    expect(routePreview(gavi).pins.find((p) => p.name === "Gavi")?.label).toBeTruthy();
+  });
+
   it("connects every Kerala airport and hub, with all pins on the flight map", () => {
     for (const t of allTrips()) {
       if (!t.flights) continue;

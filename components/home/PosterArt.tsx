@@ -5,6 +5,7 @@ import { Camel, CampHut, Campfire, JaisalmerFort, Khejri } from "@/components/sc
 import { CoffeeBranch, HillJeep, SunriseWatchers } from "@/components/scenery/Coorg";
 import { BeachedBoat, ChurchRuin, EndPillar, RoadFriends, SeaTrain } from "@/components/scenery/Dhanushkodi";
 import { CliffWalkers, FiveBeaches } from "@/components/scenery/Gokarna";
+import { Canopy, DamTop, Elephant, FRONT_TONES, GaviBus, HILL_TONES, KakkiDam } from "@/components/scenery/Gavi";
 import { Houseboat, Shikara } from "@/components/scenery/Dal";
 import { DawkiBoat, FallMist, FallStreaks, Fern, RootBridge } from "@/components/scenery/Meghalaya";
 import { Homestay } from "@/components/scenery/Homestay";
@@ -15,6 +16,7 @@ import { IslandShip, RainTree } from "@/components/scenery/Radhanagar";
 import { cloudPath, rnd, teaRows } from "@/components/scenery/shapes";
 import { coorgShapes } from "@/components/scenery/shapes/coorg";
 import { dhanushkodiShapes } from "@/components/scenery/shapes/dhanushkodi";
+import { gaviShapes } from "@/components/scenery/shapes/gavi";
 import { gokarnaShapes } from "@/components/scenery/shapes/gokarna";
 import { tawangShapes } from "@/components/scenery/shapes/tawang";
 import { valparaiShapes } from "@/components/scenery/shapes/valparai";
@@ -577,7 +579,34 @@ const gokarna: ReactNode = (
   </>
 );
 
+/* Gavi: the KSRTC bus on the Kakki dam, forest on both sides and an elephant at the stream below. */
+const gv = gaviShapes(900);
+const gavi: ReactNode = (
+  <>
+    <Orb cx={250} cy={176} r={20} core="#fff6cf" halo="#ffe6a6" />
+    <g transform="translate(-239 -106) scale(0.69)">
+      <path d={gv.far} fill="#6fa08a" />
+      <path d={gv.mid} fill="#3f7f67" />
+      <path d={gv.water} fill="#63b4bf" />
+      <path d={gv.ripples} stroke="#fff0c9" strokeWidth="3.5" strokeLinecap="round" fill="none" className="glint" />
+      <KakkiDam k={gv} />
+      <GaviBus transform="translate(604 473) scale(1.15)" still />
+      <DamTop k={gv} />
+      <path d={gv.left} fill="#1b5f42" />
+      <path d={gv.right} fill="#1b5f42" />
+      <Canopy t={gv.leftTrees} tones={HILL_TONES} />
+      <Canopy t={gv.rightTrees} tones={HILL_TONES} />
+      <path d={gv.grass} fill="#6fa550" />
+      <path d={gv.grassLight} fill="#86b85a" />
+      <path d={gv.stream} fill="#63b4bf" />
+      <Elephant transform="translate(746 752) scale(0.95)" tusks />
+      <path d={gv.frontFill} fill="#0f4532" />
+      <Canopy t={gv.front} tones={FRONT_TONES} />
+    </g>
+  </>
+);
+
 /** Every scene that has a poster. */
 export const POSTERS = () => Object.keys(ART) as Trip["scene"][];
 
-const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang, dhanushkodi, gokarna };
+const ART: Record<Trip["scene"], ReactNode> = { tea, snow, pine, valley, himal, dal, nilgiri, andaman, summit, desert, bhutan, meghalaya, pahalgam, lakshadweep, radhanagar, valparai, coorg, tawang, dhanushkodi, gokarna, gavi };

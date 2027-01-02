@@ -50,11 +50,11 @@ export function summarise(trip: Trip): Summary {
       nameMl: trip.places[0].nameMl,
       more: trip.places.length === 2 ? `+ ${trip.places[1].name}` : trip.places.length > 2 ? `+ ${trip.places.length - 1} more` : "",
     },
-    when: [`${parseInt(days, 10)} days`, from].filter(Boolean).join(" · "),
+    when: [parseInt(days, 10) === 1 ? "1 day" : `${parseInt(days, 10)} days`, from].filter(Boolean).join(" · "),
     budget,
     tags: FILTERS.map((f) => f.id).filter((id) => tags[id]),
   };
 }
 
-/** ₹43,880 → "₹43.9k" */
-export const thousands = (n: number) => `₹${(Math.round(n / 100) / 10).toLocaleString("en-IN", { maximumFractionDigits: 1 })}k`;
+/** ₹43,880 → "₹43.9k", and ₹666 → "₹700" */
+export const thousands = (n: number) => n < 950 ? `₹${Math.round(n / 100) * 100}` : `₹${(Math.round(n / 100) / 10).toLocaleString("en-IN", { maximumFractionDigits: 1 })}k`;

@@ -166,10 +166,11 @@ export const Trip = z.object({
    *  coorg: sunrise at Mandalpatti, hills rising out of a sea of clouds, a jeep full of friends and ripe coffee beside the road (Coorg).
    *  tawang: a winter evening at Tawang Monastery, its windows lit on a snow ridge, prayer flags and a cab on chains coming in from Sela (Tawang).
    *  dhanushkodi: a hazy afternoon at the end of the road, the train on the Pamban bridge, the ruined church and a pillar between two seas (Dhanushkodi).
-   *  gokarna: just after sunrise on the cliff above Paradise Beach, five coves and red headlands running to the temple, a boat and a leaping dolphin (Gokarna). */
+   *  gokarna: just after sunrise on the cliff above Paradise Beach, five coves and red headlands running to the temple, a boat and a leaping dolphin (Gokarna).
+   *  gavi: first light over the Kakki reservoir, the KSRTC bus crossing the dam between two forests and elephants at the stream below (Gavi). */
   /** Outside India: listed under the "Abroad" filter. */
   abroad: z.boolean().default(false),
-  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep", "radhanagar", "valparai", "coorg", "tawang", "dhanushkodi", "gokarna"]),
+  scene: z.enum(["tea", "snow", "pine", "valley", "himal", "dal", "nilgiri", "andaman", "summit", "desert", "bhutan", "meghalaya", "pahalgam", "lakshadweep", "radhanagar", "valparai", "coorg", "tawang", "dhanushkodi", "gokarna", "gavi"]),
   heroGradient: z.tuple([hex, hex]),
   accent: hex,
   chips: z.array(Chip).max(5),
