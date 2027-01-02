@@ -52,7 +52,7 @@ export function HeightChart({ peaks }: { peaks: Peak[] }) {
       <ul className="mt-2 flex gap-1 pl-10 sm:gap-3 sm:pl-12">
         {sorted.map((p) => (
           <li key={p.slug} className="flex min-w-0 flex-1 justify-center leading-tight sm:block sm:text-center">
-            <Link href={p.href} className="block text-[0.8125rem] font-extrabold whitespace-nowrap hover:underline max-sm:rotate-180 max-sm:[writing-mode:vertical-rl] sm:text-sm sm:whitespace-normal">
+            <Link href={p.href} className="block text-[0.8125rem] font-extrabold whitespace-nowrap hover:text-green-deep max-sm:rotate-180 max-sm:[writing-mode:vertical-rl] sm:text-sm sm:whitespace-normal">
               {p.name}
             </Link>
             <Ml className="hidden text-xs font-bold text-green-deep sm:block">{p.nameMl}</Ml>

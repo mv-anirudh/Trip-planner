@@ -20,7 +20,7 @@ export function KeralaTrekMap({ map, pins }: { map: EventMap; pins: { href: stri
               <circle cx={x} cy={y} r={14} fill="transparent" />
               <path d={`M${x} ${y} l-6 -11 a7 7 0 1 1 12 0z`} fill="#e2452f" stroke="#fffaee" strokeWidth={1.6} />
               <circle cx={x} cy={y - 14} r={2.6} fill="#fffaee" />
-              <text x={right ? x + 10 : x - 10} y={y - 9} textAnchor={right ? "start" : "end"} className="fill-ink text-[15px] font-extrabold group-hover:underline" paintOrder="stroke" stroke="#fffaee" strokeWidth={4} strokeLinejoin="round">
+              <text x={right ? x + 10 : x - 10} y={y - 9} textAnchor={right ? "start" : "end"} className="fill-ink text-[15px] font-extrabold group-hover:fill-green-deep" paintOrder="stroke" stroke="#fffaee" strokeWidth={4} strokeLinejoin="round">
                 {p.label}
               </text>
               <text x={right ? x + 10 : x - 10} y={y + 7} textAnchor={right ? "start" : "end"} className="fill-ink-soft text-[12px] font-bold" paintOrder="stroke" stroke="#fffaee" strokeWidth={4} strokeLinejoin="round">

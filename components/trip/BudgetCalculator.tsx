@@ -196,7 +196,7 @@ export function BudgetCalculator({ budget, title, path }: { budget: BudgetT; tit
         {skippedLabels.length > 0 && stay === "budget" && (
           <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-paper/80">
             <span>Left out: {skippedLabels.join(", ")}.</span>
-            <button type="button" onClick={() => update({ skip: [] })} className="min-h-11 font-bold text-sun underline underline-offset-4">
+            <button type="button" onClick={() => update({ skip: [] })} className="min-h-11 font-bold text-sun hover:text-paper">
               Add everything back
             </button>
           </p>

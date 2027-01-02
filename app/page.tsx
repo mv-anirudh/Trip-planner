@@ -89,7 +89,7 @@ export default function Home() {
           <Kuttan pose="idle" className="h-24 w-auto shrink-0 sm:h-28" />
           <p className="text-lg leading-snug">
             <strong className="mb-1.5 block font-poster text-2xl">Next reel, next plan</strong>
-            <a href={SITE.instagram} rel="noopener" className="font-bold underline decoration-2 underline-offset-4">
+            <a href={SITE.instagram} rel="noopener" className="font-bold text-green-deep hover:text-green">
               {SITE.handle}
             </a>{" "}
             <span lang="ml">follow ചെയ്തോ. Reel വരുന്ന അന്ന് തന്നെ plan ഇവിടെ ഉണ്ടാകും.</span>

@@ -21,9 +21,9 @@ export function pdfAttrs(pdf: PdfInfo, from: string, trip: string) {
 export function PdfLine({ pdf, from, trip }: { pdf: PdfInfo; from: string; trip: string }) {
   return (
     <p className="no-print mt-3 text-center">
-      <a {...pdfAttrs(pdf, from, trip)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-green-deep underline decoration-2 underline-offset-4 hover:text-green">
+      <a {...pdfAttrs(pdf, from, trip)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-green-deep hover:text-green">
         <Icon name="download" size={18} /> {PDF_LABEL}
-        {pdf.size && <span className="font-semibold text-ink-soft no-underline">· {pdf.size}</span>}
+        {pdf.size && <span className="font-semibold text-ink-soft">· {pdf.size}</span>}
       </a>
     </p>
   );

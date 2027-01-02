@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { Kuttan } from "@/components/brand/Kuttan";
 import { SiteFooter } from "@/components/brand/SiteFooter";
 import { SiteHeader } from "@/components/brand/SiteHeader";
+import { JsonLd } from "@/components/info/JsonLd";
 import { HolidayBus } from "@/components/holidays/HolidayBus";
 import { MARK } from "@/components/holidays/marks";
 import { BreakStatus, NextBreak } from "@/components/holidays/NextBreak";
@@ -23,13 +24,15 @@ import { ev } from "@/lib/track";
 import { publishedTrips } from "@/lib/trips";
 
 const PATH = "/holidays";
-const TITLE = `Kerala holidays and long weekends ${HOLIDAYS.year}`;
+const TITLE = `${HOLIDAYS.year} Holidays in Kerala: List and Long Weekends`;
+const DESCRIPTION = `Kerala public holidays ${HOLIDAYS.year} with dates and days: Vishu, Onam, Deepavali and more. See every long weekend, which day to take leave, and a free PDF calendar.`;
+/** What friends see when the page is shared. */
 const HOOK = `Take ${TOTALS.leaves} days of leave and get ${TOTALS.days} days of travel. Every ${HOLIDAYS.year} long weekend in Kerala, and which day to take off.`;
 const PDF_TEXT = "Save the calendar (PDF)";
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: HOOK,
+  description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: { title: TITLE, description: HOOK, url: PATH, type: "article" },
   twitter: { card: "summary_large_image", title: TITLE, description: HOOK },
@@ -37,6 +40,18 @@ export const metadata: Metadata = {
 
 const spans = HOLIDAYS.breaks.map(({ start, end, name }) => ({ start, end, name }));
 const dayName = (iso: string) => `${WEEKDAYS[weekday(iso)]}, ${monthShort(iso)} ${dayOf(iso)}`;
+
+const dateOf = (name: string) => HOLIDAYS.holidays.find((h) => h.name === name)!.date;
+const onam = HOLIDAYS.breaks.find((b) => b.name === "Onam")!;
+const noLeave = HOLIDAYS.breaks.filter((b) => !b.leave.length);
+
+/** The questions people type into a search box, answered from the same data as the calendar. */
+const QUESTIONS = [
+  { q: `When is Onam in ${HOLIDAYS.year}?`, a: `Thiruvonam is on ${dayName(dateOf("Thiruvonam"))}. The Onam holidays run ${rangeLabel(onam.start, onam.end)}, including Sree Narayana Guru Jayanthi.` },
+  { q: `When is Vishu in ${HOLIDAYS.year}?`, a: `${dayName(dateOf("Vishu"))}, the day after Ambedkar Jayanthi.` },
+  { q: `When is Deepavali in ${HOLIDAYS.year}?`, a: `${dayName(dateOf("Deepavali"))} on the Kerala Government list.` },
+  { q: `Which ${HOLIDAYS.year} long weekends need no leave?`, a: `${noLeave.map((b) => `${rangeLabel(b.start, b.end)} (${b.name})`).join(", ")}, if you have Saturdays and Sundays off.` },
+];
 
 /** The break day by day: why each one is off, and the one to ask for. */
 function DayStrip({ b }: { b: LongBreak }) {
@@ -63,6 +78,23 @@ export default function Holidays() {
   const trips = new Map(publishedTrips().map((t) => [t.slug, summarise(t)]));
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: TITLE,
+          description: DESCRIPTION,
+          url: new URL(PATH, siteUrl()).toString(),
+          inLanguage: "en-IN",
+          about: `Public holidays in Kerala, India, ${HOLIDAYS.year}`,
+          mainEntity: {
+            "@type": "ItemList",
+            name: `Kerala public holidays ${HOLIDAYS.year}`,
+            numberOfItems: HOLIDAYS.holidays.length,
+            itemListElement: HOLIDAYS.holidays.map((h, i) => ({ "@type": "ListItem", position: i + 1, name: `${h.name}: ${dayName(h.date)}, ${HOLIDAYS.year}` })),
+          },
+        }}
+      />
       <div className="grain on-dark relative overflow-hidden text-paper" style={{ background: "linear-gradient(180deg, #1f1a4d 0%, #5a3166 52%, #c9604a 84%, #f2a33a 100%)" }}>
         <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[420px] w-full" aria-hidden="true">
           <g className="hero-sun" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
@@ -76,14 +108,14 @@ export default function Holidays() {
           <SiteHeader tone="light" />
           <header className="hero-copy mx-auto max-w-5xl px-5 pt-10 pb-64 sm:px-6 sm:pt-14 md:pb-60">
             <h1 className="font-poster text-[clamp(3.4rem,17vw,6rem)]">
-              <span className="block text-sun">{HOLIDAYS.year} leave</span>{" "}
-              <span className="block">calendar</span>
+              <span className="block text-sun">{HOLIDAYS.year}</span>{" "}
+              <span className="block">Holidays</span>
             </h1>
             <Ml className="mt-3 block font-poster-ml text-2xl">
               {TOTALS.leaves} leave എടുത്താൽ {TOTALS.days}&nbsp;ദിവസം യാത്ര!
             </Ml>
             <p className="mt-3 max-w-[40ch] text-lg leading-snug font-semibold sm:text-xl">
-              <NextBreak breaks={spans} fallback="Every long weekend in Kerala this year, and which day to take off." />
+              <NextBreak breaks={spans} fallback="Every public holiday and long weekend in Kerala, and which day to take off." />
             </p>
             {pdf && (
               <a {...pdfAttrs(pdf, "holidays hero", "holidays")} className="mt-5 inline-flex min-h-12 items-center gap-1.5 rounded-full bg-sun px-5 font-extrabold whitespace-nowrap text-ink transition-transform hover:-translate-y-0.5 active:scale-[0.97]">
@@ -105,7 +137,7 @@ export default function Holidays() {
 
       <main id="main" className="mx-auto max-w-5xl px-5 pt-14 sm:px-6">
         <section aria-labelledby="long-weekends">
-          <SectionHeading id="long-weekends" en="Long weekends" ml="ഏത് ദിവസം leave എടുക്കണം?" />
+          <SectionHeading id="long-weekends" en={`Long weekends ${HOLIDAYS.year}`} ml="ഏത് ദിവസം leave എടുക്കണം?" />
           <p className="-mt-2 max-w-[58ch] leading-snug text-ink-soft">
             Counted with both Saturday and Sunday off. If you work Saturdays, you&apos;ll need leave for those too.
           </p>
@@ -144,7 +176,7 @@ export default function Holidays() {
                         const t = trips.get(slug);
                         return t ? (
                           <li key={slug}>
-                            <Link href={`/${slug}`} {...ev("Holiday trip", { trip: slug, break: b.start })} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-green-deep underline decoration-2 underline-offset-4 hover:text-green">
+                            <Link href={`/${slug}`} {...ev("Holiday trip", { trip: slug, break: b.start })} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-green-deep hover:text-green">
                               {t.name}
                               <span className="font-semibold text-ink-soft">{t.when.split(" · ")[0]}</span>
                             </Link>
@@ -163,7 +195,7 @@ export default function Holidays() {
         </section>
 
         <section aria-labelledby="calendar" className="mt-20">
-          <SectionHeading id="calendar" en="The whole year" ml={`അവധി പട്ടിക ${HOLIDAYS.year}`} />
+          <SectionHeading id="calendar" en={`Kerala public holidays ${HOLIDAYS.year}`} ml={`അവധി പട്ടിക ${HOLIDAYS.year}`} />
           <CalendarKey />
           <div className="mt-8">
             <YearCalendar />
@@ -175,6 +207,18 @@ export default function Holidays() {
             </p>
             <p className="mt-2">* These depend on the moon sighting and can move by a day.</p>
           </div>
+        </section>
+
+        <section aria-labelledby="questions" className="mt-20">
+          <SectionHeading id="questions" en="Quick answers" ml="ഓണം എന്നാ?" />
+          <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+            {QUESTIONS.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="text-lg leading-snug font-extrabold">{q}</dt>
+                <dd className="mt-1 max-w-[52ch] leading-snug">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section aria-labelledby="endcard" className="grain on-dark relative mt-20 overflow-hidden rounded-[32px] text-paper" style={{ background: "linear-gradient(160deg, #2a2158 0%, #5a3166 100%)" }}>

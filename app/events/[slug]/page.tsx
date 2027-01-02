@@ -82,9 +82,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-paper/75">
         <span>Checked on {g.checked}</span>
         {pdf && (
-          <a {...pdfAttrs(pdf, "event hero", g.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-paper underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
+          <a {...pdfAttrs(pdf, "event hero", g.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-sun hover:text-paper">
             <Icon name="download" size={17} /> {PDF_LABEL}
-            {pdf.size && <span className="font-semibold text-paper/70 no-underline">· {pdf.size}</span>}
+            {pdf.size && <span className="font-semibold text-paper/70">· {pdf.size}</span>}
           </a>
         )}
       </p>

@@ -78,7 +78,7 @@ export default function About() {
             </p>
             <p>
               Found something out of date? Send a DM on{" "}
-              <a href={SITE.instagram} rel="noopener" className="font-bold underline decoration-2 underline-offset-4">
+              <a href={SITE.instagram} rel="noopener" className="font-bold text-green-deep hover:text-green">
                 Instagram
               </a>{" "}
               and the plan gets fixed.

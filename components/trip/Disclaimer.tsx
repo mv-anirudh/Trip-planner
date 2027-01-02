@@ -7,7 +7,7 @@ export function Disclaimer({ trip }: { trip: Trip }) {
       <p>
         This is a researched sample itinerary for planning reference only; we haven&apos;t travelled it ourselves. Prices, timings, road access and closures change with season and weather. Verify with official sources before you travel.
         Travel at your own risk. See the{" "}
-        <Link href="/terms" className="underline">terms of use</Link>.
+        <Link href="/terms" className="font-bold text-green-deep hover:text-green">terms of use</Link>.
       </p>
       <p className="mt-1.5">
         Info last checked: {trip.infoChecked}
@@ -19,7 +19,7 @@ export function Disclaimer({ trip }: { trip: Trip }) {
           {trip.sources.map((s, i) => (
             <span key={s.url}>
               {i > 0 && ", "}
-              <a href={s.url} rel="noopener" className="underline">{s.title}</a>
+              <a href={s.url} rel="noopener" className="font-bold text-green-deep hover:text-green">{s.title}</a>
             </span>
           ))}
         </p>

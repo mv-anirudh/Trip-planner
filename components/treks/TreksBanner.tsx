@@ -25,7 +25,7 @@ export function TreksBanner({ lead }: { lead?: Trek }) {
           {lead.name}: booking, day plan, packing and training, all in one place.
         </p>
         <Ml className="font-bold text-paper">{lead.hookMl}</Ml>
-        <span className="mt-2 inline-flex items-center gap-1.5 font-extrabold underline decoration-sun decoration-2 underline-offset-4">
+        <span className="mt-2 inline-flex items-center gap-1.5 font-extrabold text-sun">
           See the treks <Icon name="arrow" size={17} />
         </span>
       </div>

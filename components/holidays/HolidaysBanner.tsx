@@ -19,15 +19,15 @@ export function HolidaysBanner() {
       <div className="absolute inset-x-0 bottom-0 h-5 bg-[#33373b]" aria-hidden="true" />
       <HolidayBus className="absolute right-3 bottom-1 h-28 w-auto sm:right-6 sm:h-36" />
       <div className="relative z-[2] flex flex-col gap-1 p-5 pb-36 sm:p-6 sm:pr-64 sm:pb-9">
-        <p className="font-poster text-[clamp(2rem,9vw,2.8rem)] leading-none">{HOLIDAYS.year} leave calendar</p>
+        <p className="font-poster text-[clamp(2rem,9vw,2.8rem)] leading-none">{HOLIDAYS.year} holidays</p>
         <Ml className="font-bold text-sun">
           {TOTALS.leaves} leave എടുത്താൽ {TOTALS.days}&nbsp;ദിവസം യാത്ര!
         </Ml>
         <p className="max-w-[40ch] leading-snug font-semibold">
           <NextBreak breaks={spans} fallback="Every long weekend of the year, and which day to take off." />
         </p>
-        <span className="mt-2 inline-flex items-center gap-1.5 font-extrabold underline decoration-sun decoration-2 underline-offset-4">
-          See the long weekends <Icon name="arrow" size={17} />
+        <span className="mt-2 inline-flex items-center gap-1.5 font-extrabold text-sun">
+          See {HOLIDAYS.year} holidays and long weekends <Icon name="arrow" size={17} />
         </span>
       </div>
     </Link>

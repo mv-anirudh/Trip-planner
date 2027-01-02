@@ -25,7 +25,7 @@ export function SiteHeader({ tone = "ink" }: { tone?: "ink" | "light" | "inherit
               key={l.href}
               href={l.href}
               aria-current={here ? "page" : undefined}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1.5 text-sm font-bold decoration-2 underline-offset-4 hover:underline active:opacity-70 sm:px-3 ${here ? "underline" : ""}`}
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1.5 text-sm font-bold transition-colors hover:bg-current/10 active:opacity-70 sm:px-3 ${here ? "bg-current/15" : ""}`}
             >
               {l.label}
             </Link>

@@ -27,6 +27,6 @@ export function InfoSection({ title, children }: { title: string; children: Reac
   );
 }
 
-export const infoLink = "font-bold underline decoration-2 underline-offset-4";
+export const infoLink = "font-bold text-green-deep hover:text-green";
 
 export const infoList = "flex list-disc flex-col gap-2 pl-6";

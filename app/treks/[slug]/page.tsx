@@ -102,9 +102,9 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
           <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-paper/90">
             <span>Checked on {t.checked}</span>
             {pdf && (
-              <a {...pdfAttrs(pdf, "trek hero", t.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-bold underline decoration-sun decoration-2 underline-offset-4 hover:text-sun">
+              <a {...pdfAttrs(pdf, "trek hero", t.slug)} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-sun hover:text-paper">
                 <Icon name="download" size={17} /> {PDF_LABEL}
-                {pdf.size && <span className="font-semibold text-paper/75 no-underline">· {pdf.size}</span>}
+                {pdf.size && <span className="font-semibold text-paper/75">· {pdf.size}</span>}
               </a>
             )}
           </p>
@@ -160,7 +160,7 @@ export default async function TrekPage({ params }: PageProps<"/treks/[slug]">) {
             <ul className="flex flex-col gap-2 text-[0.9375rem]">
               {t.sources.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} rel="noopener" target="_blank" className="font-semibold text-green-deep underline decoration-1 underline-offset-4 hover:decoration-2">
+                  <a href={s.url} rel="noopener" target="_blank" className="font-semibold text-green-deep hover:text-green">
                     {s.label}
                   </a>
                 </li>

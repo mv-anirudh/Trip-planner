@@ -17,7 +17,7 @@ const noto = Noto_Sans({
   display: "swap",
 });
 
-// Noto Sans keeps â‚¹ in its 284 KB latin-ext file. This 1.6 KB cut holds only â‚¹ (same weight and
+// Noto Sans keeps ₹ in its 284 KB latin-ext file. This 1.6 KB cut holds only ₹ (same weight and
 // width axes), sits first in the font stack and claims nothing else, so that file never downloads.
 const rupee = localFont({
   src: "./fonts/rupee.woff2",
@@ -35,8 +35,8 @@ const rupee = localFont({
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: {
-    default: `${SITE.name} Â· Trip plans from the reels`,
-    template: `%s Â· ${SITE.name}`,
+    default: `${SITE.name} · Trip plans from the reels`,
+    template: `%s · ${SITE.name}`,
   },
   description: "Day-by-day trip plans from the Kuttante Koode reels: route map, budget and what to book. Send it to your friends.",
   openGraph: { siteName: SITE.name, type: "website", locale: "en_IN" },

@@ -28,7 +28,9 @@ function Month({ index }: { index: number }) {
   return (
     <div>
       <table className="tabular w-full table-fixed border-separate border-spacing-x-0 border-spacing-y-0.5 text-center">
-        <caption className="mb-1 text-left font-poster text-2xl">{MONTHS[index]}</caption>
+        <caption className="mb-1 text-left font-poster text-2xl">
+          {MONTHS[index]} <span className="sr-only">{HOLIDAYS.year}</span>
+        </caption>
         <thead>
           <tr>
             {WEEKDAYS.map((d) => (
@@ -65,7 +67,9 @@ function Month({ index }: { index: number }) {
         <ul className="mt-2 border-t border-line pt-2 text-sm leading-snug">
           {named.map((h) => (
             <li key={h.date} className="flex gap-2 py-0.5">
-              <span className="tabular w-5 shrink-0 text-right font-extrabold text-red-deep">{dayOf(h.date)}</span>
+              <span className="tabular w-14 shrink-0 font-extrabold text-red-deep">
+                {dayOf(h.date)} {WEEKDAYS[weekday(h.date)].slice(0, 3)}
+              </span>
               <span>
                 <span className="font-semibold">{h.name}{h.moon && "*"}</span> <Ml className="text-ink-soft">{h.nameMl}</Ml>
               </span>

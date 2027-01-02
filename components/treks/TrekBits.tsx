@@ -78,7 +78,7 @@ export function TrekCard({ t, href }: { t: Trek; href: string }) {
           </dd>
         </div>
       </dl>
-      <span className="mt-auto flex items-center gap-1.5 pt-5 font-extrabold text-green-deep group-hover:underline">
+      <span className="mt-auto flex items-center gap-1.5 pt-5 font-extrabold text-green-deep group-hover:text-green">
         {t.tripSlug ? "Open the full trip plan" : t.guide ? "Open the full guide" : "Open the trek"} <Icon name="arrow" size={17} />
       </span>
     </Link>
